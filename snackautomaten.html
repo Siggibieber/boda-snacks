@@ -7,7 +7,7 @@
 
 <title>Snackautomaten, Smart Fridges & Getränkeautomaten | BODA Snacks</title>
 
-<meta name="description" content="Moderne Snackautomaten, Smart Fridges und Getränkeautomaten für Unternehmen. Innovative Mitarbeiterverpflegung, Unternehmensshops und Full-Service in Baden-Württemberg. BODA Snacks – Innovation, die sich auszahlt.">
+<meta name="description" content="Smart Fridges, Snackautomaten und Getränkeautomaten für Unternehmen. Innovative Mitarbeiterverpflegung, Unternehmensshops und Full-Service in Baden-Württemberg. BODA Snacks – Innovation, die sich auszahlt.">
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -19,9 +19,12 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="BODA Snacks">
 <meta property="og:title" content="Verpflegung. Neu gedacht. | BODA Snacks">
-<meta property="og:description" content="Smart Fridges, Snackautomaten und Unternehmensshops. Entdecken Sie die Verpflegung der nächsten Generation.">
+<meta property="og:description" content="Smart Fridges, Snackautomaten und Unternehmensshops. Innovation, die sich auszahlt.">
 <meta property="og:url" content="https://boda-snacks.de/snackautomaten.html">
-<meta property="og:image" content="https://boda-snacks.de/boda-automat.jpg">
+<meta property="og:image" content="https://boda-snacks.de/boda-verpflegung-neu-gedacht.jpg">
+<meta property="og:image:alt" content="BODA Snacks – moderne Versorgungskonzepte">
+
+<meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
 {
@@ -33,25 +36,33 @@
             "name": "BODA Snacks GbR",
             "url": "https://boda-snacks.de/",
             "email": "kontakt@boda-snacks.de",
+            "telephone": "+49 7231 7703719",
             "slogan": "Innovation, die sich auszahlt."
         },
         {
             "@type": "WebPage",
             "@id": "https://boda-snacks.de/snackautomaten.html#webpage",
             "url": "https://boda-snacks.de/snackautomaten.html",
-            "name": "Snackautomaten, Smart Fridges und Getränkeautomaten",
+            "name": "Snackautomaten und Smart Fridges für Unternehmen",
             "inLanguage": "de-DE",
             "publisher": {
                 "@id": "https://boda-snacks.de/#organization"
+            },
+            "mainEntity": {
+                "@id": "https://boda-snacks.de/snackautomaten.html#service"
+            },
+            "breadcrumb": {
+                "@id": "https://boda-snacks.de/snackautomaten.html#breadcrumb"
             }
         },
         {
             "@type": "Service",
+            "@id": "https://boda-snacks.de/snackautomaten.html#service",
             "name": "Moderne Mitarbeiterverpflegung",
             "serviceType": [
+                "Smart Fridges",
                 "Snackautomaten",
                 "Getränkeautomaten",
-                "Smart Fridges",
                 "Unternehmensshops",
                 "Automatenbefüllungsservice"
             ],
@@ -60,6 +71,7 @@
             },
             "areaServed": [
                 {"@type": "City", "name": "Pforzheim"},
+                {"@type": "AdministrativeArea", "name": "Enzkreis"},
                 {"@type": "City", "name": "Böblingen"},
                 {"@type": "City", "name": "Stuttgart"},
                 {"@type": "City", "name": "Calw"},
@@ -69,6 +81,7 @@
         },
         {
             "@type": "BreadcrumbList",
+            "@id": "https://boda-snacks.de/snackautomaten.html#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
@@ -92,13 +105,13 @@
 
 :root {
     --gold: #b89b42;
-    --gold-dark: #80651e;
-    --gold-light: #e6cb81;
-    --black: #111111;
+    --gold-dark: #80631a;
+    --gold-light: #e8c66c;
+    --black: #151515;
+    --gray: #595959;
     --white: #ffffff;
-    --gray: #606060;
-    --light: #f7f6f2;
-    --border: #e5e2da;
+    --light: #f8f6f0;
+    --border: #e6e2d9;
 }
 
 * {
@@ -113,14 +126,10 @@ html {
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    color: var(--black);
     background: var(--white);
+    color: var(--black);
+    font-size: 16px;
     line-height: 1.65;
-}
-
-img {
-    width: 100%;
-    display: block;
 }
 
 a {
@@ -133,36 +142,35 @@ summary:focus-visible {
     outline-offset: 4px;
 }
 
+img {
+    max-width: 100%;
+    display: block;
+}
+
 .container {
-    width: min(1240px, calc(100% - 64px));
+    width: min(1200px, calc(100% - 48px));
     margin: auto;
 }
 
 h1, h2, h3 {
     margin-top: 0;
-    line-height: 1.1;
+    line-height: 1.12;
     letter-spacing: -0.035em;
 }
 
-h1 {
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    font-weight: 900;
-    margin-bottom: 30px;
-}
-
 h2 {
-    font-size: clamp(2rem, 4.5vw, 4rem);
-    font-weight: 800;
-    margin-bottom: 25px;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: 24px;
 }
 
 h3 {
-    font-size: 1.5rem;
-    margin-bottom: 15px;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
 }
 
 p {
     margin-top: 0;
+    margin-bottom: 18px;
 }
 
 .gold {
@@ -170,22 +178,22 @@ p {
 }
 
 .eyebrow {
-    color: var(--gold-dark);
-    font-size: 13px;
-    letter-spacing: 2px;
-    font-weight: 800;
     text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
     margin-bottom: 18px;
 }
 
 .lead {
     color: var(--gray);
-    font-size: clamp(18px, 2vw, 22px);
-    max-width: 760px;
+    font-size: 19px;
+    max-width: 850px;
 }
 
-section {
-    padding: 95px 0;
+.section {
+    padding: 85px 0;
 }
 
 .light {
@@ -197,44 +205,37 @@ section {
     color: var(--white);
 }
 
-.dark .gold,
-.dark .eyebrow {
+.dark .eyebrow,
+.dark .gold {
     color: var(--gold-light);
 }
 
 .dark p {
-    color: #dedede;
+    color: #dddddd;
 }
 
-.text-center {
-    text-align: center;
-}
+/* NAVIGATION */
 
-.text-center .lead {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.header {
+header {
+    background: #ffffff;
     border-bottom: 1px solid var(--border);
-    background: #fff;
 }
 
 .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 0;
-    gap: 30px;
+    padding: 20px 0;
+    gap: 25px;
 }
 
 .logo {
     display: inline-flex;
     flex-direction: column;
     text-decoration: none;
-    font-size: 34px;
+    font-size: 28px;
+    line-height: 1;
     font-weight: 900;
-    line-height: 0.95;
     letter-spacing: -1px;
 }
 
@@ -246,7 +247,7 @@ nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 25px;
+    gap: 22px;
 }
 
 nav a {
@@ -267,21 +268,32 @@ nav a[aria-current="page"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    padding: 14px 28px;
-    border-radius: 5px;
+    min-height: 50px;
+    padding: 13px 23px;
     background: var(--black);
-    color: var(--white);
     border: 1px solid var(--black);
+    color: #fff;
+    border-radius: 6px;
     text-decoration: none;
-    font-weight: 700;
     font-size: 15px;
+    font-weight: 700;
     transition: background .2s, color .2s;
 }
 
 .btn:hover {
-    background: #333;
+    background: #383838;
     color: #fff;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: #aaaaaa;
+    color: var(--black);
+}
+
+.btn-outline:hover {
+    background: var(--black);
+    color: #ffffff;
 }
 
 .btn-gold {
@@ -290,21 +302,10 @@ nav a[aria-current="page"] {
     color: var(--black);
 }
 
-.btn-outline {
-    background: transparent;
-    border: 1px solid #999;
-    color: var(--black);
-}
-
-.btn-outline:hover {
-    background: var(--black);
-    color: #fff;
-}
-
 .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
     margin-top: 30px;
 }
 
@@ -314,39 +315,133 @@ nav a[aria-current="page"] {
     color: var(--gray);
 }
 
-.hero {
-    padding: 85px 0 90px;
+/* HAUPTBEREICH NACH DER BILDVORLAGE */
+
+.campaign {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 0 65px;
     text-align: center;
 }
 
-.hero .lead {
-    margin: auto;
+.campaign-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 35px;
 }
 
-.hero .buttons {
-    justify-content: center;
+.campaign-logo span {
+    color: var(--gold);
 }
 
-.hero h1 span {
-    display: block;
+.gold-rule {
+    height: 2px;
+    background: var(--gold);
+    width: 100%;
+    margin: 35px 0 45px;
 }
 
-.hero-subtitle {
-    font-size: 16px;
+.campaign-kicker {
     font-weight: 700;
+    color: var(--gold-dark);
+    text-transform: uppercase;
     letter-spacing: 1px;
+    font-size: clamp(15px, 2.4vw, 23px);
+    margin-bottom: 20px;
+}
+
+.campaign h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
     margin-bottom: 25px;
 }
 
-.brand-strip {
-    background: var(--black);
-    color: var(--gold-light);
-    padding: 23px 15px;
-    text-align: center;
-    font-size: clamp(14px, 2vw, 20px);
-    font-weight: 700;
-    letter-spacing: 2px;
+.campaign h1 span {
+    color: var(--gold);
 }
+
+.campaign-subtitle {
+    font-size: clamp(16px, 2.6vw, 25px);
+    color: #555555;
+    margin: 0 auto 40px;
+    max-width: 850px;
+}
+
+.campaign-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+}
+
+.campaign-product {
+    text-decoration: none;
+    color: var(--black);
+    display: block;
+    min-width: 0;
+}
+
+.campaign-product img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 413 / 520;
+    object-fit: cover;
+    border-radius: 17px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.08);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.campaign-product:hover img {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(0,0,0,.13);
+}
+
+.campaign-product h2 {
+    font-size: clamp(1.05rem, 3.4vw, 2.4rem);
+    margin: 23px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.campaign-product p {
+    color: var(--gray);
+    font-size: clamp(14px, 2.4vw, 22px);
+    line-height: 1.45;
+    margin-bottom: 0;
+}
+
+.concept-note {
+    font-size: 12px;
+    color: #666666;
+    margin-top: 24px;
+}
+
+.campaign-claim {
+    font-size: clamp(1.8rem, 4vw, 3.1rem);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+}
+
+.campaign-values {
+    font-size: clamp(15px, 2.7vw, 25px);
+    color: var(--gold-dark);
+    margin-bottom: 15px;
+}
+
+.campaign .buttons {
+    justify-content: center;
+    margin-top: 35px;
+}
+
+/* PRODUKTPRÄSENTATION */
 
 .two-columns {
     display: grid;
@@ -355,86 +450,86 @@ nav a[aria-current="page"] {
     gap: 65px;
 }
 
-.product-visual {
-    min-height: 480px;
-    background-color: #222;
-    background-size: cover;
-    background-position: center;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 35px;
-    color: white;
-    overflow: hidden;
+figure {
+    margin: 0;
 }
 
-.smart-visual {
-    background-image:
-        linear-gradient(0deg, rgba(0,0,0,.92), transparent 80%),
-        url("/smartfridge.jpg");
+.detail-image {
+    width: min(100%, 470px);
+    height: auto;
+    margin: auto;
+    border-radius: 16px;
 }
 
-.automat-visual {
-    background-image:
-        linear-gradient(0deg, rgba(0,0,0,.92), transparent 80%),
-        url("/boda-automat.jpg");
+figcaption {
+    font-size: 12px;
+    color: var(--gray);
+    text-align: center;
+    margin-top: 12px;
 }
 
-.product-visual strong {
-    font-size: clamp(28px, 4vw, 44px);
-    line-height: 1.1;
-}
-
-.product-visual span {
-    color: var(--gold-light);
-    font-size: 15px;
-    margin-bottom: 10px;
-    letter-spacing: 2px;
-    font-weight: 700;
-}
-
-.product-visual p {
-    color: #fff;
-    margin: 12px 0 0;
+.dark figcaption {
+    color: #dddddd;
 }
 
 .checklist {
     list-style: none;
     padding: 0;
-    margin: 30px 0;
+    margin: 25px 0;
 }
 
 .checklist li {
     position: relative;
-    padding-left: 32px;
-    margin: 15px 0;
+    padding-left: 29px;
+    margin-bottom: 13px;
 }
 
 .checklist li::before {
     content: "✓";
-    position: absolute;
-    left: 0;
     color: var(--gold-dark);
     font-weight: 900;
+    position: absolute;
+    left: 0;
 }
 
 .dark .checklist li::before {
     color: var(--gold-light);
 }
 
+/* MARKENSTATEMENT */
+
+.statement {
+    text-align: center;
+    padding: 100px 0;
+}
+
+.statement h2 {
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    max-width: 1000px;
+    margin: 0 auto 25px;
+}
+
+.statement p {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 20px;
+}
+
+/* LEISTUNGEN UND REGIONEN */
+
 .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 40px;
+    gap: 22px;
+    margin-top: 35px;
 }
 
 .card {
-    padding: 35px;
+    padding: 28px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #fff;
+    border-radius: 12px;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -442,20 +537,21 @@ nav a[aria-current="page"] {
 
 .card p {
     color: var(--gray);
+    font-size: 15px;
 }
 
 .card-number {
-    font-size: 13px;
-    letter-spacing: 2px;
-    font-weight: 700;
+    font-size: 12px;
     color: var(--gold-dark);
-    margin-bottom: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
 }
 
 .textlink {
-    text-decoration: none;
     color: var(--gold-dark);
     font-weight: 700;
+    text-decoration: none;
 }
 
 .textlink:hover {
@@ -466,97 +562,92 @@ nav a[aria-current="page"] {
     margin-top: auto;
 }
 
-.statement {
-    padding: 110px 0;
-    text-align: center;
-}
-
-.statement h2 {
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    max-width: 1000px;
-    margin: 0 auto 30px;
-}
-
-.statement p {
-    max-width: 850px;
-    margin: auto;
-    font-size: 20px;
-}
-
 .region {
     text-decoration: none;
-    transition: border-color .2s;
+    transition: background .2s, border-color .2s;
 }
 
 .region:hover {
-    border-color: var(--gold);
     background: #fffdf6;
+    border-color: var(--gold);
 }
 
-.region h3 {
-    font-size: 21px;
-}
+/* FAQ */
 
 .faq {
     max-width: 950px;
-    margin: 40px auto 0;
+    margin-top: 30px;
 }
 
 details {
     border-bottom: 1px solid var(--border);
-    padding: 23px 0;
+    padding: 22px 0;
 }
 
 summary {
     cursor: pointer;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
 }
 
 details p {
-    margin: 20px 0 0;
     color: var(--gray);
+    margin: 15px 0 0;
 }
 
-.contact-section {
-    text-align: center;
+/* KONTAKT */
+
+.contact {
     padding: 100px 0;
+    text-align: center;
 }
 
-.contact-section p {
-    max-width: 760px;
+.contact h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.contact p {
+    max-width: 800px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.contact-section .buttons {
+.contact .buttons {
     justify-content: center;
+}
+
+.contact-values {
+    color: var(--gold-light) !important;
+    font-size: 22px;
 }
 
 .contact-details {
     margin-top: 30px;
-    font-size: 16px;
 }
 
+/* FOOTER */
+
 footer {
-    padding: 45px 0;
+    background: #ffffff;
     border-top: 1px solid var(--border);
+    padding: 40px 0;
+    font-size: 14px;
+    color: var(--gray);
 }
 
 .footer-inner {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 40px;
+    align-items: flex-start;
+    gap: 30px;
 }
 
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 20px;
-    max-width: 650px;
-    font-size: 14px;
+    gap: 14px 20px;
+    max-width: 700px;
 }
 
 .footer-links a {
@@ -567,16 +658,15 @@ footer {
     color: var(--gold-dark);
 }
 
-.small {
-    font-size: 13px;
-    color: var(--gray);
+footer .logo {
+    color: var(--black);
 }
 
 .skip-link {
     position: absolute;
     left: 10px;
     top: -100px;
-    background: #fff;
+    background: #ffffff;
     padding: 12px;
     z-index: 999;
 }
@@ -584,6 +674,8 @@ footer {
 .skip-link:focus {
     top: 10px;
 }
+
+/* TABLET */
 
 @media (max-width: 900px) {
 
@@ -597,18 +689,16 @@ footer {
     }
 
     .grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .product-visual {
-        min-height: 400px;
-    }
-
-    section {
+    .section {
         padding: 65px 0;
     }
 
 }
+
+/* SMARTPHONE */
 
 @media (max-width: 600px) {
 
@@ -616,29 +706,64 @@ footer {
         width: calc(100% - 32px);
     }
 
-    .grid {
-        grid-template-columns: 1fr;
+    .header-inner {
+        gap: 18px;
     }
 
     nav {
-        gap: 14px;
+        gap: 12px;
     }
 
     nav a {
         font-size: 13px;
     }
 
-    .hero {
-        padding: 55px 0;
+    .campaign {
+        padding: 15px 0 40px;
     }
 
-    .hero h1 {
-        font-size: clamp(2.6rem, 11vw, 4rem);
+    .campaign-logo {
+        margin-bottom: 20px;
     }
 
-    .product-visual {
-        min-height: 340px;
-        padding: 25px;
+    .campaign h1 {
+        font-size: clamp(2.5rem, 11vw, 4rem);
+    }
+
+    .campaign-products {
+        gap: 13px;
+    }
+
+    .campaign-product img {
+        border-radius: 11px;
+    }
+
+    .campaign-product h2 {
+        font-size: clamp(1rem, 4.3vw, 1.4rem);
+        margin: 14px 0 8px;
+    }
+
+    .campaign-product p {
+        font-size: 14px;
+    }
+
+    .gold-rule {
+        margin: 25px 0 32px;
+    }
+
+    .campaign-subtitle {
+        margin-bottom: 25px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .section,
+    .statement,
+    .contact {
+        padding: 50px 0;
     }
 
     .buttons .btn {
@@ -646,15 +771,19 @@ footer {
     }
 
     .card {
-        padding: 25px;
+        padding: 24px;
     }
 
-    .statement {
-        padding: 65px 0;
+    .lead {
+        font-size: 17px;
     }
 
-    .contact-section {
-        padding: 65px 0;
+    .classic-detail figure {
+        order: 2;
+    }
+
+    .concept-note {
+        font-size: 11px;
     }
 
 }
@@ -683,7 +812,7 @@ footer {
 
 <!-- HEADER -->
 
-<header class="header">
+<header>
 
     <div class="container header-inner">
 
@@ -724,54 +853,136 @@ footer {
 
 <main id="main">
 
-<!-- HERO -->
+<!-- HAUPTBEREICH WIE AUF DER BILDVORLAGE -->
 
 <div class="container">
 
-    <div class="breadcrumb">
+    <nav class="breadcrumb"
+         aria-label="Brotkrumennavigation">
 
         <a href="/">Startseite</a>
         / Snackautomaten &amp; Smart Fridges
 
-    </div>
+    </nav>
 
-    <section class="hero">
+    <section class="campaign">
 
-        <p class="eyebrow">
+        <div class="campaign-logo">
+
+            BODA
+
+            <span>SNACKS</span>
+
+        </div>
+
+        <div class="gold-rule"></div>
+
+        <p class="campaign-kicker">
+
             Wir leben Innovation.
+
         </p>
 
         <h1>
+
             Verpflegung.
-            <span class="gold">Neu gedacht.</span>
+
+            <br>
+
+            <span>Neu gedacht.</span>
+
         </h1>
 
-        <p class="hero-subtitle">
+        <p class="campaign-subtitle">
 
-            SMART FRIDGES · SNACKAUTOMATEN · UNTERNEHMENSSHOPS
+            Smart Fridges · Snackautomaten · Unternehmensshops
 
         </p>
 
-        <p class="lead">
+        <div class="campaign-products">
 
-            Die Arbeitswelt verändert sich.
-            Warum sollte Ihre Verpflegung stehen bleiben?
+            <!-- SMART FRIDGE LINKS -->
 
-            Entdecken Sie moderne Versorgungslösungen,
-            die sich an Ihrem Unternehmen,
-            Ihren Mitarbeitern und Ihren wirtschaftlichen
-            Anforderungen orientieren.
+            <a href="#smartfridge"
+               class="campaign-product">
+
+                <img
+                    src="smartfridge-boda.jpg"
+                    alt="Konzeptabbildung eines modernen Smart Fridge in einer Unternehmenslounge"
+                    width="413"
+                    height="520"
+                    fetchpriority="high">
+
+                <h2>Smart Fridges</h2>
+
+                <p>
+
+                    Die nächste Generation.
+
+                </p>
+
+            </a>
+
+            <!-- SNACKAUTOMAT RECHTS -->
+
+            <a href="#klassische-automaten"
+               class="campaign-product">
+
+                <img
+                    src="snackautomat-boda.jpg"
+                    alt="Konzeptabbildung eines modernen Snack- und Getränkeautomaten für Unternehmen"
+                    width="413"
+                    height="520">
+
+                <h2>Snackautomaten</h2>
+
+                <p>
+
+                    Bewährte Technik.
+
+                    <br>
+
+                    Modern gedacht.
+
+                </p>
+
+            </a>
+
+        </div>
+
+        <p class="concept-note">
+
+            KI-generierte Konzeptabbildungen.
+            Geräte, Ausstattung und Sortiment nach Vereinbarung.
+
+        </p>
+
+        <div class="gold-rule"></div>
+
+        <p class="campaign-claim">
+
+            Innovation, die sich auszahlt.
+
+        </p>
+
+        <p class="campaign-values">
+
+            Fortschritt. Qualität. Wirtschaftlichkeit.
 
         </p>
 
         <div class="buttons">
 
-            <a href="#smartfridge" class="btn">
-                Die nächste Generation entdecken →
+            <a href="#kontakt" class="btn">
+
+                Jetzt Versorgung neu denken →
+
             </a>
 
-            <a href="#snackautomaten" class="btn btn-outline">
-                Klassische Snackautomaten
+            <a href="#loesungen" class="btn btn-outline">
+
+                Lösungen entdecken
+
             </a>
 
         </div>
@@ -780,22 +991,18 @@ footer {
 
 </div>
 
-<div class="brand-strip">
+<!-- SMART FRIDGE PREMIUM -->
 
-    FORTSCHRITT. QUALITÄT. WIRTSCHAFTLICHKEIT.
-
-</div>
-
-<!-- SMART FRIDGE – PREMIUM HAUPTBEREICH -->
-
-<section id="smartfridge" class="dark">
+<section class="section dark" id="smartfridge">
 
     <div class="container two-columns">
 
         <div>
 
             <p class="eyebrow">
-                Next Generation Food &amp; Beverage
+
+                Die nächste Generation der Verpflegung
+
             </p>
 
             <h2>
@@ -805,59 +1012,81 @@ footer {
                 <br>
 
                 <span class="gold">
+
                     Ein neuer Standard.
+
                 </span>
 
             </h2>
 
             <p>
 
-                Der Smart Fridge steht für die nächste Generation
-                der betrieblichen Verpflegung.
+                Die Arbeitswelt verändert sich.
+                Zeit, auch die Verpflegung neu zu denken.
 
-                Keine klassische Produktausgabe über Spiralen,
-                sondern ein modernes Einkaufserlebnis
-                direkt am Arbeitsplatz.
+                Smart Fridges verbinden moderne Technologie,
+                flexible Einkaufsmöglichkeiten und
+                zeitgemäßen Mitarbeiterkomfort.
 
             </p>
 
             <p>
 
-                Je nach System öffnen Ihre Mitarbeiter
-                den Kühlschrank, wählen ihre gewünschten
-                Produkte und bezahlen digital.
-                Einfach, flexibel und zeitgemäß.
+                Je nach eingesetztem System öffnen
+                Ihre Mitarbeiter den Kühlschrank,
+                wählen ihre gewünschten Produkte
+                und bezahlen digital.
+
+                Einfach. Flexibel. Zeitgemäß.
 
             </p>
 
             <ul class="checklist">
 
                 <li>
+
                     Intelligente Produkterkennung
                     je nach Geräteausstattung
+
                 </li>
 
                 <li>
-                    Digitale und kontaktlose Bezahlmöglichkeiten
+
+                    Digitale und kontaktlose Bezahlsysteme
+
                 </li>
 
                 <li>
-                    Flexible Sortimentsgestaltung
-                </li>
 
-                <li>
-                    Digitale Bestandsüberwachung
+                    Bestandsüberwachung und Telemetrie
                     bei entsprechender Systemausstattung
+
                 </li>
 
                 <li>
-                    Geeignet für moderne Unternehmensshops,
-                    Büros und Hotels
+
+                    Flexible Sortimentsgestaltung
+
                 </li>
 
                 <li>
+
+                    Snacks, Getränke und geeignete
+                    gekühlte Lebensmittel
+
+                </li>
+
+                <li>
+
                     Einkaufsmöglichkeiten rund um die Uhr
                     bei entsprechendem Standortzugang
+
+                </li>
+
+                <li>
+
+                    Für Unternehmen, Büros und Hotels
+
                 </li>
 
             </ul>
@@ -874,30 +1103,38 @@ footer {
 
         </div>
 
-        <div class="product-visual smart-visual">
+        <figure>
 
-            <span>INTELLIGENT RETAIL</span>
+            <img
+                src="smartfridge-boda.jpg"
+                class="detail-image"
+                alt="Visualisierung eines Smart Fridge für moderne Mitarbeiterverpflegung"
+                width="413"
+                height="520"
+                loading="lazy">
 
-            <strong>SMART FRIDGE</strong>
+            <figcaption>
 
-            <p>
-                Öffnen. Auswählen. Digital bezahlen.
-            </p>
+                Konzeptabbildung – konkrete Ausführung nach Angebot.
 
-        </div>
+            </figcaption>
+
+        </figure>
 
     </div>
 
 </section>
 
-<!-- INNOVATION -->
+<!-- UNSERE PHILOSOPHIE -->
 
 <section class="statement">
 
     <div class="container">
 
         <p class="eyebrow">
+
             Unsere Überzeugung
+
         </p>
 
         <h2>
@@ -907,21 +1144,33 @@ footer {
             <br>
 
             <span class="gold">
+
                 Sie muss sich auszahlen.
+
             </span>
 
         </h2>
 
         <p>
 
-            Wir glauben an moderne Technik,
-            wirtschaftlich sinnvolle Konzepte
-            und langfristig funktionierende Zusammenarbeit.
+            Wir arbeiten nicht nur für uns,
+            sondern gemeinsam mit Unternehmen.
 
-            Denn eine gute Versorgungslösung muss nicht nur
-            für den Betreiber funktionieren,
-            sondern vor allem für das Unternehmen
-            und seine Mitarbeiter.
+            Unser Anspruch ist es, moderne
+            Versorgungslösungen zu entwickeln,
+            die für unsere Kunden wirtschaftlich
+            sinnvoll sind und den Alltag ihrer
+            Mitarbeiter verbessern.
+
+        </p>
+
+        <p>
+
+            Denn Fortschritt bedeutet für uns nicht,
+            einfach neue Technik einzusetzen.
+
+            Fortschritt bedeutet,
+            einen echten Mehrwert zu schaffen.
 
         </p>
 
@@ -929,28 +1178,37 @@ footer {
 
 </section>
 
-<!-- KLASSISCHE SNACKAUTOMATEN – SEO -->
+<!-- KLASSISCHE SNACKAUTOMATEN -->
 
-<section class="light" id="snackautomaten">
+<section class="section light"
+         id="klassische-automaten">
 
-    <div class="container two-columns">
+    <div class="container two-columns classic-detail">
 
-        <div class="product-visual automat-visual">
+        <figure>
 
-            <span>CLASSIC VENDING</span>
+            <img
+                src="snackautomat-boda.jpg"
+                class="detail-image"
+                alt="Visualisierung eines schwarzen Snackautomaten mit Getränken und Snacks"
+                width="413"
+                height="520"
+                loading="lazy">
 
-            <strong>SNACKAUTOMATEN</strong>
+            <figcaption>
 
-            <p>
-                Bewährte Technik. Modern gedacht.
-            </p>
+                Konzeptabbildung – konkrete Ausführung nach Angebot.
 
-        </div>
+            </figcaption>
+
+        </figure>
 
         <div>
 
             <p class="eyebrow">
-                Bewährte Versorgungslösungen
+
+                Bewährte Technik. Modern gedacht.
+
             </p>
 
             <h2>
@@ -962,24 +1220,22 @@ footer {
 
             <p>
 
-                Nicht jede Innovation muss das Bewährte ersetzen.
+                Nicht jede Innovation muss das Bewährte
+                ersetzen.
 
                 Klassische Snackautomaten und Getränkeautomaten
-                bieten eine kompakte und flexible Möglichkeit,
-                Mitarbeiter, Kunden und Besucher
-                direkt am Standort zu versorgen.
+                sind eine kompakte Versorgungslösung
+                für Unternehmen, Produktionsbetriebe,
+                Werkstätten, Logistikzentren und Büros.
 
             </p>
 
             <p>
 
-                BODA Snacks entwickelt individuelle Konzepte
-                für Unternehmen, Produktionsbetriebe,
-                Werkstätten, Logistikzentren und Bürogebäude.
-
-                Dabei stehen Wirtschaftlichkeit,
-                Produktauswahl und zuverlässige Betreuung
-                im Mittelpunkt.
+                Mit einer individuell abgestimmten
+                Automatenlösung ermöglichen Sie Ihren
+                Mitarbeitern kurze Wege und eine flexible
+                Versorgung direkt am Arbeitsplatz.
 
             </p>
 
@@ -987,13 +1243,13 @@ footer {
 
                 <li>Snack- und Getränkekombiautomaten</li>
 
-                <li>Gekühlte Getränke und ausgewählte Snacks</li>
+                <li>Moderne Bezahlsysteme</li>
 
-                <li>Moderne Bezahlsysteme nach Geräteausstattung</li>
+                <li>Bedarfsgerechte Sortimentsgestaltung</li>
 
-                <li>Individuell abgestimmtes Sortiment</li>
+                <li>Regelmäßige Warenversorgung nach Vereinbarung</li>
 
-                <li>Befüllung und Betreuung nach Vereinbarung</li>
+                <li>Laufende Betreuung nach Leistungsumfang</li>
 
                 <li>Full-Service ohne eigenen Gerätekauf</li>
 
@@ -1007,10 +1263,9 @@ footer {
 
                 </a>
 
-                <a href="/was-kostet-ein-snackautomat.html"
-                   class="btn btn-outline">
+                <a href="#service" class="btn btn-outline">
 
-                    Wirtschaftlichkeit &amp; Kosten
+                    Full-Service entdecken
 
                 </a>
 
@@ -1024,44 +1279,47 @@ footer {
 
 <!-- PRODUKTPALETTE -->
 
-<section id="loesungen">
+<section class="section" id="loesungen">
 
     <div class="container">
 
-        <div class="text-center">
+        <p class="eyebrow">
 
-            <p class="eyebrow">
-                Unsere Versorgungslösungen
-            </p>
+            Unsere Versorgungslösungen
 
-            <h2>
+        </p>
 
-                Ein Partner.
+        <h2>
 
-                <span class="gold">
-                    Viele Möglichkeiten.
-                </span>
+            Ein Partner.
 
-            </h2>
+            <span class="gold">
 
-            <p class="lead">
+                Viele Möglichkeiten.
 
-                Vom einzelnen Snackautomaten bis zum
-                eigenen Unternehmensshop.
+            </span>
 
-                Wir betrachten nicht nur das Gerät,
-                sondern das gesamte Versorgungskonzept.
+        </h2>
 
-            </p>
+        <p class="lead">
 
-        </div>
+            Vom einzelnen Snackautomaten
+            über intelligente Kühlschranklösungen
+            bis zum eigenen Unternehmensshop.
+
+            Wir betrachten nicht nur das Gerät,
+            sondern das gesamte Versorgungskonzept.
+
+        </p>
 
         <div class="grid">
 
             <article class="card">
 
                 <span class="card-number">
+
                     01 / NEXT GENERATION
+
                 </span>
 
                 <h3>Smart Fridges</h3>
@@ -1069,9 +1327,8 @@ footer {
                 <p>
 
                     Intelligente Kühlschranklösungen
-                    mit modernen Einkaufsmöglichkeiten,
-                    digitaler Technik und flexibler
-                    Sortimentsgestaltung.
+                    für moderne Mitarbeiterverpflegung
+                    und flexible Einkaufsmöglichkeiten.
 
                 </p>
 
@@ -1086,20 +1343,23 @@ footer {
             <article class="card">
 
                 <span class="card-number">
+
                     02 / CLASSIC VENDING
+
                 </span>
 
                 <h3>Snackautomaten</h3>
 
                 <p>
 
-                    Moderne Snackautomaten für Büros,
-                    Produktionsbetriebe, Lagerhallen,
-                    Werkstätten und Unternehmen.
+                    Bewährte Automatenlösungen
+                    für Unternehmen, Industrie,
+                    Bürogebäude und Produktionsbetriebe.
 
                 </p>
 
-                <a href="#snackautomaten" class="textlink">
+                <a href="#klassische-automaten"
+                   class="textlink">
 
                     Snackautomaten entdecken →
 
@@ -1110,7 +1370,9 @@ footer {
             <article class="card">
 
                 <span class="card-number">
+
                     03 / BEVERAGES
+
                 </span>
 
                 <h3>Getränkeautomaten</h3>
@@ -1118,8 +1380,8 @@ footer {
                 <p>
 
                     Gekühlte Getränke direkt am Arbeitsplatz.
-                    Als eigenständige Lösung oder in Kombination
-                    mit einem Snackautomaten.
+                    Als eigenständige Lösung oder
+                    in Kombination mit einem Snackautomaten.
 
                 </p>
 
@@ -1135,17 +1397,18 @@ footer {
             <article class="card">
 
                 <span class="card-number">
+
                     04 / FOOD SOLUTIONS
+
                 </span>
 
                 <h3>Lebensmittelautomaten</h3>
 
                 <p>
 
-                    Erweiterte Versorgungskonzepte
-                    für Standorte mit größerem Bedarf.
-                    Sortiment und Kühltechnik
-                    werden individuell abgestimmt.
+                    Erweiterte Verpflegungslösungen
+                    für geeignete gekühlte Lebensmittel
+                    und unterschiedliche Betriebsanforderungen.
 
                 </p>
 
@@ -1161,7 +1424,9 @@ footer {
             <article class="card">
 
                 <span class="card-number">
+
                     05 / CORPORATE RETAIL
+
                 </span>
 
                 <h3>Unternehmensshops</h3>
@@ -1170,17 +1435,16 @@ footer {
 
                     Ihr eigener Shop im Unternehmen.
 
-                    Mehr Sortimentsfreiheit,
-                    individuelle Gestaltung
-                    und die Möglichkeit,
-                    selbst von den Verkaufserlösen
-                    zu profitieren.
+                    Individuell gestaltet,
+                    mit flexibler Produktauswahl
+                    und eigenen Verkaufserlösen
+                    beim entsprechenden Betreibermodell.
 
                 </p>
 
                 <a href="/" class="textlink">
 
-                    Eigenen Unternehmensshop entdecken →
+                    Unternehmensshop entdecken →
 
                 </a>
 
@@ -1189,7 +1453,9 @@ footer {
             <article class="card">
 
                 <span class="card-number">
+
                     06 / HOSPITALITY
+
                 </span>
 
                 <h3>Hotelshops &amp; Micromarkets</h3>
@@ -1197,17 +1463,15 @@ footer {
                 <p>
 
                     Moderne Selbstbedienungskonzepte
+                    und individuelle Befüllungsservices
                     für Hotels und Beherbergungsbetriebe.
-
-                    Ergänzend prüfen wir individuelle
-                    Befüllungs- und Betreuungslösungen.
 
                 </p>
 
                 <a href="/hotelshop-befuellservice.html"
                    class="textlink">
 
-                    Hotelshop-Lösungen entdecken →
+                    Hotelshops entdecken →
 
                 </a>
 
@@ -1219,14 +1483,16 @@ footer {
 
 </section>
 
-<!-- SERVICE -->
+<!-- FULL SERVICE -->
 
-<section class="light" id="service">
+<section class="section light" id="service">
 
     <div class="container">
 
         <p class="eyebrow">
+
             BODA Snacks Full-Service
+
         </p>
 
         <h2>
@@ -1236,18 +1502,21 @@ footer {
             <br>
 
             <span class="gold">
+
                 Der Service macht den Unterschied.
+
             </span>
 
         </h2>
 
         <p class="lead">
 
-            Moderne Verpflegung beginnt nicht mit dem Kauf
-            eines Gerätes und endet nicht mit der Aufstellung.
+            Eine moderne Versorgung beginnt nicht
+            mit dem Kauf eines Gerätes und endet nicht
+            mit seiner Aufstellung.
 
-            Entscheidend ist das Zusammenspiel aus Technik,
-            Warenversorgung und laufender Betreuung.
+            Entscheidend ist das Zusammenspiel aus
+            Technik, Warenversorgung und Betreuung.
 
         </p>
 
@@ -1255,16 +1524,19 @@ footer {
 
             <article class="card">
 
-                <span class="card-number">01 / PLANUNG</span>
+                <span class="card-number">
+
+                    01 / PLANUNG
+
+                </span>
 
                 <h3>Standort &amp; Konzept</h3>
 
                 <p>
 
-                    Wir betrachten die Anforderungen
-                    Ihres Unternehmens und prüfen,
-                    welche Versorgungslösung
-                    sinnvoll eingesetzt werden kann.
+                    Wir prüfen die Anforderungen
+                    Ihres Unternehmens und entwickeln
+                    eine passende Versorgungslösung.
 
                 </p>
 
@@ -1272,7 +1544,11 @@ footer {
 
             <article class="card">
 
-                <span class="card-number">02 / VERSORGUNG</span>
+                <span class="card-number">
+
+                    02 / VERSORGUNG
+
+                </span>
 
                 <h3>Befüllung &amp; Sortiment</h3>
 
@@ -1288,7 +1564,11 @@ footer {
 
             <article class="card">
 
-                <span class="card-number">03 / BETREUUNG</span>
+                <span class="card-number">
+
+                    03 / BETREUUNG
+
+                </span>
 
                 <h3>Service &amp; Bestandskontrolle</h3>
 
@@ -1311,7 +1591,7 @@ footer {
             <a href="/automatenservice-pforzheim.html"
                class="btn">
 
-                Unseren Automatenservice entdecken →
+                Automatenservice entdecken →
 
             </a>
 
@@ -1330,14 +1610,16 @@ footer {
 
 <!-- WIRTSCHAFTLICHKEIT -->
 
-<section>
+<section class="section" id="kosten">
 
     <div class="container two-columns">
 
         <div>
 
             <p class="eyebrow">
-                Wirtschaftlichkeit statt Standardlösung
+
+                Gemeinsam wirtschaftlich erfolgreich
+
             </p>
 
             <h2>
@@ -1346,35 +1628,48 @@ footer {
 
                 <br>
 
-                <span class="gold">Faire Konzepte.</span>
+                <span class="gold">
+
+                    Faire Konzepte.
+
+                </span>
 
             </h2>
 
             <p>
 
-                Jedes Unternehmen ist anders.
+                Was kostet ein Snackautomat
+                oder Smart Fridge für Unternehmen?
 
-                Mitarbeiterzahl, tägliche Anwesenheit,
-                Schichtbetrieb, Standort und Sortiment
-                beeinflussen die Wirtschaftlichkeit
-                einer Versorgungslösung.
+                Die Antwort hängt nicht allein
+                vom Gerät ab.
 
             </p>
 
             <p>
 
-                Deshalb entwickeln wir Angebote,
-                die sich am tatsächlichen Bedarf orientieren.
+                Mitarbeiterzahl, tägliche Anwesenheit,
+                Standort, erwartete Nachfrage
+                und Serviceumfang bestimmen
+                die Wirtschaftlichkeit.
+
+            </p>
+
+            <p>
+
+                Deshalb entwickeln wir individuelle Angebote,
+                statt jedes Unternehmen in ein
+                vorgefertigtes Standardmodell zu drängen.
 
                 Unser Anspruch ist eine Zusammenarbeit,
-                die für beide Seiten wirtschaftlich sinnvoll ist.
+                die sich für beide Seiten auszahlt.
 
             </p>
 
             <a href="/was-kostet-ein-snackautomat.html"
                class="textlink">
 
-                Mehr über Kosten und Wirtschaftlichkeit →
+                Kosten und Wirtschaftlichkeit entdecken →
 
             </a>
 
@@ -1383,39 +1678,52 @@ footer {
         <div class="card">
 
             <span class="card-number">
+
                 IHRE MÖGLICHKEITEN
+
             </span>
 
-            <h3>Das passende Betreibermodell.</h3>
+            <h3>
+
+                Das passende Betreibermodell.
+
+            </h3>
 
             <ul class="checklist">
 
                 <li>
+
                     Full-Service mit Warenversorgung
                     durch BODA Snacks
+
                 </li>
 
                 <li>
+
                     Eigener Unternehmensshop
                     mit eigenen Verkaufserlösen
+
                 </li>
 
                 <li>
+
                     Smart Fridge als eigenständige
                     Versorgungslösung
+
                 </li>
 
                 <li>
+
                     Befüllungsservice für vorhandene
                     Automaten und Shops
+
                 </li>
 
             </ul>
 
             <p>
 
-                Ausstattung, Zuständigkeiten,
-                Verfügbarkeit und Konditionen
+                Ausstattung, Konditionen und Zuständigkeiten
                 werden individuell vereinbart.
 
             </p>
@@ -1434,12 +1742,14 @@ footer {
 
 <!-- MARKENSTATEMENT -->
 
-<section class="dark statement">
+<section class="statement dark">
 
     <div class="container">
 
         <p class="eyebrow">
+
             BODA SNACKS
+
         </p>
 
         <h2>
@@ -1460,8 +1770,9 @@ footer {
 
             Gemeinsam mit Unternehmen entwickeln wir
             moderne Verpflegungskonzepte,
-            die Mitarbeiterkomfort, Innovation
-            und wirtschaftliche Verantwortung verbinden.
+            die Mitarbeiterkomfort,
+            Innovation und wirtschaftliche Verantwortung
+            miteinander verbinden.
 
         </p>
 
@@ -1471,12 +1782,14 @@ footer {
 
 <!-- REGIONALE SEO-SEITEN -->
 
-<section class="light" id="regionen">
+<section class="section light" id="regionen">
 
     <div class="container">
 
         <p class="eyebrow">
+
             Regional verwurzelt. Zukunftsorientiert.
+
         </p>
 
         <h2>
@@ -1490,10 +1803,10 @@ footer {
 
             BODA Snacks ist Ihr Ansprechpartner
             für moderne Versorgungskonzepte
-            in Pforzheim und den umliegenden Regionen.
+            in Pforzheim und den umliegenden
+            Wirtschaftsregionen.
 
-            Die Betreuung weiterer Standorte
-            prüfen wir individuell.
+            Weitere Standorte prüfen wir individuell.
 
         </p>
 
@@ -1504,9 +1817,7 @@ footer {
 
                 <h3>Snackautomaten Pforzheim</h3>
 
-                <p>
-                    Pforzheim und Enzkreis
-                </p>
+                <p>Pforzheim und Enzkreis</p>
 
                 <span class="textlink">
 
@@ -1621,14 +1932,17 @@ footer {
 
 <!-- MITARBEITERVERPFLEGUNG -->
 
-<section id="mitarbeiterverpflegung">
+<section class="section"
+         id="mitarbeiterverpflegung">
 
     <div class="container two-columns">
 
         <div>
 
             <p class="eyebrow">
-                Moderne Arbeitswelt
+
+                Die moderne Arbeitswelt
+
             </p>
 
             <h2>
@@ -1636,7 +1950,9 @@ footer {
                 Mitarbeiterverpflegung
 
                 <span class="gold">
+
                     ohne eigene Kantine.
+
                 </span>
 
             </h2>
@@ -1646,10 +1962,10 @@ footer {
                 Nicht jedes Unternehmen benötigt
                 eine klassische Kantine.
 
-                Moderne Snackautomaten, Smart Fridges
-                und Unternehmensshops können
-                bestehende Versorgungslücken schließen
-                oder vorhandene Angebote sinnvoll ergänzen.
+                Smart Fridges, Snackautomaten und
+                Unternehmensshops können vorhandene
+                Versorgungslücken schließen
+                oder bestehende Angebote sinnvoll ergänzen.
 
             </p>
 
@@ -1665,7 +1981,7 @@ footer {
             <a href="/mitarbeiterverpflegung-unternehmen.html"
                class="textlink">
 
-                Moderne Mitarbeiterverpflegung entdecken →
+                Mitarbeiterverpflegung entdecken →
 
             </a>
 
@@ -1674,10 +1990,12 @@ footer {
         <div class="card">
 
             <span class="card-number">
-                FÜR MODERNE UNTERNEHMEN
+
+                UNSERE EINSATZBEREICHE
+
             </span>
 
-            <h3>Unsere Einsatzbereiche</h3>
+            <h3>Für moderne Unternehmen.</h3>
 
             <ul class="checklist">
 
@@ -1685,15 +2003,15 @@ footer {
 
                 <li>Industrie und Produktionsbetriebe</li>
 
-                <li>Logistikzentren und Lagerhallen</li>
-
                 <li>Werkstätten und Handwerksbetriebe</li>
+
+                <li>Lagerhallen und Logistikzentren</li>
+
+                <li>Unternehmen mit Schichtbetrieb</li>
 
                 <li>Hotels und Beherbergungsbetriebe</li>
 
                 <li>Kunden- und Wartebereiche</li>
-
-                <li>Unternehmen mit Schichtbetrieb</li>
 
             </ul>
 
@@ -1703,28 +2021,28 @@ footer {
 
 </section>
 
-<!-- FAQ – SUCHMASCHINENRELEVANTE FRAGEN -->
+<!-- FAQ FÜR GOOGLE UND KUNDEN -->
 
-<section class="light" id="faq">
+<section class="section light" id="faq">
 
     <div class="container">
 
-        <div class="text-center">
+        <p class="eyebrow">
 
-            <p class="eyebrow">
-                Gut informiert entscheiden
-            </p>
+            Gut informiert entscheiden
 
-            <h2>Häufig gestellte Fragen.</h2>
+        </p>
 
-        </div>
+        <h2>Häufig gestellte Fragen.</h2>
 
         <div class="faq">
 
             <details>
 
                 <summary>
+
                     Was ist ein Smart Fridge?
+
                 </summary>
 
                 <p>
@@ -1732,8 +2050,8 @@ footer {
                     Ein Smart Fridge ist ein intelligenter
                     Selbstbedienungskühlschrank,
                     der je nach System digitale Bezahlung,
-                    automatische Produkterkennung
-                    und digitale Bestandsüberwachung ermöglicht.
+                    automatische Produkterkennung und
+                    digitale Bestandsüberwachung ermöglicht.
 
                     Nutzer können Produkte direkt
                     aus dem Kühlschrank entnehmen.
@@ -1746,19 +2064,20 @@ footer {
 
                 <summary>
 
-                    Was ist der Unterschied zwischen
-                    einem Smart Fridge und einem Snackautomaten?
+                    Was unterscheidet einen Smart Fridge
+                    von einem Snackautomaten?
 
                 </summary>
 
                 <p>
 
-                    Klassische Snackautomaten geben ausgewählte
-                    Produkte über ein Ausgabesystem aus.
+                    Klassische Snackautomaten geben
+                    ausgewählte Produkte über ein
+                    Ausgabesystem aus.
 
                     Bei Smart Fridges greifen Kunden
-                    je nach eingesetztem System
-                    direkt auf die Produkte zu.
+                    je nach eingesetztem System direkt
+                    auf die Ware im Kühlschrank zu.
 
                     Beide Systeme haben unterschiedliche
                     Vorteile hinsichtlich Sortiment,
@@ -1772,8 +2091,7 @@ footer {
 
                 <summary>
 
-                    Was kostet ein Snackautomat
-                    für ein Unternehmen?
+                    Was kostet ein Snackautomat für Unternehmen?
 
                 </summary>
 
@@ -1808,11 +2126,13 @@ footer {
 
                 <p>
 
-                    Nein. Bei einem vereinbarten Full-Service-Modell
-                    ist ein eigener Gerätekauf nicht erforderlich.
+                    Nein. Bei einem vereinbarten
+                    Full-Service-Modell ist ein eigener
+                    Gerätekauf nicht erforderlich.
 
-                    Aufstellung, Warenversorgung und Betreuung
-                    richten sich nach dem individuellen Angebot.
+                    Aufstellung, Warenversorgung
+                    und Betreuung richten sich nach
+                    dem individuellen Angebot.
 
                 </p>
 
@@ -1846,7 +2166,49 @@ footer {
 
                 <summary>
 
-                    Können vorhandene Automaten
+                    Wer befüllt und betreut den Snackautomaten?
+
+                </summary>
+
+                <p>
+
+                    BODA Snacks kann die Warenversorgung,
+                    Befüllung und weitere Betreuung
+                    im vereinbarten Leistungsumfang übernehmen.
+
+                    Die konkreten Zuständigkeiten werden
+                    vor Beginn des Services vereinbart.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+
+                    Nutzen Smart Fridges eine digitale Bestandsüberwachung?
+
+                </summary>
+
+                <p>
+
+                    Moderne Smart Fridges können abhängig
+                    von der eingesetzten Technologie
+                    digitale Bestandsdaten und Telemetrie nutzen.
+
+                    Dadurch lassen sich Nachfüllungen
+                    und Warenbestände gezielter planen.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+
+                    Können vorhandene Snackautomaten
                     durch BODA Snacks befüllt werden?
 
                 </summary>
@@ -1873,31 +2235,6 @@ footer {
 
                 <summary>
 
-                    Nutzen Smart Fridges und Snackautomaten
-                    eine digitale Bestandsüberwachung?
-
-                </summary>
-
-                <p>
-
-                    Moderne Geräte können abhängig
-                    von der eingesetzten Technik
-                    Telemetrie und digitale Bestandsdaten nutzen.
-
-                    Dadurch lassen sich Nachfüllungen
-                    und Warenbestände gezielter planen.
-
-                    Der konkrete Funktionsumfang
-                    richtet sich nach dem gewählten System.
-
-                </p>
-
-            </details>
-
-            <details>
-
-                <summary>
-
                     In welchen Regionen bietet
                     BODA Snacks Automatenservice an?
 
@@ -1906,10 +2243,9 @@ footer {
                 <p>
 
                     Unser regionaler Schwerpunkt liegt
-                    in Baden-Württemberg,
-                    insbesondere in Pforzheim,
-                    Böblingen, Stuttgart, Calw,
-                    Karlsruhe und Ludwigsburg.
+                    in Baden-Württemberg, insbesondere
+                    in Pforzheim, Böblingen, Stuttgart,
+                    Calw, Karlsruhe und Ludwigsburg.
 
                     Weitere Standorte prüfen wir individuell.
 
@@ -1923,9 +2259,9 @@ footer {
 
 </section>
 
-<!-- KONTAKT – KEIN GENERATOR -->
+<!-- KONTAKT OHNE GENERATOR -->
 
-<section class="dark contact-section" id="kontakt">
+<section class="contact dark" id="kontakt">
 
     <div class="container">
 
@@ -1949,13 +2285,13 @@ footer {
 
         </h2>
 
-        <p style="font-size: 22px; color: #e6cb81;">
+        <p class="contact-values">
 
             Fortschritt. Qualität. Wirtschaftlichkeit.
 
         </p>
 
-        <p style="font-size: 19px;">
+        <p style="font-size: 20px;">
 
             Entdecken Sie die Möglichkeiten
             moderner Unternehmensverpflegung.
@@ -1981,15 +2317,35 @@ footer {
 
         <div class="contact-details">
 
-            <a href="mailto:kontakt@boda-snacks.de">
+            <p>
 
-                kontakt@boda-snacks.de
+                <a href="mailto:kontakt@boda-snacks.de">
 
-            </a>
+                    kontakt@boda-snacks.de
+
+                </a>
+
+                <br>
+
+                <a href="tel:+4972317703719">
+
+                    07231 7703719
+
+                </a>
+
+                <br>
+
+                <a href="tel:+491776901863">
+
+                    0177 6901863
+
+                </a>
+
+            </p>
 
         </div>
 
-        <p style="font-size: 13px; margin-top: 25px;">
+        <p style="font-size: 14px;">
 
             Persönlich. Unverbindlich. Individuell.
 
@@ -2012,6 +2368,7 @@ footer {
             <a href="/" class="logo">
 
                 BODA
+
                 <span>SNACKS</span>
 
             </a>
@@ -2019,12 +2376,14 @@ footer {
             <p style="margin-top: 20px;">
 
                 <strong>
+
                     Innovation, die sich auszahlt.
+
                 </strong>
 
             </p>
 
-            <p class="small">
+            <p>
 
                 Du hast den Hunger, wir die Snacks.
 
@@ -2038,28 +2397,38 @@ footer {
 
         <div class="footer-links">
 
-            <a href="/">Unternehmensshops</a>
+            <a href="/">Startseite</a>
 
             <a href="#smartfridge">Smart Fridges</a>
 
             <a href="/snackautomaten.html">
+
                 Snackautomaten
+
             </a>
 
             <a href="/mitarbeiterverpflegung-unternehmen.html">
+
                 Mitarbeiterverpflegung
+
             </a>
 
             <a href="/snackautomaten-befuellen-lassen.html">
+
                 Befüllungsservice
+
             </a>
 
             <a href="/hotelshop-befuellservice.html">
+
                 Hotelshops
+
             </a>
 
             <a href="/was-kostet-ein-snackautomat.html">
+
                 Wirtschaftlichkeit
+
             </a>
 
             <a href="#regionen">Regionen</a>
