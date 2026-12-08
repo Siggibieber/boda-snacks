@@ -1,7 +1,7 @@
 /* =========================================================
    BODA SNACKS
    Zentrale Einwilligungssteuerung
-   Version 2026-12-08
+   Version 2026-12-08-2
 
    Google Analytics 4 / Basic Consent Mode
    Automatisches Cookie-Banner
@@ -199,7 +199,9 @@
 
     ];
 
-    document.cookie.split(';').forEach(cookie => {
+    let cookies;
+    try { cookies = document.cookie; } catch (_) { return; }
+    cookies.split(';').forEach(cookie => {
 
       const name =
         cookie.split('=')[0].trim();
@@ -366,8 +368,12 @@
 
         position: fixed !important;
 
-        bottom: 20px;
-        left: 20px;
+        bottom: 20px !important;
+        left: 20px !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        margin: 0 !important;
 
         z-index: 99999;
 
@@ -461,7 +467,7 @@
 
       }
 
-      [data-boda-consent-panel] .cookie-actions {
+      [data-boda-consent-panel] .boda-consent-actions {
 
         display: grid;
 
@@ -475,7 +481,7 @@
       }
 
       [data-boda-consent-panel]
-      .cookie-actions button {
+      .boda-consent-actions button {
 
         min-height: 48px;
 
@@ -485,9 +491,9 @@
 
         border-radius: 8px;
 
-        background: #f8f6f0;
+        background: #f8f6f0 !important;
 
-        color: #151515;
+        color: #151515 !important;
 
         font: 700 14px Arial, sans-serif;
 
@@ -498,13 +504,13 @@
       }
 
       [data-boda-consent-panel]
-      .cookie-actions button:hover {
+      .boda-consent-actions button:hover {
 
-        background: #eee5cf;
+        background: #eee5cf !important;
 
       }
 
-      #cookie-close {
+      #boda-consent-close {
 
         margin-top: 15px;
 
@@ -524,7 +530,7 @@
 
       }
 
-      #cookie-close[hidden] {
+      #boda-consent-close[hidden] {
 
         display: none !important;
 
@@ -621,7 +627,7 @@
     const element =
       document.createElement('aside');
 
-    element.id = 'cookie-panel';
+    element.id = 'boda-consent-dialog';
 
     element.hidden = true;
 
@@ -668,7 +674,7 @@
 
       <p>
 
-        <a href="/datenschutz.html">
+        <a href="${location.hostname === 'kaffee.boda-snacks.de' ? '/datenschutz.html' : '/Datenschutz.html'}">
 
           Weitere Informationen zum Datenschutz
 
@@ -676,16 +682,16 @@
 
       </p>
 
-      <div class="cookie-actions">
+      <div class="boda-consent-actions">
 
-        <button id="cookie-decline"
+        <button id="boda-consent-decline"
                 type="button">
 
           Ohne Analyse
 
         </button>
 
-        <button id="cookie-accept"
+        <button id="boda-consent-accept"
                 type="button">
 
           Analyse erlauben
@@ -694,7 +700,7 @@
 
       </div>
 
-      <button id="cookie-close"
+      <button id="boda-consent-close"
               type="button"
               hidden>
 
@@ -762,7 +768,7 @@
     panel.style.display =
       visible ? 'block' : 'none';
 
-    panel.classList.toggle('open', visible);
+
 
     if (settings) {
 
@@ -781,7 +787,7 @@
 
     if (visible && focus && decline) {
 
-      decline.focus();
+      decline.focus({ preventScroll: true });
 
     }
 
@@ -883,12 +889,7 @@
 
     apply();
 
-    const target =
-      returnFocus?.isConnected
-        ? returnFocus
-        : settings;
-
-    target?.focus();
+    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
 
     returnFocus = null;
 
@@ -983,53 +984,11 @@
 
     );
 
-    accept = panel?.querySelector(
-
-      '#cookie-accept, ' +
-
-      '#boda-cookie-accept, ' +
-
-      '#cookieAccept, ' +
-
-      '#cookie-yes, ' +
-
-      '#yes-analytics'
-
-    );
-
-    decline = panel?.querySelector(
-
-      '#cookie-decline, ' +
-
-      '#boda-cookie-decline, ' +
-
-      '#cookieDecline, ' +
-
-      '#cookie-no, ' +
-
-      '#no-analytics'
-
-    );
-
-    /* Neues Banner auf Seiten ohne eigenes Banner */
-
-    if (!panel || !accept || !decline) {
-
-      if (panel) {
-
-        panel.remove();
-
-      }
-
-      panel = createBanner();
-
-      accept =
-        panel.querySelector('#cookie-accept');
-
-      decline =
-        panel.querySelector('#cookie-decline');
-
-    }
+    // Use one tested banner across every old and new page; keep footer settings.
+    if (panel) panel.remove();
+    panel = createBanner();
+    accept = panel.querySelector('#boda-consent-accept');
+    decline = panel.querySelector('#boda-consent-decline');
 
     /* Vorhandene Cookie-Einstellungen übernehmen */
 
@@ -1054,7 +1013,7 @@
     }
 
     close =
-      panel.querySelector('#cookie-close');
+      panel.querySelector('#boda-consent-close');
 
     panel.dataset.bodaConsentPanel = '';
 
@@ -1108,7 +1067,7 @@
 
         show(false);
 
-        (returnFocus || settings)?.focus();
+        (returnFocus || settings)?.focus({ preventScroll: true });
 
         returnFocus = null;
 
@@ -1122,7 +1081,7 @@
 
         show(false);
 
-        (returnFocus || settings)?.focus();
+        (returnFocus || settings)?.focus({ preventScroll: true });
 
         returnFocus = null;
 

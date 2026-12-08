@@ -2264,6 +2264,7 @@ p{
 }
 </style>
 
+<script defer src="/boda-consent.js?v=20261208-2"></script>
 </head>
 
 
@@ -3373,7 +3374,7 @@ Weitere Angaben
 <span>
   Ich habe die
   <a
-    href="https://boda-snacks.de/datenschutz.html"
+    href="https://boda-snacks.de/Datenschutz.html"
     target="_blank"
     rel="noopener noreferrer"
   >Datenschutzerklärung von BODA Snacks</a>
@@ -5211,7 +5212,7 @@ Ihr Automatenservice aus Pforzheim.
   Impressum
 </a>
 
-<a href="datenschutz.html">
+<a href="Datenschutz.html">
   Datenschutz
 </a>
 
@@ -5245,7 +5246,7 @@ Ihr Automatenservice aus Pforzheim.
   Impressum
 </a>
 
-<a href="datenschutz.html">
+<a href="Datenschutz.html">
   Datenschutz
 </a>
 
@@ -5308,7 +5309,7 @@ Sie können Ihre Auswahl jederzeit
 
 <p>
 
-<a href="datenschutz.html">
+<a href="Datenschutz.html">
   Informationen zum Datenschutz
 </a>
 
@@ -6500,417 +6501,7 @@ showStep(0);
 }
 
 
-/* =========================================================
-   COOKIE + GA4
-   ========================================================= */
-
-const preview =
-  document.documentElement.dataset.preview === "true" ||
-  location.protocol === "file:";
-
-
-const analyticsId =
-  "G-6RJ6RX8XWZ";
-
-
-const consentKey =
-  "boda-consent-v2";
-
-
-const panel =
-  document.getElementById(
-    "cookie-panel"
-  );
-
-
-const settings =
-  document.getElementById(
-    "cookie-settings"
-  );
-
-
-const close =
-  document.getElementById(
-    "cookie-close"
-  );
-
-
-const accept =
-  document.getElementById(
-    "cookie-accept"
-  );
-
-
-const decline =
-  document.getElementById(
-    "cookie-decline"
-  );
-
-
-let consent = null;
-let analyticsLoaded = false;
-let reopened = false;
-
-
-const readConsent = () => {
-
-  try{
-
-    const saved =
-      JSON.parse(
-        localStorage.getItem(
-          consentKey
-        )
-      );
-
-
-    if(
-      saved &&
-      typeof saved.analytics === "boolean" &&
-      Number.isFinite(saved.at) &&
-      Date.now() - saved.at <
-      180 * 86400000
-    ){
-
-      return saved;
-
-    }
-
-  }
-
-  catch(_){}
-
-
-  return null;
-
-};
-
-
-const loadAnalytics = () => {
-
-  if(
-    preview ||
-    analyticsLoaded
-  ){
-
-    return;
-
-  }
-
-
-  analyticsLoaded =
-    true;
-
-
-  window[
-    "ga-disable-" +
-    analyticsId
-  ] = false;
-
-
-  window.dataLayer =
-    window.dataLayer ||
-    [];
-
-
-  window.gtag =
-    function(){
-
-      window.dataLayer.push(
-        arguments
-      );
-
-    };
-
-
-  window.gtag(
-    "js",
-    new Date()
-  );
-
-
-  window.gtag(
-    "config",
-    analyticsId,
-    {
-      allow_google_signals:false,
-      allow_ad_personalization_signals:false
-    }
-  );
-
-
-  const script =
-    document.createElement(
-      "script"
-    );
-
-
-  script.async =
-    true;
-
-
-  script.id =
-    "boda-analytics";
-
-
-  script.src =
-    "https://www.googletagmanager.com/gtag/js?id=" +
-    analyticsId;
-
-
-  document.head.appendChild(
-    script
-  );
-
-};
-
-
-const eraseAnalyticsCookies = () => {
-
-  const hostname =
-    location.hostname;
-
-
-  const domains = [
-    "",
-    hostname,
-    "." + hostname,
-    "boda-snacks.de",
-    ".boda-snacks.de"
-  ];
-
-
-  document.cookie
-    .split(";")
-    .forEach(
-      cookie => {
-
-        const name =
-          cookie
-            .split("=")[0]
-            .trim();
-
-
-        if(
-          name === "_ga" ||
-          name.startsWith("_ga_") ||
-          name === "_gid" ||
-          name.startsWith("_gat")
-        ){
-
-          domains.forEach(
-            domain => {
-
-              document.cookie =
-                name +
-                "=; Max-Age=0; path=/" +
-                (
-                  domain
-                    ? "; domain=" + domain
-                    : ""
-                ) +
-                "; SameSite=Lax";
-
-            }
-          );
-
-        }
-
-      }
-    );
-
-};
-
-
-const choose =
-  analytics => {
-
-    consent = {
-      analytics,
-      at:Date.now()
-    };
-
-
-    try{
-
-      localStorage.setItem(
-        consentKey,
-        JSON.stringify(
-          consent
-        )
-      );
-
-
-      localStorage.removeItem(
-        "bodaCookiesAccepted"
-      );
-
-    }
-
-    catch(_){}
-
-
-    panel.hidden =
-      true;
-
-
-    if(
-      reopened &&
-      settings
-    ){
-
-      settings.focus();
-
-    }
-
-
-    if(analytics){
-
-      loadAnalytics();
-
-    }
-
-
-    else{
-
-      window[
-        "ga-disable-" +
-        analyticsId
-      ] = true;
-
-
-      const hadAnalytics =
-        analyticsLoaded;
-
-
-      document
-        .getElementById(
-          "boda-analytics"
-        )
-        ?.remove();
-
-
-      eraseAnalyticsCookies();
-
-
-      if(hadAnalytics){
-
-        location.reload();
-
-      }
-
-    }
-
-  };
-
-
-if(accept){
-
-  accept.addEventListener(
-    "click",
-    () => choose(true)
-  );
-
-}
-
-
-if(decline){
-
-  decline.addEventListener(
-    "click",
-    () => choose(false)
-  );
-
-}
-
-
-if(settings){
-
-  settings.addEventListener(
-    "click",
-    () => {
-
-      reopened =
-        true;
-
-
-      panel.hidden =
-        false;
-
-
-      close.hidden =
-        !consent;
-
-
-      decline?.focus();
-
-    }
-  );
-
-}
-
-
-if(close){
-
-  close.addEventListener(
-    "click",
-    () => {
-
-      panel.hidden =
-        true;
-
-
-      settings?.focus();
-
-    }
-  );
-
-}
-
-
-if(!preview){
-
-  if(settings){
-
-    settings.hidden =
-      false;
-
-  }
-
-
-  consent =
-    readConsent();
-
-
-  if(!consent){
-
-    panel.hidden =
-      false;
-
-  }
-
-
-  else if(consent.analytics){
-
-    loadAnalytics();
-
-  }
-
-
-  else{
-
-    window[
-      "ga-disable-" +
-      analyticsId
-    ] = true;
-
-
-    eraseAnalyticsCookies();
-
-  }
-
-}
-
+/* Analytics zentral. */
 })();
 </script>
 

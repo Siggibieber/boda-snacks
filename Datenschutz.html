@@ -1,80 +1,616 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Informationen zur Datenverarbeitung auf boda-snacks.de, im BODA Snack-Shop und bei Kontaktaufnahmen.">
-<meta name="robots" content="index,follow">
-<title>Datenschutzerklärung | BODA Snacks</title>
-<style>
-:root{--ink:#171717;--gold:#cda449;--gold-dark:#765813;--paper:#f8f7f3;--card:#fff;--muted:#5d605e;--line:#e4e2db;--soft:#fbf5e5}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.3rem}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--gold-dark);text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #1976c5;outline-offset:4px}.container{width:min(1120px,calc(100% - 36px));margin:auto}.skip{position:absolute;transform:translateY(-160%);top:5px;left:15px;z-index:5;background:white;padding:10px;color:#171717}.skip:focus{transform:translateY(0)}.site-header{background:var(--ink);color:white;border-bottom:4px solid var(--gold)}.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0}.logo{text-decoration:none;color:white;line-height:1;font-size:24px;letter-spacing:.04em;font-weight:900;white-space:nowrap}.logo span{color:var(--gold)}.logo small{font-size:10px;display:block;letter-spacing:.16em;margin-top:9px;color:#d6d6d6;font-weight:500}.nav-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.nav-links a{text-decoration:none;color:white;min-height:44px;display:inline-flex;align-items:center;padding:9px 11px;border-radius:9px}.nav-links .gold{color:#171717;background:var(--gold);font-weight:800;padding-inline:19px}.nav-links a:hover{background:#343434}.nav-links .gold:hover{background:#e5bf6e}.hero{background:white;padding:55px 0 40px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;color:var(--gold-dark);font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(36px,5vw,57px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 17px}h2{font-size:clamp(21px,2.5vw,27px);letter-spacing:-.02em;line-height:1.25;margin:5px 0 16px}h3{font-size:18px;line-height:1.4}.hero p{max-width:720px;color:var(--muted);margin:0;font-size:17px}.status{margin-top:22px;border-left:4px solid var(--gold);background:var(--soft);padding:16px 19px;border-radius:0 10px 10px 0;font-size:14px;max-width:810px}.content-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px;align-items:start;padding:34px 0 64px}.toc{position:sticky;top:18px;padding:19px 21px;border:1px solid var(--line);background:var(--card);border-radius:15px}.toc p{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.toc a{display:block;text-decoration:none;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.35}.toc a:last-child{border:0}.sections{display:grid;gap:17px;min-width:0}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:30px 34px;overflow-wrap:anywhere}.panel p{margin:0 0 13px}.panel p:last-child{margin-bottom:0}.panel ul{padding-left:22px}.panel li+li{margin-top:7px}.sec-label{display:block;color:var(--gold-dark);font-size:11px;letter-spacing:.13em;font-weight:800;margin-bottom:8px}.address{font-style:normal;background:var(--paper);border-left:3px solid var(--gold);padding:18px 21px;max-width:500px;margin:18px 0}.address strong{display:block}.callout{border:1px solid #e6d4a7;background:var(--soft);border-radius:10px;padding:15px 18px;margin:16px 0}.small{font-size:14px;color:var(--muted)}.button-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}.back-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;background:var(--gold);color:#171717;font-weight:800;padding:12px 19px;min-height:46px}.back-btn:hover{background:#e5bf6e}.light-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;background:#fff;color:#171717;border:1px solid #c6c0b4;font-weight:650;padding:12px 19px;min-height:46px}.site-footer{background:var(--ink);color:#e4e4e4;padding:33px 0 22px}.foot-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px}.foot-brand{font-weight:900;color:white;font-size:21px}.foot-brand span{color:var(--gold)}.foot-row p{font-size:13px;color:#bcbcbc}.foot-links{display:flex;gap:12px 22px;flex-wrap:wrap}.foot-links a{color:white;font-size:14px}.foot-meta{margin-top:28px;padding-top:15px;border-top:1px solid #414141;font-size:12px;color:#c9c9c9}
-@media(max-width:850px){.content-layout{grid-template-columns:1fr}.toc{position:static}.toc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 17px}.nav-row{align-items:flex-start}.hero{padding:42px 0}}@media(max-width:550px){.nav-row{flex-direction:column;gap:17px}.nav-links{gap:6px}.nav-links a{padding:9px 7px}.nav-links .gold{padding-inline:14px}.toc-links{grid-template-columns:1fr}.panel{padding:23px 19px}.hero{padding:34px 0}.content-layout{padding:24px 0 45px}.hero p{font-size:16px}}@media print{.site-header,.toc,.site-footer,.button-row,.skip{display:none!important}.hero{padding:0 0 12px}.content-layout{display:block;padding:0}.panel{border:0;border-bottom:1px solid #bbb;border-radius:0;padding:15px 0;break-inside:avoid}body{background:white;color:black;font-size:11pt}.status{background:white;border:1px solid #ddd}a{color:black}}
-</style>
-</head>
-<body>
-<a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<header class="site-header"><div class="container nav-row">
-  <a class="logo" href="index.html" aria-label="BODA Snacks – Startseite">BODA <span>SNACKS</span><small>DU HAST DEN HUNGER, WIR DIE SNACKS.</small></a>
-  <nav class="nav-links" aria-label="Hauptnavigation"><a href="index.html">Startseite</a><a href="agb.html">AGB</a><a class="gold" href="snack-shop.html">← Zurück zum Snack-Shop</a></nav>
-</div></header>
-<section class="hero"><div class="container"><div class="eyebrow">BODA SNACKS · RECHTLICHES</div><h1>Datenschutzerklärung</h1><p>Informationen zur Datenverarbeitung auf boda-snacks.de, im BODA Snack-Shop und bei Kontaktaufnahmen.</p><div class="status"><strong>BODA Snack-Shop: derzeit Testbetrieb.</strong><br>Der Shop verarbeitet derzeit keine echten Bestellungen oder Zahlungen. Wenn später Bestellsystem, Zahlungsanbieter oder elektronische Widerrufsfunktion aktiviert werden, müssen diese Datenschutzinformationen vorab um die tatsächlich eingesetzten Dienste und konkreten Abläufe ergänzt werden.</div></div></section>
-<main class="container content-layout" id="inhalt">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Datenschutzerklärung | BODA Snacks</title>
 
-<aside class="toc"><p>Datenschutz-Themen</p><div class="toc-links">
-<a href="#verantwortlich">1. Verantwortlicher</a><a href="#hosting">2. GitHub Pages</a><a href="#kontakt">3. Kontakt &amp; Aufbewahrung</a><a href="#mail">4. IONOS E-Mail</a><a href="#formsubmit">5. Kontaktformulare</a><a href="#whatsapp">6. WhatsApp</a><a href="#analytics">7. Google Analytics</a><a href="#searchconsole">8. Search Console</a><a href="#speicher">9. Snack-Shop &amp; Browserspeicher</a><a href="#testcheckout">10. Testbestellprozess</a><a href="#shopstart">11. Geplante Bestellungen</a><a href="#rechte">12. Deine Rechte</a></div></aside>
-<div class="sections">
-<section class="panel" id="verantwortlich"><span class="sec-label">01 / VERANTWORTUNG</span><h2>Verantwortlicher</h2>
-<address class="address"><strong>BODA Snacks GbR</strong>Vertreten durch Andreas Boda und Sandra Boda<br>Erlenweg 34<br>75175 Pforzheim<br>Deutschland<br><a href="tel:+4972317703719">+49 7231 7703719</a><br><a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a></address>
-<p>Über diese Kontaktdaten kannst du Fragen zur Verarbeitung personenbezogener Daten stellen und deine Rechte geltend machen.</p></section>
-<section class="panel" id="hosting"><span class="sec-label">02 / WEBSITEBEREITSTELLUNG</span><h2>Hosting über GitHub Pages</h2>
-<p>Unsere Website und der BODA Snack-Shop werden über GitHub Pages ausgeliefert. Beim Abruf können technische Verbindungsdaten verarbeitet werden, etwa IP-Adresse, angeforderte Seite, Zeitpunkt des Abrufs und Browserinformationen. GitHub gibt an, IP-Adressen von GitHub-Pages-Besuchern auch zu Sicherheitszwecken zu speichern.</p>
-<p>Rechtsgrundlage der für uns erforderlichen Bereitstellung und Absicherung der Website ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem funktionsfähigen, sicheren Internetangebot). Der Umgang von GitHub mit den anfallenden Daten, die Speicherfristen und mögliche Übermittlungen in Drittländer richten sich nach dem tatsächlichen Hosting- und Vertragsverhältnis. GitHub nennt für internationale Übermittlungen unter anderem Standardvertragsklauseln und das EU-US Data Privacy Framework.</p>
-<p>Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutzerklärung</a>. Die Datenübertragung zur Website erfolgt verschlüsselt über HTTPS.</p></section>
-<section class="panel" id="kontakt"><span class="sec-label">03 / KOMMUNIKATION</span><h2>Kontaktaufnahme und Aufbewahrung</h2>
-<p>Bei Anfragen per E-Mail, Telefon, Kontaktformular oder WhatsApp verarbeiten wir die von dir mitgeteilten Kontaktdaten und Nachrichteninhalte, gegebenenfalls auch Informationen zu Unternehmen, Standorten und Versorgungsbedarf. Das dient der Bearbeitung und Beantwortung deiner Anfrage.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage einem Vertrag oder vorvertraglichen Maßnahmen dient. Bei sonstiger geschäftlicher Kommunikation, insbesondere mit Ansprechpartnern von Unternehmen, gilt Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist die Bearbeitung an uns gerichteter Anliegen.</p>
-<p>Nach unserer bisherigen Regelung löschen wir Anfragen ohne anschließenden Vertrag grundsätzlich 30 Tage nach ihrer abschließenden Bearbeitung, soweit keine anderen berechtigten Gründe oder gesetzlichen Aufbewahrungspflichten entgegenstehen. Während laufender Vertragsbeziehungen, zur Erfüllung gesetzlicher Pflichten und soweit zur Rechtsverteidigung nötig, speichern wir erforderliche Unterlagen länger. Danach werden sie gelöscht.</p></section>
-<section class="panel" id="mail"><span class="sec-label">04 / E-MAIL</span><h2>E-Mail-Dienst über IONOS</h2>
-<p>Für unsere E-Mail-Adresse nutzen wir IONOS Mail Basic 5 der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur, Deutschland. Dabei werden insbesondere E-Mail-Adressen, Inhalte, Anhänge und technische Zustelldaten verarbeitet. Die Verarbeitung erfolgt im Rahmen der bereitgestellten E-Mail-Dienste.</p>
-<p>Nach den bisher für unsere Website dokumentierten IONOS-Dienstinformationen werden beim Anbieter nach der Löschung von E-Mail-Daten technische Nachlaufzeiten von bis zu sieben Tagen genannt; für Logdateien bis zu 28 Tage. Diese technischen Fristen sind von unseren eigenen Aufbewahrungsfristen zu unterscheiden.</p>
-<p>Die bisherigen Informationen nennen die 1&amp;1 Mail &amp; Media GmbH für E-Mail-Dienstleistungen und Open-Xchange GmbH für den Webmailer als beteiligte Dienstleister. Vor dem Livebetrieb des Shops prüfen wir die tatsächlich vereinbarten Leistungen und die datenschutzrechtliche Auftragsverarbeitung.</p></section>
-<section class="panel" id="formsubmit"><span class="sec-label">05 / KONTAKTFORMULARE</span><h2>Kontaktformular über FormSubmit</h2>
-<p>Unsere bestehenden Kontaktformulare auf der Unternehmenswebsite verwenden FormSubmit (formsubmit.co, nach unserer bisherigen Dokumentation ein Dienst von Devro LABS). Beim Absenden werden eingegebene Daten und technisch erforderliche Verbindungsinformationen an diesen Dienst übermittelt, um die Nachricht an unser E-Mail-Postfach weiterzuleiten.</p>
-<p>Die benötigten Pflichtfelder stehen am jeweiligen Formular; alternativ kannst du uns per E-Mail kontaktieren. Zweck, Rechtsgrundlagen und die Verarbeitung bei uns ergeben sich aus Abschnitt 3. Nach unserer bisherigen Anbieterprüfung werden übermittelte Kontaktformulare bis zu 30 Tage in einem Anbieterarchiv vorgehalten. Dies ist von der Speicherzeit der zugestellten E-Mail zu unterscheiden.</p>
-<p><strong>Wichtig:</strong> Die derzeitige BODA-Shop-Bestellvorschau nutzt FormSubmit nicht für eine echte Bestellübermittlung.</p></section>
-<section class="panel" id="whatsapp"><span class="sec-label">06 / MESSENGER</span><h2>Kontakt über WhatsApp</h2>
-<p>Unsere Website kann auf WhatsApp verlinken. Ein WhatsApp-Chat-Widget ist nach dem dokumentierten Website-Stand nicht eingebettet. Beim freiwilligen Öffnen des Links gelangst du zum Angebot von WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland.</p>
-<p>Bei einer Nachricht an uns verarbeiten wir deine Telefonnummer, gegebenenfalls deinen Profilnamen und übermittelte Nachrichten oder Anhänge gemäß Abschnitt 3. WhatsApp verarbeitet darüber hinaus Verbindungs-, Geräte- und Nutzungsdaten in eigener Verantwortung und kann Daten außerhalb der EU verarbeiten. Weitere Informationen: <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer">WhatsApp-Datenschutzhinweise</a>.</p>
-<p>Nach den Angaben unserer bisherigen Datenschutzerklärung verwenden wir die reguläre WhatsApp-App; Chat-Backups über iCloud oder Google Drive sind deaktiviert. Die App hat auf unserem Gerät Zugriff auf Kontakte. WhatsApp beschreibt darüber hinaus einen optionalen Abgleich von Adressbuchkontakten.</p><p>Du kannst BODA Snacks jederzeit alternativ per E-Mail oder Telefon erreichen. Die Löschung einer Nachricht bei uns bewirkt nicht die Löschung von Kopien bei Kommunikationspartnern oder WhatsApp.</p></section>
-<section class="panel" id="analytics"><span class="sec-label">07 / REICHWEITENMESSUNG</span><h2>Google Analytics und Cookie-Einstellungen</h2>
-<p>Auf der Startseite und ausgewählten Unterseiten wird nach dem bisher dokumentierten Website-Stand Google Analytics 4 eingesetzt. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Ziel ist die statistische Auswertung der Seitennutzung.</p>
-<p>Nach dem gegenwärtig beschriebenen Konzept wird Analytics erst nach Zustimmung über die Cookie-Einstellungen geladen. Dabei können Seitenaufrufe, Nutzungsereignisse, Browserinformationen und Cookie-Kennungen verarbeitet werden. Rechtsgrundlagen sind § 25 Abs. 1 TDDDG für das Setzen und Auslesen nicht erforderlicher Cookies sowie Art. 6 Abs. 1 lit. a DSGVO für die anschließende personenbezogene Verarbeitung.</p>
-<p>Die Startseite speichert die Einwilligungsentscheidung bisher unter dem Schlüssel <code>boda-consent-v2</code> im lokalen Browserspeicher und berücksichtigt sie 180 Tage. Ältere Unterseiten verwenden teilweise noch <code>bodaCookiesAccepted</code>. Dadurch ist die einheitliche Umsetzung noch prüfbedürftig. Cookie-Einstellungen können nach dem bisherigen Konzept im Footer der Startseite erneut aufgerufen werden; zusätzlich ist eine Löschung des Website-Speichers im Browser möglich.</p>
-<p>Konkrete Aufbewahrungszeiten der Analysedaten richten sich nach den Einstellungen im Analytics-Konto. Google nennt je nach Einstellung unter anderem zwei oder 14 Monate für Nutzer- und Ereignisdaten; das ist keine Bestätigung unserer tatsächlich eingestellten Fristen.</p>
-<p>Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a>.</p>
-<div class="callout"><strong>Prüfpunkt vor Verkaufsstart:</strong> Die Einwilligung muss seitenübergreifend einheitlich umgesetzt sein. Statistik-Tracking darf nicht schon vor einer wirksamen Einwilligung gestartet werden. Dieser Text schaltet technisch keine Cookies ab.</div></section>
-<section class="panel" id="searchconsole"><span class="sec-label">08 / SUCHMASCHINE</span><h2>Google Search Console</h2>
-<p>Wir verwenden Google Search Console zur Auswertung der Sichtbarkeit in Google, etwa Suchanfragen, Klicks, Impressionen und Indexierungsfehler. Die reine Verifizierung der Website lädt kein zusätzliches Besuchermessungs-Skript. Soweit dabei personenbezogene Daten durch uns verarbeitet werden, ist Art. 6 Abs. 1 lit. f DSGVO die Rechtsgrundlage, gestützt auf unser Interesse an der Optimierung und Auffindbarkeit der Website.</p></section>
-<section class="panel" id="speicher"><span class="sec-label">09 / SNACK-SHOP</span><h2>Warenkorb und Boxauswahl im Browser</h2>
-<p>Im aktuellen Snack-Shop werden die Auswahl im Warenkorb und die noch nicht abgeschlossene Box-Zusammenstellung im lokalen Speicher des verwendeten Browsers (<em>localStorage</em>) gespeichert. Das ermöglicht, die Produktauswahl auf demselben Gerät nach dem Neuladen fortzusetzen. Verwendet werden derzeit die Schlüssel <code>bodaSnackshopCartV5</code> und <code>bodaSnackshopBuilderDraftV1</code>.</p>
-<p>Darin befinden sich Informationen zur Auswahl, beispielsweise Boxgröße, Produktkennungen, Mengen und interne Kennungen für Warenkorbpositionen. <strong>Keine Namen, Lieferanschriften oder Zahlungsinformationen werden durch diese Speicherfunktionen hinterlegt.</strong> Die Daten bleiben grundsätzlich erhalten, bis sie durch den Browser, durch dich oder durch eine entsprechende Shopfunktion gelöscht beziehungsweise überschrieben werden.</p>
-<p>Das Speichern dient ausschließlich den von dir gewünschten Warenkorb- und Konfiguratorfunktionen. Soweit ein Zugriff auf Endgeräteinformationen betroffen ist, stützen wir technisch erforderliche Funktionen auf § 25 Abs. 2 Nr. 2 TDDDG. Soweit personenbezogene Daten verarbeitet werden, dient Art. 6 Abs. 1 lit. f DSGVO als Grundlage; unser Interesse ist die fehlerfreie Bereitstellung der gewählten Shopfunktionen.</p></section>
-<section class="panel" id="testcheckout"><span class="sec-label">10 / VORSCHAU</span><h2>Bestellvorschau im Testmodus</h2>
-<p>Die aktuelle Bestellvorschau fragt zu Testzwecken unter anderem Name, E-Mail-Adresse und Lieferanschrift ab. Die Eingaben werden im Browser zur Prüfung der Formularfelder verarbeitet. Die Bestellvorschau unterdrückt die reguläre Formularübermittlung und erzeugt lediglich eine lokale Demo-Bestätigung.</p>
-<p><strong>Es wird keine echte Bestellung an BODA Snacks übermittelt, kein Vertrag geschlossen und keine Zahlung ausgelöst.</strong> Bitte gib für diese Testfunktion nur erfundene Angaben ein. Die Bestelldaten werden durch den aktuellen Test-Checkout nicht in einer BODA-Bestelldatenbank gespeichert.</p>
-<p>Unabhängig davon entstehen beim normalen Aufruf der Seite die in Abschnitt 2 beschriebenen technischen Zugriffsdaten.</p></section>
-<section class="panel" id="shopstart"><span class="sec-label">11 / VERKAUFSSTART</span><h2>Geplante Bestell-, Zahlungs- und Widerrufsprozesse</h2>
-<p>Für den künftigen echten Verkauf sind insbesondere die Verarbeitung von Kunden- und Lieferdaten, Bestellpositionen, Zahlungsstatus, Versandinformationen sowie Widerrufs- und Reklamationsdaten vorgesehen. Voraussichtliche Zwecke sind Vertragsschluss und -abwicklung, Versand, Kommunikation sowie steuer- und handelsrechtliche Pflichten (Art. 6 Abs. 1 lit. b und lit. c DSGVO).</p>
-<p>Als Zahlungsmöglichkeiten sind Banküberweisung, PayPal, Klarna und Kreditkarte geplant. <strong>Die konkreten Zahlungsanbieter, Vertragsverhältnisse, Empfänger der Daten, mögliche Bonitätsprüfungen, Drittlandübermittlungen, Speicherfristen und die technische Gestaltung des Zahlungsprozesses sind noch nicht abschließend festgelegt.</strong> Die bloße Nennung dieser Zahlungsarten bedeutet nicht, dass die genannten Dienste bereits Daten aus dem Testshop erhalten.</p>
-<p>Für eine spätere direkte Online-Widerrufsfunktion muss ebenfalls dokumentiert werden, an welchen Empfänger die Erklärung technisch übermittelt wird, welche Daten dafür erforderlich sind und wie die unverzügliche Eingangsbestätigung versendet wird.</p>
-<div class="callout"><strong>Vor einer echten Bestellfreischaltung:</strong> Diesen Abschnitt um die tatsächlich eingesetzten Zahlungs-, Bestell-, Versand- und Widerrufsdienstleister einschließlich aller Pflichtinformationen nach Art. 13 DSGVO ergänzen. Gegebenenfalls Verträge zur Auftragsverarbeitung und Drittlandübermittlungen prüfen. Diese Testfassung ist keine abschließende Datenschutzerklärung für den Live-Checkout.</div></section>
-<section class="panel" id="rechte"><span class="sec-label">12 / DEINE RECHTE</span><h2>Betroffenenrechte und Beschwerde</h2>
-<p>Unter den gesetzlichen Voraussetzungen bestehen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO).</p>
-<p>Bei einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du aus Gründen deiner besonderen Situation widersprechen. Gegen Direktwerbung kannst du jederzeit und ohne besondere Begründung Widerspruch einlegen.</p>
-<p>Du kannst dich zudem bei einer zuständigen Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der Aufsichtsbehörde deines gewöhnlichen Aufenthalts, Arbeitsplatzes oder des mutmaßlichen Verstoßes.</p>
-<p class="small">Stand: 26. Oktober 2026. Diese Seite ersetzt die bisherige Datenschutzerklärung einschließlich der bestehenden Unternehmenswebsite-Abschnitte und ergänzt sie um den BODA Snack-Shop im Testmodus.</p>
-<div class="button-row"><a class="back-btn" href="snack-shop.html">← Zurück zum Snack-Shop</a><a class="light-btn" href="impressum.html">Impressum</a></div></section>
-</div></main>
-<footer class="site-footer"><div class="container"><div class="foot-row"><div><div class="foot-brand">BODA <span>SNACKS</span></div><p>Du hast den Hunger, wir die Snacks.</p></div><nav class="foot-links" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="versand-zahlung.html">Versand &amp; Zahlung</a><a href="snack-shop.html">Snack-Shop</a></nav></div><div class="foot-meta">© 2026 BODA Snacks GbR · <a href="snack-shop.html" style="color:white">Zurück zum Snack-Shop</a></div></div></footer>
-</body></html>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #202821;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .wrap {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0;
+      background: #f5f7f5;
+      border-bottom: 1px solid #dce2dc;
+    }
+
+    .gold {
+      color: #d4af37;
+    }
+
+    main {
+      padding: 32px 0 48px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      margin-top: 32px;
+      font-size: 1.3rem;
+      line-height: 1.4;
+    }
+
+    h3 {
+      margin-top: 24px;
+      font-size: 1.1rem;
+    }
+
+    a {
+      color: #244b39;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    address {
+      font-style: normal;
+    }
+
+    :focus-visible {
+      outline: 3px solid #244b39;
+      outline-offset: 4px;
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #dce2dc;
+    }
+  </style>
+<script defer src="/boda-consent.js?v=20261208-2"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap">
+      <strong>BODA <span class="gold">SNACKS</span></strong><br>
+      <a href="index.html">Zur Startseite</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <h1>Datenschutzerklärung</h1>
+
+    <p>
+      Diese Erklärung informiert Sie über die Verarbeitung personenbezogener
+      Daten auf boda-snacks.de, bei Kontaktanfragen, Partnerbewerbungen und
+      Anfragen zur Automatenvermittlung an BODA Snacks.
+      Personenbezogene Daten sind Informationen, die sich auf eine
+      identifizierte oder identifizierbare Person beziehen.
+    </p>
+
+
+    <!-- 1. VERANTWORTLICHER -->
+
+    <h2>1. Verantwortlicher</h2>
+
+    <address>
+      <strong>BODA Snacks GbR</strong><br>
+      Vertreten durch Andreas Boda und Sandra Boda<br>
+      Erlenweg 34<br>
+      75175 Pforzheim, Deutschland<br>
+      Telefon:
+      <a href="tel:+4972317703719">+49 7231 7703719</a><br>
+      E-Mail:
+      <a href="mailto:kontakt@boda-snacks.de">
+        kontakt@boda-snacks.de
+      </a>
+    </address>
+
+    <p>
+      Für Fragen zum Datenschutz und zur Ausübung Ihrer Rechte können Sie
+      uns über diese Kontaktdaten erreichen.
+    </p>
+
+
+    <!-- 2. HOSTING -->
+
+    <h2>2. Bereitstellung der Website über GitHub Pages</h2>
+
+    <p>
+      Wir nutzen GitHub Pages zur Bereitstellung unserer Website.
+      Die allgemeinen Nutzungsbedingungen nennen GitHub, Inc.,
+      88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+      Die Datenschutzerklärung von GitHub nennt daneben GitHub B.V.,
+      Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande,
+      als mögliche verantwortliche Gesellschaft.
+    </p>
+
+    <p>
+      Beim Seitenabruf werden technische Verbindungsdaten verarbeitet,
+      insbesondere IP-Adresse, angeforderte Seite, Zeitpunkt des Zugriffs
+      und vom Browser übermittelte Angaben. GitHub bestätigt ausdrücklich,
+      Besucher-IP-Adressen bei GitHub Pages zu Sicherheitszwecken zu speichern.
+    </p>
+
+    <p>
+      Rechtsgrundlage für unsere Bereitstellung ist Art. 6 Abs. 1 lit. f DSGVO.
+      Unser berechtigtes Interesse besteht in einer verfügbaren und sicheren
+      Website. GitHub beschreibt die Speicherdauer anhand des jeweiligen
+      Verarbeitungszwecks und rechtlicher Erfordernisse; eine feste Frist
+      für Pages-Zugriffsprotokolle nennt die geprüfte Dokumentation nicht.
+    </p>
+
+    <p>
+      GitHub verarbeitet Daten auch in den USA und weiteren Ländern.
+      GitHub nennt Standardvertragsklauseln und das EU-US Data Privacy Framework
+      als Instrumente für internationale Übermittlungen.
+      Weitere Informationen und Verweise auf diese Instrumente:
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+        GitHub-Datenschutzerklärung
+      </a>.
+    </p>
+
+    <p>
+      HTTPS schützt die Übertragung zwischen Ihrem Browser und unserer Website
+      durch Transportverschlüsselung.
+    </p>
+
+
+    <!-- 3. KONTAKT UND LÖSCHUNG -->
+
+    <h2>3. Kontaktaufnahme und Speicherdauer</h2>
+
+    <p>
+      Bei Anfragen per E-Mail, Telefon, Kontaktformular oder WhatsApp
+      verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Anfrage.
+      Dazu können Angaben zu Ihrem Unternehmen, Standort und Versorgungsbedarf
+      gehören. Wir verwenden diese Angaben zur Bearbeitung und Beantwortung
+      Ihrer Anfrage.
+    </p>
+
+    <p>
+      Soweit die Verarbeitung zur Anbahnung oder Durchführung eines Vertrags
+      mit Ihnen erforderlich ist, beruht sie auf Art. 6 Abs. 1 lit. b DSGVO.
+      Bei sonstigen Anfragen, insbesondere durch Ansprechpartner eines
+      Unternehmens, ist Art. 6 Abs. 1 lit. f DSGVO die Grundlage.
+      Unser berechtigtes Interesse besteht in der geschäftlichen Kommunikation
+      und Bearbeitung der an uns gerichteten Anliegen.
+    </p>
+
+    <p>
+      Anfragen, die nicht zu einem Vertragsabschluss führen, löschen wir
+      grundsätzlich 30 Tage nach abschließender Bearbeitung, sofern keine
+      gesetzlichen Aufbewahrungspflichten oder sonstigen berechtigten Gründe
+      für eine weitere Speicherung bestehen.
+    </p>
+
+    <p>
+      Während laufender Anfragen, Vertragsverhandlungen und Vertragsbeziehungen
+      speichern wir die dafür erforderlichen Daten weiter. Gesetzlich
+      aufzubewahrende Unterlagen speichern wir für die jeweils vorgeschriebene
+      Dauer auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO. Eine erforderliche
+      Aufbewahrung zur Geltendmachung, Ausübung oder Verteidigung von
+      Rechtsansprüchen beruht auf Art. 6 Abs. 1 lit. f DSGVO.
+      Nach Wegfall des jeweiligen Aufbewahrungsgrundes löschen wir die Daten.
+    </p>
+
+
+    <!-- 4. E-MAIL-ANBIETER -->
+
+    <h2>4. E-Mail über IONOS</h2>
+
+    <p>
+      Für kontakt@boda-snacks.de nutzen wir IONOS Mail Basic 5.
+      Anbieter ist die IONOS SE, Elgendorfer Straße 57, 56410 Montabaur,
+      Deutschland. Verarbeitet werden E-Mail-Adressen, Nachrichteninhalte,
+      Anhänge und technische Daten zur Zustellung und zum sicheren Betrieb.
+    </p>
+
+    <p>
+      IONOS verarbeitet die gespeicherten Kommunikationsdaten als
+      Auftragsverarbeiter. Die IONOS-AGB sehen hierfür ergänzend eine
+      Vereinbarung zur Auftragsverarbeitung nach Art. 28 DSGVO vor.
+      Der Leistungsanhang erfasst ausdrücklich Mail Basic.
+    </p>
+
+    <p>
+      Nach dem veröffentlichten Leistungsanhang löscht IONOS Daten der
+      E-Mail-Dienstleistungen spätestens sieben Tage nach dem Löschvorgang
+      durch den Kunden. Für Logfiles nennt IONOS maximal 28 Tage ab Entstehung.
+      Diese technischen Fristen sind von unserer eigenen Löschfrist in
+      Abschnitt 3 zu unterscheiden.
+    </p>
+
+    <p>
+      Für Mail Basic nennt IONOS die 1&amp;1 Mail &amp; Media GmbH,
+      Elgendorfer Straße 57, 56410 Montabaur, für E-Mail-Dienstleistungen und
+      die Open-Xchange GmbH, Olper Hütte 5 f, 57462 Olpe, für den Webmailer
+      als Unterauftragnehmer. Die veröffentlichte Liste ordnet diese
+      Leistungen dem EU-Raum zu.
+
+      Weitere Informationen einschließlich der verlinkten Anhänge:
+      <a href="https://www.ionos.de/terms-gtc/avv/">
+        IONOS-Auftragsverarbeitung
+      </a>.
+    </p>
+
+
+    <!-- 5. FORMULAR -->
+
+    <h2>5. Bestehende Kontaktformulare über FormSubmit</h2>
+
+    <p>
+      Einzelne bestehende Kontaktformulare unserer Unternehmenswebsite,
+      insbesondere die regionale Standortanfrage, verwenden weiterhin
+      FormSubmit unter formsubmit.co. Devro LABS weist diesen Dienst als
+      eigenes Produkt aus.
+      Beim Absenden werden Ihre Eingaben an FormSubmit übertragen und
+      zur Zustellung an unser E-Mail-Postfach verarbeitet.
+      Dabei fallen auch technisch erforderliche Verbindungsdaten an.
+    </p>
+
+    <p>
+      Die Pflichtfelder sind im jeweiligen Formular gekennzeichnet.
+      Ohne diese Angaben kann das betreffende Formular nicht abgesendet werden.
+      Weitere Angaben sind freiwillig. Alternativ können Sie uns direkt
+      per E-Mail oder Telefon kontaktieren. Zweck und Rechtsgrundlagen
+      der Bearbeitung ergeben sich aus Abschnitt 3.
+    </p>
+
+    <p>
+      Nach der FormSubmit-Dokumentation werden Formularübermittlungen
+      30 Tage in einem abrufbaren Archiv gespeichert. Diese Speicherung
+      ist von der Aufbewahrung der zugestellten Nachricht in unserem
+      E-Mail-Postfach zu unterscheiden.
+
+      Informationen des Dienstes:
+      <a href="https://formsubmit.co/documentation">
+        FormSubmit-Dokumentation
+      </a>
+
+      und
+
+      <a href="https://formsubmit.co/privacy.pdf">
+        FormSubmit-Datenschutzhinweise
+      </a>.
+    </p>
+
+
+    <!-- 6. FORM.TAXI -->
+
+    <h2>6. Partner- und Anfrageformulare über Form.taxi</h2>
+
+    <p>
+      Für die Online-Partnerbewerbung auf
+      <a href="automatenpartner-werden.html">automatenpartner-werden.html</a>
+      setzen wir den Formulardienst Form.taxi ein. Betreiber ist
+      wrkt*biz Reinhard Söllradl, Brandstatt 9, 4070 Eferding, Österreich.
+      Wenn weitere BODA-Anfrageformulare auf Form.taxi umgestellt werden,
+      gilt dieser Abschnitt auch für diese Formulare.
+    </p>
+
+    <p>
+      Beim Absenden werden die von Ihnen eingegebenen Angaben zur
+      Entgegennahme, Speicherung und Zustellung an Form.taxi übermittelt.
+      Dazu können Firmenname, Ansprechpartner, geschäftliche Kontaktdaten,
+      Website, Einsatzgebiete, Leistungen, Automatenarten und freiwillige
+      Nachrichteninhalte gehören. Form.taxi erfasst zusätzlich
+      IP-Adresse, Browserkennung (User-Agent) sowie Datum und Uhrzeit
+      der Einsendung, unter anderem zur Zustellung, Missbrauchserkennung
+      und Nachvollziehbarkeit. Wir erhalten eine Benachrichtigung in
+      unserem Geschäftspostfach bei IONOS und können Einsendungen im
+      geschützten Form.taxi-Kundenbereich einsehen.
+    </p>
+
+    <p>
+      Zweck ist die Bearbeitung Ihrer Bewerbung beziehungsweise Ihrer
+      geschäftlichen Anfrage. Die einschlägigen Rechtsgrundlagen ergeben
+      sich aus Abschnitt 3. Form.taxi verarbeitet die Formularsendungen
+      als technischer Dienstleister in unserem Auftrag; dafür ist ein
+      Auftragsverarbeitungsvertrag nach Art. 28 DSGVO erforderlich.
+      Es erfolgt keine automatische Aufnahme in das BODA-Partnernetzwerk.
+      Eine Bestätigung der Kenntnisnahme dieser Datenschutzhinweise im
+      Formular ist keine Einwilligung in Werbung.
+    </p>
+
+    <p>
+      Laut Form.taxi erfolgen Speicherung und Verarbeitung der
+      Formularsendungen ausschließlich innerhalb der Europäischen Union;
+      das Hosting findet über ALL-INKL.COM in Dresden, Deutschland, statt.
+      Für den E-Mail-Versand wird Mailjet eingesetzt. Je nach aktivierter
+      Spamschutzfunktion kann auch Friendly Captcha beteiligt sein.
+      Eine Übermittlung über eigens eingerichtete externe Weiterleitungen
+      oder Automatisierungsdienste ist in unserer hier beschriebenen
+      Partneranmeldung nicht vorgesehen.
+    </p>
+
+    <p>
+      Form.taxi speichert Formularsendungen nach eigenen Angaben längstens
+      ein Jahr im Sendungsarchiv; als Spam eingestufte Sendungen werden
+      nach einem Monat gelöscht. Eine frühere Löschung kann im
+      Form.taxi-Kundenbereich vorgenommen werden. Unsere eigenen
+      Aufbewahrungsgrundsätze aus Abschnitt 3 gelten zusätzlich.
+      Soweit eine frühere Löschung nach diesen Grundsätzen erforderlich
+      ist, muss sie sowohl im E-Mail-Postfach als auch im Form.taxi-Archiv
+      umgesetzt werden.
+    </p>
+
+    <p>
+      Bitte übermitteln Sie über die Freitextfelder keine besonders
+      sensiblen personenbezogenen Daten wie Gesundheitsdaten.
+      Die erforderlichen Angaben sind im jeweiligen Formular markiert.
+      Alternativ ist eine Kontaktaufnahme per E-Mail oder Telefon möglich.
+    </p>
+
+    <p>
+      Weitere Informationen:
+      <a href="https://form.taxi/de/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Form.taxi</a>
+      und
+      <a href="https://docs.form.taxi/de/privacy" target="_blank" rel="noopener noreferrer">Datenschutzinformationen zur Formularverarbeitung</a>.
+    </p>
+
+
+    <!-- 7. PARTNERBEWERBUNGEN UND VERMITTLUNG -->
+
+    <h2>7. Partnerbewerbungen und Automatenvermittlung</h2>
+
+    <p>
+      Wenn Sie sich als Automatenbetreiber, Automatenhändler, Hersteller
+      oder Servicedienstleister bei BODA Snacks bewerben, verwenden wir
+      Ihre Angaben, um die Eignung für eine mögliche Zusammenarbeit zu
+      prüfen, gegebenenfalls Rückfragen zu stellen und eine
+      Kooperationsvereinbarung vorzubereiten. Wir prüfen Bewerbungen
+      individuell. Eine Bewerbung führt nicht automatisch zu einer
+      Geschäftsbeziehung oder zur Aufnahme in ein Partnerverzeichnis.
+    </p>
+
+    <p>
+      Wenn ein Unternehmen über BODA Snacks einen Automaten, einen
+      Betreiber, eine Kauf-, Miet- oder Leasingmöglichkeit beziehungsweise
+      eine andere Automatenlösung anfragt, verarbeiten wir die
+      übermittelten Kontaktdaten, Standortangaben und den Bedarf zur
+      Prüfung und Beantwortung der Anfrage. Die Rechtsgrundlage richtet
+      sich nach Abschnitt 3; bei einer natürlichen Person als möglichem
+      Vertragspartner kann Art. 6 Abs. 1 lit. b DSGVO einschlägig sein,
+      bei geschäftlichen Ansprechpartnern insbesondere Art. 6 Abs. 1
+      lit. f DSGVO.
+    </p>
+
+    <p>
+      Wir leiten Anfragen und personenbezogene Kontaktdaten nicht
+      automatisch an sämtliche Netzwerkpartner weiter. Eine Weitergabe
+      an einen ausgewählten Betreiber, Händler oder sonstigen
+      Kooperationspartner erfolgt nur, soweit hierfür eine geeignete
+      Rechtsgrundlage besteht und die betroffene Person entsprechend
+      informiert wurde. Soweit erforderlich, holen wir vor der
+      Weitergabe eine gesonderte Einwilligung ein. Der ausgewählte
+      Empfänger kann die erhaltenen Daten für die Bearbeitung der
+      konkreten Anfrage in eigener datenschutzrechtlicher Verantwortung
+      verarbeiten.
+    </p>
+
+    <p>
+      Nicht zustande gekommene Anfragen und Bewerbungen unterliegen
+      grundsätzlich den Löschregeln aus Abschnitt 3. Kommt eine
+      Zusammenarbeit zustande, speichern wir die dafür erforderlichen
+      Angaben während der Geschäftsbeziehung und darüber hinaus nur,
+      soweit gesetzliche Pflichten oder andere zulässige Gründe bestehen.
+    </p>
+
+
+    <!-- 8. WHATSAPP -->
+
+    <h2>8. Kontakt über WhatsApp</h2>
+
+    <p>
+      Unsere Website verlinkt auf WhatsApp. Ein Chat-Widget ist nicht eingebettet.
+      Beim Öffnen des Links rufen Sie das Angebot von WhatsApp auf.
+      Anbieter im Europäischen Wirtschaftsraum ist WhatsApp Ireland Limited,
+      Merrion Road, Dublin 4, D04 X2K5, Irland.
+    </p>
+
+    <p>
+      Bei einer Nachricht an uns verarbeiten wir Ihre Telefonnummer,
+      gegebenenfalls Ihren Profilnamen sowie Nachrichten und Anhänge.
+      Für unsere Bearbeitung gelten Abschnitt 3 und die dort genannten
+      Rechtsgrundlagen und Löschfristen. Sie können uns auch per E-Mail
+      oder Telefon erreichen.
+    </p>
+
+    <p>
+      Wir verwenden die reguläre WhatsApp-App. Chat-Backups sind bei uns
+      deaktiviert; wir nutzen dafür weder iCloud noch Google Drive.
+      Die App hat auf unserem Gerät Zugriff auf Kontakte. WhatsApp beschreibt
+      einen optionalen regelmäßigen Abgleich von Adressbuchkontakten.
+    </p>
+
+    <p>
+      WhatsApp verarbeitet zusätzlich Verbindungs-, Geräte- und Nutzungsdaten
+      in eigener Verantwortung. Für erfasste Übermittlungen an WhatsApp LLC
+      und Meta Platforms, Inc. in den USA nennt WhatsApp das EU-US Data Privacy
+      Framework; für weitere erfasste Übermittlungen unter anderem
+      Standardvertragsklauseln.
+
+      Einzelheiten und Verweise auf die Garantien:
+      <a href="https://www.whatsapp.com/legal/privacy-policy-eea">
+        WhatsApp-Datenschutzhinweise
+      </a>.
+    </p>
+
+    <p>
+      Die Löschung bei uns erfasst keine Nachrichtenkopien auf Geräten
+      unserer Kommunikationspartner und keine Daten, die WhatsApp
+      in eigener Verantwortung verarbeitet.
+    </p>
+
+
+    <!-- 9. ANALYTICS UND AUSWAHL -->
+
+    <h2>9. Google Analytics und Datenschutzeinstellungen</h2>
+
+    <p>
+      Auf unserer Website ist Google Analytics 4
+      zur statistischen Auswertung eingebunden. Anbieter ist Google Ireland
+      Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+      Die Analyse dient dazu, die Nutzung unserer Inhalte zu verstehen
+      und unser Angebot zu verbessern.
+    </p>
+
+    <p>
+      Der vorliegende Website-Code sieht das Laden von Analytics nach
+      Zustimmung im Cookie-Banner vor. Dabei können insbesondere Seitenaufrufe,
+      Nutzungsereignisse, Cookie-Kennungen sowie Browser- und Geräteinformationen
+      verarbeitet werden. Beim Verbindungsaufbau wird die IP-Adresse übermittelt.
+      Auch eine Verarbeitung außerhalb der EU ist möglich.
+    </p>
+
+    <p>
+      Rechtsgrundlage für den Zugriff auf beziehungsweise die Speicherung
+      von Informationen auf Ihrem Endgerät ist Ihre Einwilligung nach
+      § 25 Abs. 1 TDDDG. Die anschließende personenbezogene Verarbeitung
+      beruht auf Art. 6 Abs. 1 lit. a DSGVO.
+    </p>
+
+    <p>
+      Ihre Auswahl wird samt Zeitpunkt unter
+      „boda-consent-v2“ im lokalen Browserspeicher gespeichert und
+      bis zu 180 Tage berücksichtigt. Die Auswahl gilt für die jeweilige
+      Domain bzw. Subdomain und den verwendeten Browser.
+
+      Die Speicherung der Auswahl dient ihrer technischen Umsetzung;
+      hierfür gelten § 25 Abs. 2 Nr. 2 TDDDG und, soweit personenbezogene
+      Daten betroffen sind, Art. 6 Abs. 1 lit. f DSGVO.
+    </p>
+
+    <p>
+      Ihre Einwilligung können Sie mit Wirkung für die Zukunft widerrufen.
+      Hierfür steht auf den Seiten mit Analytics die Schaltfläche
+      „Cookie-Einstellungen“ zur Verfügung. Dort können Sie Ihre
+      Entscheidung ändern und die Analyse ablehnen.
+      Die Rechtmäßigkeit der Verarbeitung vor dem Widerruf bleibt unberührt.
+    </p>
+
+    <p>
+      Die Aufbewahrung von Nutzer- und Ereignisdaten sowie die Laufzeit
+      der Cookies hängen von den Analytics-Einstellungen ab. Google nennt
+      für Standard-Properties zwei oder 14 Monate für Nutzer- und Ereignisdaten;
+      aggregierte Berichte sind davon zu unterscheiden. Die Standardlaufzeit
+      der GA4-Cookies beträgt laut Google zwei Jahre und kann durch
+      Einstellungen oder Browserbeschränkungen abweichen.
+
+      Diese Anbieterangaben sind keine Bestätigung der konkret in unserem
+      Analytics-Konto eingestellten Fristen.
+    </p>
+
+    <p>
+      Weitere Informationen:
+
+      <a href="https://policies.google.com/privacy?hl=de">
+        Google-Datenschutz
+      </a>,
+
+      <a href="https://support.google.com/analytics/answer/7667196?hl=de">
+        Datenaufbewahrung
+      </a>
+
+      und
+
+      <a href="https://support.google.com/analytics/answer/11397207?hl=de">
+        GA4-Cookies
+      </a>.
+    </p>
+
+
+    <!-- 10. SEARCH CONSOLE -->
+
+    <h2>10. Google Search Console</h2>
+
+    <p>
+      Wir nutzen Google Search Console, um die Auffindbarkeit unserer Website
+      in der Google-Suche und Indexierungsprobleme auszuwerten.
+      Wir erhalten insbesondere Berichte zu Suchanfragen, Impressionen und Klicks.
+
+      Die Verifizierung der Website allein lädt kein zusätzliches
+      Besucher-Tracking-Skript. Search Console ist von Analytics zu unterscheiden.
+
+      Soweit personenbezogene Daten verarbeitet werden, beruht unsere Nutzung
+      auf Art. 6 Abs. 1 lit. f DSGVO und unserem berechtigten Interesse
+      an der technischen Verbesserung und Auffindbarkeit unserer Website.
+    </p>
+
+
+    <!-- 11. RECHTE -->
+
+    <h2>11. Ihre Rechte</h2>
+
+    <p>
+      Unter den jeweiligen gesetzlichen Voraussetzungen haben Sie das Recht auf:
+    </p>
+
+    <ul>
+      <li>Auskunft nach Art. 15 DSGVO;</li>
+      <li>Berichtigung nach Art. 16 DSGVO;</li>
+      <li>Löschung nach Art. 17 DSGVO;</li>
+      <li>Einschränkung der Verarbeitung nach Art. 18 DSGVO;</li>
+      <li>Datenübertragbarkeit nach Art. 20 DSGVO;</li>
+      <li>
+        Widerruf einer Einwilligung nach Art. 7 Abs. 3 DSGVO
+        mit Wirkung für die Zukunft.
+      </li>
+    </ul>
+
+    <h3>Widerspruch</h3>
+
+    <p>
+      Gegen eine auf Art. 6 Abs. 1 lit. f DSGVO beruhende Verarbeitung können
+      Sie aus Gründen Ihrer besonderen Situation nach Art. 21 DSGVO
+      Widerspruch einlegen.
+
+      Gegen eine Verarbeitung für Direktwerbung können Sie jederzeit
+      Widerspruch einlegen; dies gilt auch für damit verbundenes Profiling.
+    </p>
+
+    <h3>Beschwerde</h3>
+
+    <p>
+      Sie haben nach Art. 77 DSGVO das Recht, sich bei einer
+      Datenschutzaufsichtsbehörde zu beschweren, insbesondere am Ort
+      Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder
+      des vermuteten Verstoßes.
+    </p>
+
+    <p>
+      Stand: 2. November 2026.
+    </p>
+
+  </main>
+
+
+  <footer>
+    <div class="wrap">
+
+      <a href="index.html">Startseite</a>
+      ·
+      <a href="impressum.html">Impressum</a>
+
+      <p>
+        © 2026 BODA Snacks GbR
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>

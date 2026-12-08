@@ -78,6 +78,7 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
 @media(max-width:540px){.brand small{font-size:.65rem}.brand img{width:40px;height:40px}.hero h1{overflow-wrap:anywhere}.actions .btn{width:100%}.fields,.checks{grid-template-columns:1fr}.form-card{padding:20px}.wrap{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script defer src="/boda-consent.js?v=20261208-2"></script>
 </head>
 <body>
 <header class="top">
@@ -158,7 +159,7 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
       <p><strong>Datenschutz:</strong> Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Partnerbewerbung. Die technische Übermittlung erfolgt über Form.taxi. Ihre Daten werden nicht automatisch an andere Netzwerkpartner weitergegeben.</p>
       <label class="privacy-confirm" for="privacy-ack">
         <input type="checkbox" id="privacy-ack" name="Datenschutzhinweise zur Kenntnis genommen" value="Ja" required aria-required="true">
-        <span>Ich habe die <a href="https://boda-snacks.de/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von BODA Snacks</a> gelesen und zur Kenntnis genommen. <strong aria-label="Pflichtfeld">*</strong></span>
+        <span>Ich habe die <a href="https://boda-snacks.de/Datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von BODA Snacks</a> gelesen und zur Kenntnis genommen. <strong aria-label="Pflichtfeld">*</strong></span>
       </label>
       <p class="privacy-hint">* Pflichtfeld – ohne Bestätigung kann die Partnerbewerbung nicht abgesendet werden.</p>
     </div>
@@ -169,21 +170,13 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
  </div></section>
  <section class="contact"><div class="wrap"><span class="eyebrow">Persönlicher Kontakt</span><h2>Fragen zur Zusammenarbeit?</h2><p>Sie erreichen uns auch direkt unter <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a> oder telefonisch unter <a href="tel:+4972317703719">07231 7703719</a>.</p></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-inner"><div><strong>BODA SNACKS GbR</strong><p>Automatenservice, Vermittlung und Partnernetzwerk.</p></div><nav aria-label="Fußnavigation"><a href="index.html">Startseite</a><a href="automatenvermittlung-deutschlandweit.html">Vermittlung</a><a href="automaten-kaufen.html">Automaten kaufen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div><div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><button class="cookie-settings" id="cookie-settings" type="button">Cookie-Einstellungen</button></div></div></footer>
-<div class="cookie" id="cookie" hidden><h2>Datenschutzeinstellungen</h2><p>Mit Ihrer Zustimmung verwenden wir Google Analytics zur Auswertung der Websitenutzung. Ohne Zustimmung bleibt die Analyse deaktiviert. <a href="datenschutz.html">Datenschutz</a></p><div class="cookie-buttons"><button type="button" id="cookie-no">Ohne Analyse</button><button type="button" id="cookie-yes">Analyse erlauben</button></div></div>
+<footer><div class="wrap"><div class="footer-inner"><div><strong>BODA SNACKS GbR</strong><p>Automatenservice, Vermittlung und Partnernetzwerk.</p></div><nav aria-label="Fußnavigation"><a href="index.html">Startseite</a><a href="automatenvermittlung-deutschlandweit.html">Vermittlung</a><a href="automaten-kaufen.html">Automaten kaufen</a><a href="impressum.html">Impressum</a><a href="Datenschutz.html">Datenschutz</a></nav></div><div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><button class="cookie-settings" id="cookie-settings" type="button">Cookie-Einstellungen</button></div></div></footer>
+<div class="cookie" id="cookie" hidden><h2>Datenschutzeinstellungen</h2><p>Mit Ihrer Zustimmung verwenden wir Google Analytics zur Auswertung der Websitenutzung. Ohne Zustimmung bleibt die Analyse deaktiviert. <a href="Datenschutz.html">Datenschutz</a></p><div class="cookie-buttons"><button type="button" id="cookie-no">Ohne Analyse</button><button type="button" id="cookie-yes">Analyse erlauben</button></div></div>
 <script>
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-(()=>{
- const key='boda-consent-v2',ga='G-6RJ6RX8XWZ',box=document.getElementById('cookie');
- const preview=location.protocol==='file:';let loaded=false;
- function analytics(){if(loaded||preview)return;loaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ga;document.head.appendChild(s);}
- function off(){window['ga-disable-'+ga]=true;for(const item of document.cookie.split(';')){const n=item.split('=')[0].trim();if(n==='_ga'||n.startsWith('_ga_')||n==='_gid'){for(const d of ['',location.hostname,'.'+location.hostname,'.boda-snacks.de'])document.cookie=n+'=;Max-Age=0;path=/'+(d?';domain='+d:'')+';SameSite=Lax';}}}
- function save(v){try{localStorage.setItem(key,JSON.stringify({analytics:v,at:Date.now()}));}catch(e){}box.hidden=true;if(v)analytics();else off();}
- document.getElementById('cookie-no').addEventListener('click',()=>save(false));document.getElementById('cookie-yes').addEventListener('click',()=>save(true));document.getElementById('cookie-settings').addEventListener('click',()=>{box.hidden=false;});
- if(!preview){let c=null;try{c=JSON.parse(localStorage.getItem(key));}catch(e){}if(c&&typeof c.analytics==='boolean'&&Date.now()-c.at<180*86400000){if(c.analytics)analytics();else off();}else box.hidden=false;}
-})();
+/* Analytics zentral. */
 </script>
 </body>
 </html>

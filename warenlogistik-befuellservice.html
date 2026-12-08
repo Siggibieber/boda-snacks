@@ -256,6 +256,7 @@
     .related-card b {margin-top:auto;color:#76551B;font-size:.88rem;}
     @media(max-width:900px) { .related-grid{grid-template-columns:1fr;} }
 </style>
+<script defer src="/boda-consent.js?v=20261208-2"></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -362,7 +363,7 @@
           <div class="form-grid"><div class="field"><label for="email">Geschäftliche E-Mail *</label><input id="email" name="E-Mail" type="email" required maxlength="160" autocomplete="email"></div><div class="field"><label for="telefon">Telefon (optional)</label><input id="telefon" name="Telefon" type="tel" maxlength="40" autocomplete="tel"></div></div>
           <div class="form-grid"><div class="field"><label for="service">Gewünschter Logistikbereich *</label><select id="service" name="Leistungsbereich" required><option value="" selected disabled>Bitte wählen</option><option>Warenannahme und Lagerorganisation</option><option>Kommissionierung und Touren</option><option>Befüllung mehrerer Standorte</option><option>Gesamte regionale Versorgung</option><option>Andere Logistikaufgabe</option></select></div><div class="field"><label for="region">Standorte / Region *</label><input id="region" name="Standorte / Region" required maxlength="160" placeholder="z. B. 5 Standorte im Raum Stuttgart"></div></div>
           <div class="field"><label for="details">Projektbeschreibung *</label><textarea id="details" name="Projektbeschreibung" required maxlength="4500" placeholder="Wie viele Standorte? Welche Liefermengen, Warengruppen und Besuchsintervalle? Wo soll die Ware angeliefert werden?"></textarea></div>
-          <label class="privacy"><input type="checkbox" name="Datenschutzhinweis gelesen" value="Ja" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
+          <label class="privacy"><input type="checkbox" name="Datenschutzhinweis gelesen" value="Ja" required><span>Ich habe die <a href="Datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
           <button class="btn" type="submit">Kooperationsanfrage senden</button><p class="form-note">* Pflichtfeld · Die Anfrage ist unverbindlich und führt nicht automatisch zu einer Leistungszusage.</p>
         </form>
       </div>
@@ -370,13 +371,13 @@
   </main>
   <footer class="site-footer">
     <div class="wrap"><div class="footer-top"><div><strong>BODA <span style="color:#DBB86E">SNACKS</span></strong><p>Du hast den Hunger, wir die Snacks.<br>Regionale Versorgungslösungen aus Pforzheim.</p></div>
-      <nav class="footer-nav" aria-label="Weitere Informationen"><a href="./">Startseite</a><a href="fuer-betreiber.html">Für Betreiber</a><a href="hotelshop-befuellservice.html">Hotelshops</a><a href="micromarket-befuellservice.html">Micromarkets</a><a href="warenlogistik-befuellservice.html">Warenlogistik</a><a href="servicepartner-vending.html">Servicepartner</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div>
+      <nav class="footer-nav" aria-label="Weitere Informationen"><a href="./">Startseite</a><a href="fuer-betreiber.html">Für Betreiber</a><a href="hotelshop-befuellservice.html">Hotelshops</a><a href="micromarket-befuellservice.html">Micromarkets</a><a href="warenlogistik-befuellservice.html">Warenlogistik</a><a href="servicepartner-vending.html">Servicepartner</a><a href="impressum.html">Impressum</a><a href="Datenschutz.html">Datenschutz</a></nav></div>
       <div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><span>Mobil: <a href="tel:+491776901863">0177 6901863</a> · Festnetz: <a href="tel:+4972317703719">07231 7703719</a> · <button class="link-button" type="button" id="cookie-settings" hidden>Cookie-Einstellungen</button></span></div>
     </div>
   </footer>
   <aside id="cookie-panel" class="cookie-panel" aria-labelledby="cookie-title" hidden>
     <h2 id="cookie-title">Ihre Datenschutzeinstellungen</h2>
-    <p>Nur mit Ihrer Zustimmung nutzen wir Google Analytics zur Auswertung der Website. Ohne Zustimmung wird Google Analytics nicht geladen. <a href="datenschutz.html">Datenschutz</a></p>
+    <p>Nur mit Ihrer Zustimmung nutzen wir Google Analytics zur Auswertung der Website. Ohne Zustimmung wird Google Analytics nicht geladen. <a href="Datenschutz.html">Datenschutz</a></p>
     <div class="cookie-actions"><button type="button" id="cookie-decline">Ohne Analyse</button><button type="button" id="cookie-accept">Analyse erlauben</button></div>
     <button type="button" id="cookie-close">Schließen, Auswahl beibehalten</button>
   </aside>
@@ -398,66 +399,8 @@
       });
     }
 
-    // Gleiches Analytics-Einwilligungsschema wie auf den bestehenden Betreiberseiten.
-    const key = 'boda-consent-v2';
-    const ga = 'G-6RJ6RX8XWZ';
-    const panel = document.getElementById('cookie-panel');
-    const prefs = document.getElementById('cookie-settings');
-    const localPreview = location.protocol === 'file:';
-    let loaded = false;
-    function consent() {
-      try {
-        const stored = JSON.parse(localStorage.getItem(key));
-        return stored && typeof stored.analytics === 'boolean' && Number.isFinite(stored.at) && Date.now() - stored.at < 180 * 86400000 ? stored : null;
-      } catch (_) { return null; }
-    }
-    function loadAnalytics() {
-      if (localPreview || loaded) return;
-      loaded = true;
-      window['ga-disable-' + ga] = false;
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', ga, { allow_google_signals: false, allow_ad_personalization_signals: false });
-      const script = document.createElement('script');
-      script.async = true;
-      script.id = 'boda-analytics';
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga;
-      document.head.appendChild(script);
-    }
-    function clearAnalyticsCookies() {
-      document.cookie.split(';').forEach(cookie => {
-        const name = cookie.split('=')[0].trim();
-        if (name === '_ga' || name.startsWith('_ga_') || name === '_gid' || name.startsWith('_gat')) {
-          ['', location.hostname, '.' + location.hostname, 'boda-snacks.de', '.boda-snacks.de'].forEach(domain => {
-            document.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '') + '; SameSite=Lax';
-          });
-        }
-      });
-    }
-    function choose(enabled) {
-      try { localStorage.setItem(key, JSON.stringify({ analytics: enabled, at: Date.now() })); } catch (_) {}
-      panel.hidden = true;
-      if (enabled) loadAnalytics();
-      else {
-        window['ga-disable-' + ga] = true;
-        document.getElementById('boda-analytics')?.remove();
-        clearAnalyticsCookies();
-      }
-    }
-    if (panel && prefs) {
-      prefs.hidden = localPreview;
-      if (!localPreview) {
-        const current = consent();
-        if (!current) panel.hidden = false;
-        else if (current.analytics) loadAnalytics();
-      }
-      document.getElementById('cookie-accept').addEventListener('click', () => choose(true));
-      document.getElementById('cookie-decline').addEventListener('click', () => choose(false));
-      prefs.addEventListener('click', () => { panel.hidden = false; });
-      document.getElementById('cookie-close').addEventListener('click', () => { panel.hidden = true; });
-    }
+    /* Analytics zentral. */
   })();
-  </script>
+</script>
 </body>
 </html>
