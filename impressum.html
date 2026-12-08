@@ -29,6 +29,7 @@ a:hover{
    text-decoration: underline;
 }
 </style>
+<script defer src="/boda-consent.js?v=20261208-2"></script>
 </head>
 
 <body>
@@ -68,12 +69,46 @@ Erlenweg 34<br>
 <hr>
 
 <p>
-<a href="index.html">← Zurück zur Startseite</a>
+<a href="/" data-boda-home>← Zurück zu Mitarbeitershops &amp; Hotelshops</a>
+      ·
+      <a href="/snackautomaten.html" data-boda-other>Snackautomaten &amp; Smart Fridges</a>
 </p>
 
+<script>
+/* BODA – Rücknavigation zwischen den beiden Geschäftsbereichen.
+   Keine Cookies, kein Tracking, keine Speicherung. */
+(() => {
+  'use strict';
+  const current = new URL(location.href);
+  const requested = current.searchParams.get('bereich');
+  let machines = requested === 'automaten';
+  if (requested !== 'automaten' && requested !== 'shops') {
+    try {
+      const previous = new URL(document.referrer);
+      if (previous.origin === current.origin) {
+        const path = previous.pathname.toLowerCase();
+        machines = /^\/(?:snackautomaten(?:-[^/]+)?|getraenke-snackautomaten-holzgerlingen|automatenservice-pforzheim|lebensmittelautomat-fuer-unternehmen|kombi-snackautomat-fuer-unternehmen-mieten|was-kostet-ein-snackautomat)\.html$/.test(path) ||
+          (/^\/(?:impressum|datenschutz)\.html$/.test(path) &&
+           previous.searchParams.get('bereich') === 'automaten');
+      }
+    } catch (_) { /* Direkter Aufruf: beide Bereiche bleiben erreichbar. */ }
+  }
+  document.querySelectorAll('[data-boda-home]').forEach(link => {
+    link.href = machines ? '/snackautomaten.html' : '/';
+    link.textContent = machines ? '← Zurück zu Snackautomaten & Smart Fridges' : '← Zurück zu Mitarbeitershops & Hotelshops';
+  });
+  document.querySelectorAll('[data-boda-other]').forEach(link => {
+    link.href = machines ? '/' : '/snackautomaten.html';
+    link.textContent = machines ? 'Mitarbeitershops & Hotelshops' : 'Snackautomaten & Smart Fridges';
+  });
+  document.querySelectorAll('a[href]').forEach(link => {
+    const url = new URL(link.getAttribute('href'), current);
+    if (url.origin === current.origin && /^\/(?:impressum|datenschutz)\.html$/i.test(url.pathname)) {
+      url.searchParams.set('bereich', machines ? 'automaten' : 'shops');
+      link.href = url.pathname + url.search + url.hash;
+    }
+  });
+})();
+</script>
 </body>
 </html>
-
-
-<a href="impressum.html">Impressum</a>
-

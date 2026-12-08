@@ -76,6 +76,7 @@
       border-top: 1px solid #dce2dc;
     }
   </style>
+<script defer src="/boda-consent.js?v=20261208-2"></script>
 </head>
 
 <body>
@@ -83,7 +84,9 @@
   <header>
     <div class="wrap">
       <strong>BODA <span class="gold">SNACKS</span></strong><br>
-      <a href="index.html">Zur Startseite</a>
+      <a href="/" data-boda-home>← Zurück zu Mitarbeitershops &amp; Hotelshops</a>
+      ·
+      <a href="/snackautomaten.html" data-boda-other>Snackautomaten &amp; Smart Fridges</a>
     </div>
   </header>
 
@@ -460,7 +463,7 @@
     <h2>9. Google Analytics und Datenschutzeinstellungen</h2>
 
     <p>
-      Auf der Startseite und einzelnen Unterseiten ist Google Analytics 4
+      Auf unserer Website ist Google Analytics 4
       zur statistischen Auswertung eingebunden. Anbieter ist Google Ireland
       Limited, Gordon House, Barrow Street, Dublin 4, Irland.
       Die Analyse dient dazu, die Nutzung unserer Inhalte zu verstehen
@@ -483,10 +486,10 @@
     </p>
 
     <p>
-      Auf der Startseite wird Ihre Auswahl samt Zeitpunkt unter
+      Ihre Auswahl wird samt Zeitpunkt unter
       „boda-consent-v2“ im lokalen Browserspeicher gespeichert und
-      180 Tage berücksichtigt. Einzelne Unterseiten verwenden noch
-      den separaten Eintrag „bodaCookiesAccepted“.
+      bis zu 180 Tage berücksichtigt. Die Auswahl gilt für die jeweilige
+      Domain bzw. Subdomain und den verwendeten Browser.
 
       Die Speicherung der Auswahl dient ihrer technischen Umsetzung;
       hierfür gelten § 25 Abs. 2 Nr. 2 TDDDG und, soweit personenbezogene
@@ -495,10 +498,9 @@
 
     <p>
       Ihre Einwilligung können Sie mit Wirkung für die Zukunft widerrufen.
-      Auf der Startseite steht hierfür „Cookie-Einstellungen“ im Fußbereich
-      zur Verfügung. Die älteren Unterseiten berücksichtigen diese Auswahl
-      derzeit nicht einheitlich. Dort können Sie durch Löschen des lokalen
-      Website-Speichers eine neue Abfrage auslösen und die Analyse ablehnen.
+      Hierfür steht auf den Seiten mit Analytics die Schaltfläche
+      „Cookie-Einstellungen“ zur Verfügung. Dort können Sie Ihre
+      Entscheidung ändern und die Analyse ablehnen.
       Die Rechtmäßigkeit der Verarbeitung vor dem Widerruf bleibt unberührt.
     </p>
 
@@ -601,9 +603,11 @@
   <footer>
     <div class="wrap">
 
-      <a href="index.html">Startseite</a>
+      <a href="/" data-boda-home>← Zurück zu Mitarbeitershops &amp; Hotelshops</a>
       ·
-      <a href="impressum.html">Impressum</a>
+      <a href="/snackautomaten.html" data-boda-other>Snackautomaten &amp; Smart Fridges</a>
+      ·
+      <a href="/impressum.html">Impressum</a>
 
       <p>
         © 2026 BODA Snacks GbR
@@ -612,5 +616,41 @@
     </div>
   </footer>
 
+<script>
+/* BODA – Rücknavigation zwischen den beiden Geschäftsbereichen.
+   Keine Cookies, kein Tracking, keine Speicherung. */
+(() => {
+  'use strict';
+  const current = new URL(location.href);
+  const requested = current.searchParams.get('bereich');
+  let machines = requested === 'automaten';
+  if (requested !== 'automaten' && requested !== 'shops') {
+    try {
+      const previous = new URL(document.referrer);
+      if (previous.origin === current.origin) {
+        const path = previous.pathname.toLowerCase();
+        machines = /^\/(?:snackautomaten(?:-[^/]+)?|getraenke-snackautomaten-holzgerlingen|automatenservice-pforzheim|lebensmittelautomat-fuer-unternehmen|kombi-snackautomat-fuer-unternehmen-mieten|was-kostet-ein-snackautomat)\.html$/.test(path) ||
+          (/^\/(?:impressum|datenschutz)\.html$/.test(path) &&
+           previous.searchParams.get('bereich') === 'automaten');
+      }
+    } catch (_) { /* Direkter Aufruf: beide Bereiche bleiben erreichbar. */ }
+  }
+  document.querySelectorAll('[data-boda-home]').forEach(link => {
+    link.href = machines ? '/snackautomaten.html' : '/';
+    link.textContent = machines ? '← Zurück zu Snackautomaten & Smart Fridges' : '← Zurück zu Mitarbeitershops & Hotelshops';
+  });
+  document.querySelectorAll('[data-boda-other]').forEach(link => {
+    link.href = machines ? '/' : '/snackautomaten.html';
+    link.textContent = machines ? 'Mitarbeitershops & Hotelshops' : 'Snackautomaten & Smart Fridges';
+  });
+  document.querySelectorAll('a[href]').forEach(link => {
+    const url = new URL(link.getAttribute('href'), current);
+    if (url.origin === current.origin && /^\/(?:impressum|datenschutz)\.html$/i.test(url.pathname)) {
+      url.searchParams.set('bereich', machines ? 'automaten' : 'shops');
+      link.href = url.pathname + url.search + url.hash;
+    }
+  });
+})();
+</script>
 </body>
 </html>
