@@ -803,6 +803,37 @@ footer .logo {
 </style>
 
 <script defer src="/boda-consent.js?v=20261208-2"></script>
+<style id="boda-automaten-header-update">
+/* Nur die Automaten-Seiten: eigenständiger, responsiver Kopfbereich. */
+.boda-auto-header .boda-head {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px 0;flex-wrap:nowrap;}
+.boda-auto-header .boda-brand {display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;text-decoration:none;color:#151515;flex-shrink:0;}
+.boda-auto-header .boda-wordmark {display:block;font-size:clamp(22px,2.4vw,30px);line-height:1;font-weight:900;letter-spacing:-.045em;white-space:nowrap;}
+.boda-auto-header .boda-wordmark span {color:#b89b42;}
+.boda-auto-header .boda-tagline {font-size:12px;line-height:1.35;color:#595959;font-weight:400;letter-spacing:0;white-space:normal;}
+.boda-auto-header .boda-menu-toggle {display:none;background:#fff;color:#151515;border:1px solid #e6e2d9;border-radius:8px;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:9px;cursor:pointer;flex-shrink:0;}
+.boda-auto-header .boda-menu-toggle:focus-visible {outline:3px solid #b89b42;outline-offset:3px;}
+.boda-auto-header .boda-menu-toggle svg {width:24px;height:24px;display:block;}
+.boda-auto-header .boda-main-nav {justify-content:flex-end;gap:16px;}
+.boda-auto-header .boda-main-nav a {font-size:14px;}
+main .campaign {padding-top:48px;}
+@media (max-width:1050px) {
+  .boda-auto-header .boda-head {flex-wrap:wrap;gap:12px;padding:14px 0;}
+  .boda-auto-header .boda-brand {flex:1;min-width:0;}
+  .boda-auto-header.boda-menu-ready .boda-menu-toggle {display:inline-flex;}
+  .boda-auto-header .boda-main-nav {width:100%;flex-direction:column;align-items:stretch;gap:0;justify-content:flex-start;border-top:1px solid #e6e2d9;padding:5px 0 0;}
+  .boda-auto-header.boda-menu-ready .boda-main-nav:not(.is-open) {display:none;}
+  .boda-auto-header .boda-main-nav a {font-size:16px;padding:12px 4px;line-height:1.4;min-height:44px;}
+  .boda-auto-header .boda-main-nav a:not(.btn) {border-bottom:1px solid #f0eee9;}
+  .boda-auto-header .boda-main-nav a.btn {margin-top:10px;padding:12px 18px;}
+  main .campaign {padding-top:32px;}
+}
+@media (max-width:600px) {
+  .boda-auto-header .boda-tagline {font-size:11px;}
+  main .campaign {padding-top:28px;}
+  main .campaign h1 {font-size:clamp(2rem,8vw,3rem);overflow-wrap:normal;}
+  main .campaign-sub, main .campaign-subtitle {font-size:16px;margin-bottom:24px;}
+}
+</style>
 </head>
 
 <body>
@@ -813,43 +844,30 @@ footer .logo {
 
 <!-- HEADER -->
 
-<header>
-
-    <div class="container header-inner">
-
-        <a href="/" class="logo"
-           aria-label="BODA Snacks – Startseite">
-
-            BODA
-            <span>SNACKS</span>
-
-        </a>
-
-        <nav aria-label="Hauptnavigation">
-
-            <a href="/">Unternehmensshops</a>
-
-            <a href="#smartfridge">Smart Fridges</a>
-
-            <a href="/snackautomaten.html"
-               aria-current="page">
+<header class="header boda-auto-header">
+  <div class="container wrap head header-inner boda-head">
+    <a href="/" class="boda-brand" aria-label="BODA Snacks – Unternehmensshops und Startseite">
+      <span class="boda-wordmark">BODA <span>SNACKS</span></span>
+      <span class="boda-tagline">Du hast den Hunger, wir die Snacks.</span>
+    </a>
+    <button class="boda-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="boda-main-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav aria-label="Hauptnavigation" class="nav boda-main-nav" id="boda-main-nav">
+<a href="/">Unternehmensshops</a>
+<a href="#smartfridge">Smart Fridges</a>
+<a aria-current="page" href="/snackautomaten.html">
                 Snackautomaten
             </a>
-
-            <a href="/hotelshop-befuellservice.html">
+<a href="/hotelshop-befuellservice.html">
                 Hotelshops
             </a>
-
-            <a href="#regionen">Regionen</a>
-
-            <a href="#kontakt" class="btn">
+<a href="#regionen">Regionen</a>
+<a class="btn" href="#kontakt">
                 Kontakt →
             </a>
-
-        </nav>
-
-    </div>
-
+</nav>
+  </div>
 </header>
 
 <main id="main">
@@ -858,31 +876,7 @@ footer .logo {
 
 <div class="container">
 
-    <nav class="breadcrumb"
-         aria-label="Brotkrumennavigation">
-
-        <a href="/">Startseite</a>
-        / Snackautomaten &amp; Smart Fridges
-
-    </nav>
-
     <section class="campaign">
-
-        <div class="campaign-logo">
-
-            BODA
-
-            <span>SNACKS</span>
-
-        </div>
-
-        <div class="gold-rule"></div>
-
-        <p class="campaign-kicker">
-
-            Wir leben Innovation.
-
-        </p>
 
         <h1>
 
@@ -2444,5 +2438,26 @@ footer .logo {
 
 </footer>
 
+<script id="boda-automaten-menu-script">
+(function () {
+  var header = document.querySelector('.boda-auto-header');
+  if (!header) return;
+  var toggle = header.querySelector('.boda-menu-toggle');
+  var nav = header.querySelector('.boda-main-nav');
+  if (!toggle || !nav) return;
+  function setOpen(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  }
+  toggle.addEventListener('click', function () {setOpen(toggle.getAttribute('aria-expanded') !== 'true');});
+  nav.addEventListener('click', function (e) {if(e.target.closest('a')) setOpen(false);});
+  document.addEventListener('keydown', function(e) {if(e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true'){setOpen(false);toggle.focus();}});
+  document.addEventListener('click', function(e) {if(!header.contains(e.target)) setOpen(false);});
+  var desktop=window.matchMedia('(min-width: 1051px)');
+  if(desktop.addEventListener) desktop.addEventListener('change', function(){setOpen(false);});
+  header.classList.add('boda-menu-ready');
+})();
+</script>
 </body>
 </html>
