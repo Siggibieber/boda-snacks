@@ -58,6 +58,20 @@ main .campaign {padding-top:48px;}
   main .campaign-sub, main .campaign-subtitle {font-size:16px;margin-bottom:24px;}
 }
 </style>
+<style id="holzgerlingen-standortcheck">
+/* Nur diese Landingpage; gemeinsame boda-design.css bleibt unverändert. */
+main .campaign .campaign-sub {margin-bottom: 14px;}
+.holz-standortcheck {max-width: 680px; margin: 0 auto 34px;}
+.holz-standortcheck .holz-service {font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.55; margin: 0 auto 18px;}
+.holz-standortcheck .btn {min-height: 52px; max-width: 100%; padding: 14px 26px; text-align: center;}
+.holz-standortcheck .holz-hinweis {font-size: .88rem; line-height: 1.5; color: #595959; max-width: 58ch; margin: 12px auto 0;}
+#kontakt .holz-kontakt a {display: inline-block; padding: 4px 0; text-underline-offset: 3px; overflow-wrap: anywhere;}
+@media (max-width: 600px) {
+  .holz-standortcheck {margin-bottom: 26px;}
+  .holz-standortcheck .btn {width: 100%;}
+  #kontakt .btn {max-width: 100%; min-height: 48px;}
+}
+</style>
 </head>
 <body>
 
@@ -83,12 +97,17 @@ main .campaign {padding-top:48px;}
 <main>
 <div class="wrap">
 <section class="campaign">
-<p class="eyebrow">Wir leben Innovation.</p>
-
+<p class="campaign-kicker">Wir leben Innovation.</p>
 <h1>Verpflegung in Holzgerlingen.
 <span>Neu gedacht.</span></h1>
 
 <p class="campaign-sub">Smart Fridges · Snackautomaten · Unternehmensshops</p>
+
+<div class="holz-standortcheck">
+<p class="holz-service">Wir stellen Ihren Snack- und Getränkeautomaten auf, befüllen ihn und kümmern uns um die Betreuung. So bekommt Ihr Team Snacks und Getränke direkt im Betrieb.</p>
+<a class="btn gold" href="/was-kostet-ein-snackautomat.html#anfrage" aria-describedby="holz-anfrage-hinweis">Standort kostenlos prüfen</a>
+<p class="holz-hinweis" id="holz-anfrage-hinweis">Unverbindlich. Sie nennen uns Standort und Teamgröße. Wir prüfen, welche Versorgung zu Ihrem Betrieb passt.</p>
+</div>
 
 <div class="campaign-products">
 <a class="campaign-product" href="#smartfridge">
@@ -114,9 +133,6 @@ main .campaign {padding-top:48px;}
 Moderne Mitarbeiterverpflegung für Unternehmen in Holzgerlingen und der Schönbuchregion. Kurze Wege, flexible Einkaufsmöglichkeiten und individuelle Versorgungskonzepte direkt am Arbeitsplatz.
 </p>
 
-<div class="actions campaign-actions">
-<a class="btn" href="#kontakt">Jetzt Versorgung neu denken →</a>
-</div>
 </section>
 </div>
 
@@ -137,7 +153,7 @@ Moderne Mitarbeiterverpflegung für Unternehmen in Holzgerlingen und der Schönb
 <li>Selbstbedienung direkt am Arbeitsplatz</li>
 </ul>
 
-<a class="btn gold" href="#kontakt">Smart Fridge Holzgerlingen anfragen →</a>
+<a class="btn gold" href="/was-kostet-ein-snackautomat.html#anfrage">Smart Fridge Holzgerlingen anfragen →</a>
 </div>
 
 <figure>
@@ -162,7 +178,7 @@ Moderne Mitarbeiterverpflegung für Unternehmen in Holzgerlingen und der Schönb
 
 <p>Im Full-Service-Modell kann BODA Snacks Warenversorgung und Betreuung übernehmen. Ein eigener Automatenkauf ist dabei nicht erforderlich.</p>
 
-<a class="btn" href="#kontakt">Snackautomat anfragen →</a>
+<a class="btn" href="/was-kostet-ein-snackautomat.html#anfrage">Snackautomat anfragen →</a>
 </div>
 </div>
 </section>
@@ -205,7 +221,8 @@ Moderne Mitarbeiterverpflegung für Unternehmen in Holzgerlingen und der Schönb
 <p>Je nach Nachfrage kann ein kompakter Kombiautomat, ein Smart Fridge oder ein kleiner Unternehmensshop geeignet sein.</p></details>
 
 <details><summary>Was kostet ein Getränkeautomat in Holzgerlingen?</summary>
-<p>Die Kosten richten sich nach Ausstattung, Bedarf und vereinbartem Serviceumfang. <a href="/was-kostet-ein-snackautomat.html">Mehr über Kosten.</a></p></details>
+<p>Die Servicekosten richten sich nach Standort, Ausstattung und vereinbartem Leistungsumfang. Die erste Standortprüfung ist kostenlos und unverbindlich. Wenn der Standort geeignet ist, erhalten Sie ein konkretes Angebot.</p>
+<p><a class="textlink" href="/was-kostet-ein-snackautomat.html#anfrage">Standort kostenlos prüfen</a></p></details>
 
 <details><summary>Kann BODA Snacks bestehende Automaten betreuen?</summary>
 <p>Die Befüllung vorhandener Geräte kann nach Prüfung individuell vereinbart werden.</p></details>
@@ -226,11 +243,11 @@ Moderne Mitarbeiterverpflegung für Unternehmen in Holzgerlingen und der Schönb
 <p class="eyebrow">BODA SNACKS</p>
 <h2>Innovation,<br><span class="innovation-gold">die sich auszahlt.</span></h2>
 <p>Entdecken Sie die Möglichkeiten moderner Mitarbeiterverpflegung in Holzgerlingen.</p>
-<p>Andreas &amp; Sandra Boda<br>
+<p class="holz-kontakt"><strong>Andreas &amp; Sandra Boda</strong><br>
 <a href="tel:+4972317703719">07231 7703719</a><br>
 <a href="tel:+491776901863">0177 6901863</a><br>
 <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a></p>
-<a class="btn gold" href="mailto:kontakt@boda-snacks.de?subject=Versorgungsanfrage%20Holzgerlingen">Jetzt Kontakt aufnehmen →</a>
+<a class="btn gold" href="/was-kostet-ein-snackautomat.html#anfrage">Standort kostenlos prüfen</a>
 </div>
 </section>
 </main>

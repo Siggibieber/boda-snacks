@@ -834,6 +834,17 @@ main .campaign {padding-top:48px;}
   main .campaign-sub, main .campaign-subtitle {font-size:16px;margin-bottom:24px;}
 }
 </style>
+<style id="boda-standortcheck">
+/* Seitenlokale Anpassungen; gemeinsames Stylesheet bleibt unverändert. */
+main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:14px;}
+.boda-standortcheck {max-width:680px;margin:0 auto 34px;text-align:center;}
+.boda-standortcheck .boda-service {font-size:clamp(1rem,1.8vw,1.15rem);line-height:1.55;margin:0 auto 18px;}
+.boda-standortcheck .btn {min-height:52px;max-width:100%;padding:14px 26px;text-align:center;background:#e8c66c;color:#151515;border-color:#e8c66c;}
+.boda-standortcheck .btn:hover {background:#f3d993;color:#151515;}
+.boda-standortcheck .boda-hinweis {font-size:.88rem;line-height:1.5;color:#595959;max-width:58ch;margin:12px auto 0;}
+#kontakt a[href^="tel:"], #kontakt a[href^="mailto:"] {display:inline-block;padding:4px 0;text-underline-offset:3px;overflow-wrap:anywhere;}
+@media(max-width:600px){.boda-standortcheck{margin-bottom:26px;}.boda-standortcheck .btn{width:100%;}#kontakt .btn{max-width:100%;min-height:48px;}}
+</style>
 </head>
 
 <body>
@@ -848,7 +859,7 @@ main .campaign {padding-top:48px;}
   <div class="container wrap head header-inner boda-head">
     <a href="/" class="boda-brand" aria-label="BODA Snacks – Unternehmensshops und Startseite">
       <span class="boda-wordmark">BODA <span>SNACKS</span></span>
-      <span class="boda-tagline">Du hast den Hunger, wir die Snacks.</span>
+      <span class="boda-tagline">Wir leben Innovation.</span>
     </a>
     <button class="boda-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="boda-main-nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -878,12 +889,6 @@ main .campaign {padding-top:48px;}
 
     <section class="campaign">
 
-        <p class="eyebrow">
-
-            Wir leben Innovation.
-
-        </p>
-
         <h1>
 
             Verpflegung.
@@ -899,6 +904,12 @@ main .campaign {padding-top:48px;}
             Smart Fridges · Snackautomaten · Unternehmensshops
 
         </p>
+<div class="boda-standortcheck">
+<p class="boda-service">Wir stellen Ihren Snack- und Getränkeautomaten auf, befüllen ihn und kümmern uns um die Betreuung. So bekommt Ihr Team Snacks und Getränke direkt im Betrieb.</p>
+<a class="btn btn-gold" href="/was-kostet-ein-snackautomat.html#anfrage" aria-describedby="boda-anfrage-hinweis">Standort kostenlos prüfen</a>
+<p class="boda-hinweis" id="boda-anfrage-hinweis">Unverbindlich. Sie nennen uns Standort und Teamgröße. Wir prüfen, welche Versorgung zu Ihrem Betrieb passt.</p>
+</div>
+
 
         <div class="campaign-products">
 
@@ -974,11 +985,7 @@ main .campaign {padding-top:48px;}
 
         <div class="buttons">
 
-            <a href="#kontakt" class="btn">
-
-                Jetzt Versorgung neu denken →
-
-            </a>
+            
 
             <a href="#loesungen" class="btn btn-outline">
 
@@ -1094,7 +1101,7 @@ main .campaign {padding-top:48px;}
 
             <div class="buttons">
 
-                <a href="#kontakt" class="btn btn-gold">
+                <a href="/was-kostet-ein-snackautomat.html#anfrage" class="btn btn-gold">
 
                     Smart Fridge anfragen →
 
@@ -1258,7 +1265,7 @@ main .campaign {padding-top:48px;}
 
             <div class="buttons">
 
-                <a href="#kontakt" class="btn">
+                <a href="/was-kostet-ein-snackautomat.html#anfrage" class="btn">
 
                     Snackautomat anfragen →
 
@@ -1729,7 +1736,7 @@ main .campaign {padding-top:48px;}
 
             </p>
 
-            <a href="#kontakt" class="btn">
+            <a href="/was-kostet-ein-snackautomat.html#anfrage" class="btn">
 
                 Persönlich beraten lassen →
 
@@ -1848,7 +1855,7 @@ main .campaign {padding-top:48px;}
 
             </a>
 
-            <a href="#kontakt"
+            <a href="/was-kostet-ein-snackautomat.html#anfrage"
                class="card region">
 
                 <h3>Snackautomaten Stuttgart</h3>
@@ -2089,32 +2096,14 @@ main .campaign {padding-top:48px;}
             </details>
 
             <details>
-
-                <summary>
+<summary>
 
                     Was kostet ein Snackautomat für Unternehmen?
 
                 </summary>
-
-                <p>
-
-                    Die Kosten hängen von der Geräteausstattung,
-                    dem Standort, der erwarteten Nachfrage
-                    und dem gewünschten Serviceumfang ab.
-
-                    BODA Snacks erstellt individuelle Angebote
-                    auf Grundlage der Standortanforderungen.
-
-                    <a href="/was-kostet-ein-snackautomat.html"
-                       class="textlink">
-
-                        Weitere Informationen zu den Kosten.
-
-                    </a>
-
-                </p>
-
-            </details>
+<p>Die Servicekosten richten sich nach Standort, Ausstattung und vereinbartem Leistungsumfang. Die erste Standortprüfung ist kostenlos und unverbindlich. Wenn der Standort geeignet ist, erhalten Sie ein konkretes Angebot.</p>
+<p><a class="textlink" href="/was-kostet-ein-snackautomat.html#anfrage">Standort kostenlos prüfen</a></p>
+</details>
 
             <details>
 
@@ -2307,18 +2296,14 @@ main .campaign {padding-top:48px;}
 
         <div class="buttons">
 
-            <a href="mailto:kontakt@boda-snacks.de?subject=Anfrage%20zur%20modernen%20Unternehmensverpflegung"
-               class="btn btn-gold">
-
-                Jetzt Kontakt aufnehmen →
-
-            </a>
+            <a class="btn btn-gold" href="/was-kostet-ein-snackautomat.html#anfrage">Standort kostenlos prüfen</a>
 
         </div>
 
         <div class="contact-details">
 
             <p>
+<strong>Andreas &amp; Sandra Boda</strong><br>
 
                 <a href="mailto:kontakt@boda-snacks.de">
 
