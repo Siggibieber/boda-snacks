@@ -1771,7 +1771,7 @@ a:focus-visible {
 .request-feedback.success {background:#edf8f2;border-color:#96c9ad;color:#22583b;}
 .request-feedback.error {background:#fff0ee;border-color:#e0ada5;color:#8f2f25;}
 /* Sichtbares Ergebnis, Fehlerbehandlung und Fallback für Formularversand */
-.request-recovery {margin:14px 0;padding:17px 18px;border:1px solid #e0ada5;border-left:4px solid #af4a35;border-radius:10px;background:#fff2ef;font-size:13px;line-height:1.55;}
+.request-recovery {margin:14px 0;padding:17px 18px;border:1px solid #d6bd7a;border-left:4px solid #ae852b;border-radius:10px;background:#fff9e9;font-size:13px;line-height:1.55;}
 .request-recovery p {margin:7px 0 15px;}
 .request-activation-hint {margin:14px 0;padding:12px 15px;border:1px solid #e9d8a6;background:#fffaed;border-radius:9px;color:#664d1d;font-size:12px;line-height:1.6;}
 .request-result {margin-top:22px;border:2px solid #7eb496;background:#f1faf5;border-radius:14px;padding:24px;line-height:1.6;scroll-margin-top:24px;}
@@ -2574,11 +2574,14 @@ a:focus-visible {
           <button type="button" class="btn btn-secondary" id="requestStartOver">Neue Anfrage vorbereiten</button>
         </section>
         <section class="request-recovery" id="requestRecovery" tabindex="-1" hidden>
-          <h3 id="requestRecoveryTitle">Übermittlung noch nicht bestätigt</h3>
-          <p id="requestRecoveryText">Eine Anfrage kann auch nach einer Zeitüberschreitung noch eintreffen. Bitte nicht sofort erneut senden.</p>
+          <h3 id="requestRecoveryTitle">Übermittlung gestartet – Eingang noch unbestätigt</h3>
+          <p id="requestRecoveryText">Dein Browser hat den Versand gestartet, aber der Formularservice hat nicht rechtzeitig geantwortet. Die E-Mail kann dennoch bei BODA eintreffen. Bitte nicht noch einmal senden.</p>
           <p><strong>Anfragekennung: <span id="requestRecoveryId"></span></strong></p>
-          <p>Wenn BODA keine Bestätigung schickt, kannst du uns die Anfragekennung nennen. Zur Sicherheit kannst du zusätzlich den vollständigen E-Mail-Entwurf selbst versenden; dadurch ist eine doppelte Anfrage möglich.</p>
-          <button type="button" class="btn btn-secondary" id="requestRecoveryDraft">E-Mail-Alternative anzeigen</button>
+          <p><strong>Bitte die Kennung notieren und auf unsere Antwort warten.</strong> Wenn du nach zwei Werktagen nichts von uns gehört hast, kannst du uns unter <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a> mit dieser Kennung kontaktieren. Die E-Mail-Alternative kann dieselbe Anfrage doppelt auslösen.</p>
+          <div class="request-actions">
+            <button type="button" class="btn btn-secondary" id="requestRecoveryDraft">E-Mail-Alternative anzeigen</button>
+            <button type="button" class="btn btn-secondary" id="requestRecoveryStartOver">Eine neue, andere Box anfragen</button>
+          </div>
         </section>
         <section class="request-mail-panel" id="requestMailPanel" hidden>
           <h3>E-Mail-Alternative</h3>
@@ -3905,6 +3908,23 @@ function newRequestId(){
  return `BX-${suffix}`;
 }
 let requestId=newRequestId(), attempted=false, requestAccepted=false;
+// Bewahrt die Anfragekennung nach einem Neuladen im selben Browser-Tab.
+// Es werden KEINE E-Mail-Adresse, Namen oder Anschriften gespeichert.
+const BODA_SEND_STATE_KEY="boda-snackbox-versandstatus-v1";
+function storeSendState(state){
+ try{sessionStorage.setItem(BODA_SEND_STATE_KEY,JSON.stringify({id:requestId,size:builderSize,selection:JSON.stringify(builderSelection),state,at:Date.now()}));}catch{}
+}
+function restoreSendState(){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(BODA_SEND_STATE_KEY)||"null");
+  if(!saved || !/^BX-[A-Z0-9]+$/.test(saved.id||"") || Date.now()-saved.at>86400000 ||
+     saved.size!==builderSize || saved.selection!==JSON.stringify(builderSelection))return null;
+  requestId=saved.id;attempted=true;requestAccepted=saved.state==="accepted";
+  return saved.state;
+ }catch{return null;}
+}
+function clearSendState(){try{sessionStorage.removeItem(BODA_SEND_STATE_KEY);}catch{}}
+
 function inquirySubject(){return `BODA Verfügbarkeitsanfrage ${requestId} – ${BOX_PRODUCTS[builderSize].name}`;}
 function inquiryBody(){
  const p=BOX_PRODUCTS[builderSize];
@@ -3949,8 +3969,8 @@ function renderBuilder(){
  $("#builderNoResults").hidden=filtered.length>0;
  $("#builderGrid").innerHTML=filtered.map(p=>{
   const count=group.get(p.id)||0;const validation=validSelection(builderSize,[...builderSelection,p.id]);
-  const cannotAdd=builderSelection.length===limit||!validation.valid;
-  return `<article class="builder-product"><div>${miniPack(p)}</div><div class="builder-product-copy"><p class="builder-product-category">${categoryLabel(p.category)}</p><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.size)}</p><button type="button" class="product-info-link" data-product-info="${p.id}" aria-label="Produktinformationen zu ${escapeHtml(p.name)}">Produktinformationen ↗</button>${MANUFACTURER_REFERENCES[p.id]?'<span class="product-info-badge">Produktdaten in Prüfung</span>':''}</div><div class="builder-qty"><button type="button" data-builder-minus="${p.id}" ${count?"":"disabled"} aria-label="${escapeHtml(p.name)} entfernen">−</button><strong>${count}</strong><button type="button" data-builder-plus="${p.id}" ${cannotAdd?"disabled":""} title="${escapeHtml(cannotAdd? (builderSelection.length===limit?"Box ist voll":validation.reason):"Hinzufügen")}" aria-label="${escapeHtml(p.name)} hinzufügen">+</button></div></article>`;
+  const cannotAdd=attempted||requestAccepted||builderSelection.length===limit||!validation.valid;
+  return `<article class="builder-product"><div>${miniPack(p)}</div><div class="builder-product-copy"><p class="builder-product-category">${categoryLabel(p.category)}</p><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.size)}</p><button type="button" class="product-info-link" data-product-info="${p.id}" aria-label="Produktinformationen zu ${escapeHtml(p.name)}">Produktinformationen ↗</button>${MANUFACTURER_REFERENCES[p.id]?'<span class="product-info-badge">Produktdaten in Prüfung</span>':''}</div><div class="builder-qty"><button type="button" data-builder-minus="${p.id}" ${count&&!attempted&&!requestAccepted?"":"disabled"} aria-label="${escapeHtml(p.name)} entfernen">−</button><strong>${count}</strong><button type="button" data-builder-plus="${p.id}" ${cannotAdd?"disabled":""} title="${escapeHtml(cannotAdd? (builderSelection.length===limit?"Box ist voll":validation.reason):"Hinzufügen")}" aria-label="${escapeHtml(p.name)} hinzufügen">+</button></div></article>`;
  }).join("");
  const current=builderSelection.length, missing=limit-current,complete=missing===0;
  $("#builderCount").textContent=`${current} von ${limit} ausgewählt`;
@@ -3968,7 +3988,7 @@ function renderBuilder(){
  saveDraft();updateFallback();
 }
 function setBuilderSize(size,scroll=false){
- if((busy||requestAccepted)||!BOX_PRODUCTS[size])return;builderSize=size;const prior=builderSelection.length;builderSelection=normalizedSelection(size,builderSelection);
+ if((busy||attempted||requestAccepted)||!BOX_PRODUCTS[size])return;builderSize=size;const prior=builderSelection.length;builderSelection=normalizedSelection(size,builderSelection);
  if(prior!==builderSelection.length)setFeedback("Einige Produkte wurden wegen der Limits der neuen Boxgröße entfernt.");
  $$('[data-builder-size]').forEach(b=>{const active=b.dataset.builderSize===size;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  renderBuilder();if(scroll)$("#wunschbox").scrollIntoView({behavior:"smooth",block:"start"});
@@ -4000,6 +4020,7 @@ function showProductInformation(item){
 $("#builderGrid").addEventListener("click",e=>{
  const info=e.target.closest("[data-product-info]");if(info){const p=SNACK_BY_ID.get(Number(info.dataset.productInfo));if(p)showProductInformation(p);return;}
  const plus=e.target.closest("[data-builder-plus]");const minus=e.target.closest("[data-builder-minus]");
+ if(attempted||requestAccepted)return;
  if(busy||requestAccepted)return;
  if(plus){const id=Number(plus.dataset.builderPlus);const result=validSelection(builderSize,[...builderSelection,id]);if(result.valid)builderSelection.push(id);else setFeedback(result.reason,"error");renderBuilder();}
  if(minus){const id=Number(minus.dataset.builderMinus),idx=builderSelection.indexOf(id);if(idx>=0){builderSelection.splice(idx,1);renderBuilder();}}
@@ -4013,7 +4034,7 @@ $$('[data-category]').forEach(b=>b.addEventListener("click",()=>{builderCategory
 $("#builderSearch").addEventListener("input",renderBuilder);
 $("#builderOnlySelected").addEventListener("change",renderBuilder);
 $("#builderResetFilters").addEventListener("click",()=>{builderCategory="alle";$("#builderSearch").value="";$("#builderOnlySelected").checked=false;$$('[data-category]').forEach(x=>x.classList.toggle("active",x.dataset.category==="alle"));renderBuilder();$("#builderSearch").focus();});
-$("#clearWishBox").addEventListener("click",()=>{builderSelection=[];renderBuilder();setFeedback("");});
+$("#clearWishBox").addEventListener("click",()=>{if(attempted||requestAccepted)return;builderSelection=[];renderBuilder();setFeedback("");});
 $("#addWishBox").addEventListener("click",()=>{if(builderSelection.length!==BOX_PRODUCTS[builderSize].snackCount)return;$("#anfrage").scrollIntoView({behavior:"smooth",block:"start"});$("#requestEmail").focus({preventScroll:true});});
 ["#requestName","#requestEmail","#requestStreet","#requestZip","#requestCity","#requestMessage"].forEach(id=>$(id).addEventListener("input",updateFallback));
 
@@ -4127,12 +4148,13 @@ $("#requestForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(busy||attempted||requestAccepted||!checkInquiryReady(true))return;
  attempted=true;
+ storeSendState("pending");
  $("#requestResult").hidden=true;$("#requestRecovery").hidden=true;
  $("#requestMailPanel").hidden=true;
  setSubmissionBusy(true);
- showInquiryFeedback(`Anfrage ${requestId} wird übertragen. Bitte nicht mehrfach klicken.`);
+ showInquiryFeedback(`Dein Browser sendet Anfrage ${requestId}. Spätestens nach 12 Sekunden zeigen wir dir den Status. Bitte nicht doppelt senden.`);
  const controller=new AbortController();
- const timer=window.setTimeout(()=>controller.abort(),45000);
+ const timer=window.setTimeout(()=>controller.abort(),12000);
  try{
   const res=await fetch("https://formsubmit.co/ajax/kontakt@boda-snacks.de",{
    method:"POST",body:buildInquiryPayload(),headers:{"Accept":"application/json"},signal:controller.signal
@@ -4142,6 +4164,7 @@ $("#requestForm").addEventListener("submit",async e=>{
   const accepted=res.ok && (data?.success===true||data?.success==="true") && !/activate|activation|verify|captcha|error|failed/i.test(msg);
   if(!accepted)throw new Error(`Keine eindeutige Annahmebestätigung (HTTP ${res.status}). ${msg.slice(0,120)}`);
   requestAccepted=true;
+  storeSendState("accepted");
   $("#requestFeedback").hidden=true;
   $("#requestResultSummary").textContent=`Anfragekennung: ${requestId}\n${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} inkl. Versand (ohne mögliches Pfand)\n${selectionText()}`;
   $("#requestForm").hidden=true;
@@ -4149,9 +4172,9 @@ $("#requestForm").addEventListener("submit",async e=>{
  }catch(err){
   const timedOut=err?.name==="AbortError";
   const message=timedOut
-   ?`Die Anfrage ${requestId} hat nach 45 Sekunden keine eindeutige Antwort geliefert. Sie kann dennoch bei BODA eingegangen sein. Bitte nicht noch einmal senden.`
-   :`Die Übermittlung von Anfrage ${requestId} wurde nicht bestätigt. Sie kann trotzdem angekommen sein. Bitte nicht sofort erneut senden.`;
-  showInquiryFeedback(message,"error");
+   ?`Anfrage ${requestId}: Der Formularservice hat nach 12 Sekunden noch nicht geantwortet. Die E-Mail kann dennoch bei BODA eintreffen. Bitte NICHT erneut senden.`
+   :`Anfrage ${requestId}: Der Formularservice hat den Eingang nicht eindeutig bestätigt. Eine E-Mail kann dennoch bei BODA eintreffen. Bitte NICHT erneut senden.`;
+  showInquiryFeedback(message);
   $("#requestRecoveryId").textContent=requestId;
   const box=$("#requestRecovery");box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"start"});
   console.warn("BODA: Versandstatus unbestätigt",err);
@@ -4161,6 +4184,7 @@ $("#requestForm").addEventListener("submit",async e=>{
 });
 $("#requestDraft").addEventListener("click",()=>prepareMailPanel());
 $("#requestRecoveryDraft").addEventListener("click",()=>prepareMailPanel());
+$("#requestRecoveryStartOver").addEventListener("click",()=>resetRequest());
 $("#requestOpenMail").addEventListener("click",()=>{
  if(!prepareMailPanel())return;
  showInquiryFeedback("Das E-Mail-Programm wird geöffnet. Die Nachricht musst du dort selbst senden.");
@@ -4168,15 +4192,28 @@ $("#requestOpenMail").addEventListener("click",()=>{
 });
 $("#requestCopy").addEventListener("click",copyInquiry);
 $("#requestDownload").addEventListener("click",downloadInquiry);
-$("#requestStartOver").addEventListener("click",()=>{
+function resetRequest(){
+ clearSendState();
  builderSelection=[];requestId=newRequestId();attempted=false;requestAccepted=false;
  ["#requestName","#requestEmail","#requestStreet","#requestZip","#requestCity","#requestMessage","#requestWebsite"].forEach(id=>$(id).value="");
  $("#requestPrivacy").checked=false;$("#requestForm").hidden=false;
  $("#requestResult").hidden=true;$("#requestRecovery").hidden=true;$("#requestMailPanel").hidden=true;
  setFeedback("");renderBuilder();$("#wunschbox").scrollIntoView({behavior:"smooth",block:"start"});
-});
+}
+$("#requestStartOver").addEventListener("click",resetRequest);
 
 setBuilderSize(builderSize);
+const priorSendState=restoreSendState();
+if(priorSendState)renderBuilder();
+if(priorSendState==="accepted"){
+ $("#requestFeedback").hidden=true;
+ $("#requestResultSummary").textContent=`Anfragekennung: ${requestId}\n${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} inkl. Versand (ohne mögliches Pfand)\n${selectionText()}`;
+ $("#requestForm").hidden=true;$("#requestResult").hidden=false;
+}else if(priorSendState==="pending"){
+ $("#requestRecoveryId").textContent=requestId;
+ $("#requestRecovery").hidden=false;
+ showInquiryFeedback(`Für Anfrage ${requestId} läuft bereits ein Versandversuch. Bitte nicht erneut absenden.`);
+}
 })();
 </script>
 </body>
