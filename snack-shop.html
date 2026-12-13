@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Entwicklungsmodus: erst NACH rechtlicher und technischer Freigabe entfernen. -->
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="BODA Snackboxen individuell zusammenstellen und eine unverbindliche E-Mail-Anfrage vorbereiten. Kein Online-Kauf.">
 
 <title>BODA Snackbox-Konfigurator | Unverbindlich anfragen</title>
 
@@ -1784,6 +1785,28 @@ a:focus-visible {
 .request-honey {position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important;}
 .request-panel:target {outline:3px solid rgba(201,161,63,.25);outline-offset:3px;}
 @media (max-width:700px) { .request-fields{grid-template-columns:1fr;} .request-overview{grid-template-columns:1fr;} .request-panel-head{display:block;} .request-chip{display:inline-block;margin-bottom:14px;} .request-actions .btn{width:100%;} }
+
+/* BODA Konfigurator mit FormSubmit-AJAX und E-Mail-Fallback, Testfassung 13.12.2026 */
+.request-privacy-info{padding:16px 18px;background:#fff9ed;border-left:4px solid #caa13a;border-radius:10px;font-size:14px;line-height:1.55}
+.request-mail-label{display:block;font-weight:800;margin:20px 0 7px}
+#requestMailText{display:block;width:100%;border:1px solid #cbc6ba;border-radius:11px;padding:15px;line-height:1.55;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;max-height:420px;white-space:pre-wrap}
+#requestMailText:focus-visible{outline:3px solid #1363b4;outline-offset:3px}
+#requestResult .request-actions{margin-top:16px}
+@media (max-width:720px){.section-head{flex-direction:column;align-items:flex-start;gap:14px}.section-head > *{min-width:0;max-width:100%}}
+@media (max-width:560px){#requestResult .request-actions > *{width:100%;}}
+
+
+.request-mail-panel {background:#faf8f2;border:1px solid #d6bd7a;border-radius:12px;padding:22px;margin-top:18px}
+.request-mail-panel h3 {margin-top:0;font-size:19px}
+.request-mail-panel textarea{width:100%;border:1px solid #d0cfc8;border-radius:8px;line-height:1.55;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.request-privacy{display:flex;align-items:flex-start;gap:12px;font-size:13px;line-height:1.6;margin:20px 0 0;padding:16px;background:#fff9ed;border:1px solid #e3d4a9;border-radius:10px}
+.request-privacy input{height:20px;width:20px;flex-shrink:0;margin:3px 0 0;accent-color:#966e22}
+.request-privacy a {color:#75550e;text-decoration:underline}
+.request-recovery{border-left:4px solid #ac6534;border:1px solid #d4ae80;border-radius:10px;margin-top:16px;padding:20px;background:#fff6e8}
+.request-recovery h3{margin-top:0;font-size:20px}
+.request-result-summary{white-space:pre-line;background:#fff;padding:14px 18px;border-radius:10px}
+.request-honey{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important}
+@media(max-width:600px){.request-mail-panel{padding:16px}.request-mail-panel .btn{width:100%}}
 </style>
 </head>
 
@@ -1848,7 +1871,7 @@ a:focus-visible {
     </nav>
 
 
-    <a class="cart-btn" href="#anfrage" id="openInquiry" aria-label="Zur unverbindlichen Snackbox-Anfrage">✉ Anfrage senden</a>
+    <a class="cart-btn" href="#anfrage" id="openInquiry" aria-label="Zur unverbindlichen Snackbox-Anfrage">✉ Anfrage</a>
 
   </div>
 
@@ -1856,7 +1879,7 @@ a:focus-visible {
 
 <div class="preview-notice" role="status">
   <div class="container">
-    <strong>Unverbindlich anfragen:</strong> Stelle deine Snackbox zusammen und sende deine Auswahl per E-Mail an BODA. Es entsteht keine Bestellung und keine Zahlungspflicht.
+    <strong>Unverbindlich anfragen:</strong> Stelle deine Snackbox zusammen und sende deine unverbindliche Verfügbarkeitsanfrage direkt an BODA. Die Anfrage ist keine Bestellung und löst keine Zahlungspflicht aus.
   </div>
 </div>
 
@@ -1882,8 +1905,8 @@ a:focus-visible {
       <p>
         Wähle zuerst deine Boxgröße und stelle sie anschließend selbst aus
         <strong>31 Snacks</strong> zusammen.
-        Anschließend sendest du uns deine Auswahl als unverbindliche Anfrage.
-        Wir prüfen die Verfügbarkeit und schicken dir ein persönliches Angebot per E-Mail.
+        Anschließend sendest du uns deine Auswahl direkt als unverbindliche Verfügbarkeitsanfrage.
+        Wir prüfen die Verfügbarkeit und schicken dir ein Verfügbarkeits- und Zahlungsbestätigung per E-Mail.
       </p>
 
 
@@ -2495,18 +2518,22 @@ a:focus-visible {
           <div>
             <div class="eyebrow">SCHRITT 3 · UNVERBINDLICHE ANFRAGE</div>
             <h2 id="requestTitle">Deine Wunschbox anfragen</h2>
-            <p>Wir prüfen deine Auswahl und antworten mit einem Angebot. <strong>Du kaufst hier noch nichts.</strong></p>
+            <p>Wir prüfen, ob alle ausgewählten Artikel verfügbar sind. Erst danach erhältst du unsere Verfügbarkeits- und Zahlungsbestätigung per E-Mail. <strong>Hier entsteht noch keine Zahlungspflicht.</strong></p>
           </div>
           <span class="request-chip">Ohne Kaufverpflichtung</span>
         </div>
         <div class="request-overview" aria-live="polite">
           <div><small>GEWÄHLTE BOX</small><strong id="requestBoxName">Smart Box</strong></div>
-          <div><small>BOXPREIS (ORIENTIERUNG)</small><strong id="requestBoxPrice">29,95 €</strong></div>
+          <div><small>BOXPREIS</small><strong id="requestBoxPrice">29,95 €</strong></div>
           <div><small>AUSWAHL</small><strong id="requestBoxProgress">0 / 12</strong></div>
         </div>
+        <p class="request-costs" id="requestCosts" aria-live="polite" style="background:#f8f6ed;padding:9px 13px;border-radius:8px;font-weight:650">29,95 € Box + 5,99 € Versand = 35,94 € (ggf. zusätzlich Pfand)</p>
         <div class="request-selection" id="requestSelection">Bitte wähle deine Snacks aus.</div>
-        <p class="request-shipping">Geplanter Versand: 5,99 € innerhalb Deutschlands; ab 59 € Warenwert versandkostenfrei. Lieferzeit nach verbindlicher Bestellung: 5–7 Werktage. Alle Angaben gelten vorbehaltlich der Prüfung im Angebot.</p>
-        <form id="requestForm" novalidate>
+        <p class="request-shipping">Versand: 5,99 € innerhalb Deutschlands; ab 59 € Warenwert je gemeinsamer Bestellung versandkostenfrei. Für eine einzelne Box fallen 5,99 € Versand an. Lieferzeit: 5–7 Werktage ab Erteilung des Überweisungsauftrags (frühestens nach BODA-Bestätigung); Versand nach Zahlungseingang. Eventuelles Getränkepfand wird vor der Zahlung gesondert ausgewiesen.</p>
+        <div class="request-payment-path" role="note" style="background:#fffaf0;border:1px solid #e1cc8b;border-left:4px solid #caa13a;border-radius:10px;padding:14px 18px;margin:17px 0 22px;line-height:1.55">
+<strong>So läuft es ab:</strong> ① Box auswählen · ② Verfügbarkeit bei BODA anfragen · ③ E-Mail mit Bestätigung und Bankdaten erhalten · ④ Erst dann überweisen · ⑤ Wir versenden nach Geldeingang. <strong>Keine Zahlung über diese Website.</strong>
+</div>
+<form id="requestForm" novalidate data-mode="auto-formsubmit">
           <div class="request-fields">
             <label for="requestName">Dein Name <span>(freiwillig)</span>
               <input id="requestName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Vor- und Nachname">
@@ -2529,30 +2556,40 @@ a:focus-visible {
             </label>
           </div>
           <div class="request-honey" aria-hidden="true"><label for="requestWebsite">Website</label><input id="requestWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="request-privacy" for="requestPrivacy">
-            <input id="requestPrivacy" type="checkbox" required>
-            <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzhinweise</a> gelesen und bin mit der Übermittlung meiner Anfrage (E-Mail-Adresse, Produktauswahl sowie gegebenenfalls Name, Lieferanschrift und Nachricht) über den externen Dienst <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> an BODA Snacks einverstanden. Es erfolgt keine Bestellung.</span>
-          </label>
+          <label class="request-privacy" for="requestPrivacy"><input id="requestPrivacy" type="checkbox" required><span>Ich habe die <a href="snackbox-datenschutz.html">Datenschutzhinweise zur Snackbox-Anfrage</a> gelesen und weiß, dass meine Angaben mit dem Klick auf „Anfrage senden“ über <strong>FormSubmit (formsubmit.co)</strong> an BODA übermittelt werden. <strong>Dies ist keine Bestellung.</strong></span></label>
+          <p class="request-privacy-info">Der Konfigurator speichert nur deine Produktauswahl lokal im Browser. <strong>Kontaktdaten und gegebenenfalls eine Lieferanschrift gehen erst nach deinem ausdrücklichen Klick über den externen Dienst FormSubmit an BODA.</strong> Keine Zahlungsdaten eingeben. Ein direkter E-Mail-Entwurf steht als Alternative bereit.</p>
           <div class="request-actions">
             <button type="submit" id="requestSubmit" class="btn btn-primary" disabled>Erst 12 Snacks auswählen</button>
-            <a id="requestFallback" href="mailto:kontakt@boda-snacks.de" class="request-fallback">Alternativ eigenes E-Mail-Programm öffnen</a>
+            <button type="button" class="btn btn-secondary" id="requestDraft">Stattdessen E-Mail selbst senden</button>
           </div>
           <p id="requestFeedback" class="request-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
-          <div class="request-recovery" id="requestRecovery" hidden>
-            <strong>Der automatische Versand konnte nicht bestätigt werden.</strong>
-            <p>Du kannst den Versand alternativ über die Formularseite des Dienstleisters versuchen. Dabei öffnet sich dessen eigene Bestätigungsseite. Beachte: Bei einer unterbrochenen Verbindung kann die erste Anfrage bereits angekommen sein; durch erneutes Senden kann sie doppelt eingehen.</p>
-            <button type="button" class="btn btn-secondary" id="requestDirectPost">Über Formularseite senden</button>
-          </div>
-          <p class="request-activation-hint">Beim allerersten Versand muss BODA die Empfängeradresse <strong>kontakt@boda-snacks.de</strong> über eine Aktivierungs-E-Mail von FormSubmit bestätigen. Bitte gegebenenfalls auch den Spamordner prüfen.</p>
-          <p class="request-hint">Deine Anfrage geht an <strong>kontakt@boda-snacks.de</strong>. Wir senden dir unser Angebot per E-Mail. Ein Vertrag entsteht erst, wenn du ein verbindliches Angebot ausdrücklich annimmst. Keine Zahlungsdaten erforderlich.</p>
+          <p class="request-hint">Empfänger: <strong>kontakt@boda-snacks.de</strong>. BODA prüft die Verfügbarkeit und bestätigt danach Bankdaten, Gesamtbetrag und Pflichtinformationen. <strong>Bitte vorher nicht überweisen.</strong> Eine technische Annahme durch FormSubmit garantiert nicht die Zustellung ins Postfach.</p>
         </form>
         <section class="request-result" id="requestResult" tabindex="-1" aria-labelledby="requestResultTitle" hidden>
           <span class="request-result-icon" aria-hidden="true">✓</span>
-          <h3 id="requestResultTitle">Danke für deine Snackbox-Anfrage!</h3>
-          <p>Der Formularservice hat deine unverbindliche Anfrage technisch angenommen. Das ist noch <strong>keine Bestellbestätigung</strong> und kein Kaufvertrag. BODA antwortet dir nach Eingang im Postfach per E-Mail.</p>
+          <h3 id="requestResultTitle">Deine Anfrage wurde technisch angenommen</h3>
+          <p>Der Formularservice hat die Übermittlung bestätigt. Die tatsächliche Zustellung ins BODA-Postfach wird dadurch <strong>nicht</strong> garantiert. <strong>Keine Bestellung, keine Zahlungspflicht.</strong></p>
           <p class="request-result-summary" id="requestResultSummary"></p>
-          <p class="request-result-note">Wichtig beim ersten Test: BODA muss den FormSubmit-Aktivierungslink aus der E-Mail im Postfach bestätigen. Die Annahme durch den Dienst ist kein Nachweis der Zustellung an BODA.</p>
-          <button type="button" class="btn btn-secondary" id="requestStartOver">Weitere Box zusammenstellen</button>
+          <p class="request-result-note">BODA meldet sich nach Prüfung der Verfügbarkeit. Bitte überweise erst nach einer konkreten E-Mail von BODA.</p>
+          <button type="button" class="btn btn-secondary" id="requestStartOver">Neue Anfrage vorbereiten</button>
+        </section>
+        <section class="request-recovery" id="requestRecovery" tabindex="-1" hidden>
+          <h3 id="requestRecoveryTitle">Übermittlung noch nicht bestätigt</h3>
+          <p id="requestRecoveryText">Eine Anfrage kann auch nach einer Zeitüberschreitung noch eintreffen. Bitte nicht sofort erneut senden.</p>
+          <p><strong>Anfragekennung: <span id="requestRecoveryId"></span></strong></p>
+          <p>Wenn BODA keine Bestätigung schickt, kannst du uns die Anfragekennung nennen. Zur Sicherheit kannst du zusätzlich den vollständigen E-Mail-Entwurf selbst versenden; dadurch ist eine doppelte Anfrage möglich.</p>
+          <button type="button" class="btn btn-secondary" id="requestRecoveryDraft">E-Mail-Alternative anzeigen</button>
+        </section>
+        <section class="request-mail-panel" id="requestMailPanel" hidden>
+          <h3>E-Mail-Alternative</h3>
+          <p><strong>Hier wurde noch nichts durch dein Mailprogramm gesendet.</strong> Du kannst den vorbereiteten Text kopieren, als EML sichern oder dein E-Mail-Programm öffnen. Nach einem Timeout kann BODA die Online-Anfrage bereits erhalten haben.</p>
+          <label for="requestMailText" class="request-mail-label">Vollständiger Anfrage-Text</label>
+          <textarea id="requestMailText" rows="12" readonly aria-label="Vollständiger E-Mail-Anfragetext"></textarea>
+          <div class="request-actions">
+            <button type="button" class="btn btn-secondary" id="requestOpenMail">E-Mail-Programm öffnen</button>
+            <button type="button" class="btn btn-secondary" id="requestCopy">Text kopieren</button>
+            <button type="button" class="btn btn-secondary" id="requestDownload">EML-Datei herunterladen</button>
+          </div>
         </section>
       </section>
 
@@ -2631,11 +2668,11 @@ a:focus-visible {
         </span>
 
         <h3>
-          Anfrage per E-Mail senden
+          Anfrage per E-Mail vorbereiten
         </h3>
 
         <p>
-          E-Mail-Adresse eintragen, Produktauswahl kontrollieren und unverbindlich anfragen. Erst nach deiner ausdrücklichen Annahme unseres Angebots kann ein Kaufvertrag entstehen.
+          E-Mail-Adresse eintragen, Auswahl prüfen und die unverbindliche Anfrage an BODA übermitteln. Alternativ kannst du die Anfrage selbst per E-Mail versenden. BODA bestätigt die Verfügbarkeit; erst dann erhältst du die Bankdaten. Mit einer fristgerechten Überweisung nimmst du die BODA-Bestätigung verbindlich an. Wir versenden nach Zahlungseingang.
         </p>
 
       </article>
@@ -2782,8 +2819,12 @@ a:focus-visible {
           Impressum
         </a>
 
-        <a href="datenschutz.html">
-          Datenschutz
+        <a href="snackbox-datenschutz.html">
+          Datenschutz Snackbox
+        </a>
+
+        <a href="snackbox-hinweise.html">
+          So funktioniert die Anfrage
         </a>
 
         <a href="agb.html">
@@ -2862,13 +2903,13 @@ a:focus-visible {
 "use strict";
 
 const CONFIG = Object.freeze({
-  // FormSubmit leitet die Anfrage nach einmaliger Aktivierung an das BODA-Postfach weiter.
-  // Für die Produktivfreigabe vorher Datenschutz/AV-Vertrag und Testübermittlung prüfen.
-  requestEndpoint: "https://formsubmit.co/ajax/kontakt@boda-snacks.de",
-  requestTimeoutMs: 15000,
-  storageKey: "bodaSnackshopBuilderDraftV1",
+  // Keine Drittanbieter-Formularsendung. Kunden versenden ihren Entwurf selbst.
+  storageKey: "bodaSnackshopBuilderDraftV2",
+  draftMaxAgeMs: 7 * 24 * 60 * 60 * 1000,
   sizes: {smart:12,premium:15,business:18},
-  maxText: 600
+  maxText: 600,
+  shippingCents: 599,
+  freeShippingCents: 5900
 });
 
 const SNACKS = [
@@ -3834,11 +3875,17 @@ function normalizedSelection(size,items){
   return out;
 }
 function readDraft(){
-  try {const d=JSON.parse(localStorage.getItem(CONFIG.storageKey)||"null");const size=d&&BOX_PRODUCTS[d.size]?d.size:"smart";return {size,selection:normalizedSelection(size,d?.selection)};}
-  catch {return {size:"smart",selection:[]};}
+  try {
+    const d=JSON.parse(localStorage.getItem(CONFIG.storageKey)||"null");
+    if(!d || typeof d.savedAt!=="number" || Date.now()-d.savedAt>CONFIG.draftMaxAgeMs || d.savedAt>Date.now()+60000){
+      localStorage.removeItem(CONFIG.storageKey);return {size:"smart",selection:[]};
+    }
+    const size=BOX_PRODUCTS[d.size]?d.size:"smart";
+    return {size,selection:normalizedSelection(size,d.selection)};
+  } catch {return {size:"smart",selection:[]};}
 }
 const draft=readDraft();let builderSize=draft.size,builderSelection=draft.selection,builderCategory="alle",busy=false;
-function saveDraft(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify({size:builderSize,selection:builderSelection}));}catch{}}
+function saveDraft(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify({size:builderSize,selection:builderSelection,savedAt:Date.now()}));}catch{}}
 function groupedSelection(){const m=new Map();for(const id of builderSelection)m.set(id,(m.get(id)||0)+1);return m;}
 function selectionText(){
  const g=groupedSelection();
@@ -3851,11 +3898,49 @@ function requestAddressText(){
  const street=$("#requestStreet").value.trim(), zip=$("#requestZip").value.trim(), city=$("#requestCity").value.trim();
  return [street,[zip,city].filter(Boolean).join(" ")].filter(Boolean).join(", ")||"Nicht angegeben";
 }
-function updateFallback(){
- const p=BOX_PRODUCTS[builderSize]; const subject=`Unverbindliche BODA-Anfrage: ${p.name}`;
- const content=`Guten Tag BODA Snacks,\n\nich interessiere mich unverbindlich für folgende Snackbox:\n\n${p.name} (${p.snackCount} Produkte, Orientierungswert ${money(p.priceCents)})\n${selectionText()||"(Auswahl noch nicht vollständig)"}\n\nName: ${$("#requestName").value.trim()||"-"}\nE-Mail: ${$("#requestEmail").value.trim()||"-"}\nLieferanschrift (freiwillig): ${requestAddressText()}\nNachricht: ${$("#requestMessage").value.trim()||"-"}\n\nBitte senden Sie mir ein persönliches Angebot. Mit dieser Anfrage entsteht noch kein Kaufvertrag.`;
- $("#requestFallback").href=`mailto:kontakt@boda-snacks.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(content)}`;
+function newRequestId(){
+ const suffix=(typeof crypto!=="undefined" && crypto.getRandomValues)
+ ? [...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()
+ : `${Date.now().toString(36)}${Math.floor(Math.random()*1e6).toString(36)}`.toUpperCase();
+ return `BX-${suffix}`;
 }
+let requestId=newRequestId(), attempted=false, requestAccepted=false;
+function inquirySubject(){return `BODA Verfügbarkeitsanfrage ${requestId} – ${BOX_PRODUCTS[builderSize].name}`;}
+function inquiryBody(){
+ const p=BOX_PRODUCTS[builderSize];
+ return `Guten Tag BODA Snacks,
+
+ich bitte unverbindlich um Prüfung der Verfügbarkeit meiner Snackbox (Anfragekennung ${requestId}):
+
+${p.name} (${p.snackCount} Produkte, Boxpreis ${money(p.priceCents)})
+
+Produktsorte / Menge / Verkaufseinheit:
+${selectionText()}
+
+Boxpreis: ${money(p.priceCents)}
+Versand für diese einzelne Box: ${money(CONFIG.shippingCents)}
+Gesamt für die einzelne Box ohne mögliches Pfand: ${money(p.priceCents+CONFIG.shippingCents)}
+
+Name: ${$("#requestName").value.trim()||"Nicht angegeben"}
+E-Mail: ${$("#requestEmail").value.trim()||"Nicht angegeben"}
+Lieferanschrift (freiwillig): ${requestAddressText()}
+Nachricht: ${$("#requestMessage").value.trim()||"Keine Nachricht"}
+
+Bitte prüfen Sie die Verfügbarkeit meiner gewählten Artikel zum angegebenen Boxpreis. Wenn alles lieferbar ist, senden Sie mir eine Verfügbarkeits- und Zahlungsbestätigung mit dem Gesamtbetrag (einschließlich Versand und gegebenenfalls Pfand), einer Zahlungsfrist, den Bankdaten und den vollständigen Lebensmittel- und Verbraucherinformationen.
+
+Ich werde erst nach Ihrer Verfügbarkeits- und Zahlungsbestätigung per Banküberweisung bezahlen. Eine fristgerechte Überweisung kann – zu den in der Bestätigung genannten Bedingungen – als Annahme gelten. Diese Anfrage selbst ist unverbindlich.
+
+Mit freundlichen Grüßen
+${$("#requestName").value.trim()||""}`;
+}
+function inquiryMailto(){
+ const subject=encodeURIComponent(inquirySubject());
+ const body=encodeURIComponent(inquiryBody());
+ // URL-Längen über 1800 Zeichen werden von Mail-Clients teils abgeschnitten.
+ const suffix=(subject.length+body.length<1750)?`&body=${body}`:"";
+ return `mailto:kontakt@boda-snacks.de?subject=${subject}${suffix}`;
+}
+function updateFallback(){/* Fallback wird nur auf ausdrücklichen Nutzerklick angezeigt. */}
 function renderBuilder(){
  const group=groupedSelection(), limit=BOX_PRODUCTS[builderSize].snackCount;
  const query=normalizeSearch($("#builderSearch").value), only=$("#builderOnlySelected").checked;
@@ -3870,18 +3955,20 @@ function renderBuilder(){
  const current=builderSelection.length, missing=limit-current,complete=missing===0;
  $("#builderCount").textContent=`${current} von ${limit} ausgewählt`;
  $("#builderProgress").style.width=`${Math.round(current/limit*100)}%`;
- $("#builderStatus").textContent=complete?"Deine Box ist komplett! Jetzt Anfrage senden.":current?`Noch ${missing} ${missing===1?"Snack":"Snacks"} bis deine Box voll ist.`:"Wähle deine ersten Snacks aus.";
+ $("#builderStatus").textContent=complete?"Deine Box ist komplett! Jetzt Verfügbarkeitsanfrage senden.":current?`Noch ${missing} ${missing===1?"Snack":"Snacks"} bis deine Box voll ist.`:"Wähle deine ersten Snacks aus.";
  $("#builderSummary").textContent=selectionText().replaceAll("\n"," · ")||"Noch keine Snacks ausgewählt.";
  const action=$("#addWishBox");action.disabled=!complete;action.textContent=complete?"Zur unverbindlichen Anfrage":`Erst ${missing} ${missing===1?"Snack":"Snacks"} auswählen`;
  $("#requestBoxName").textContent=BOX_PRODUCTS[builderSize].name;
  $("#requestBoxPrice").textContent=money(BOX_PRODUCTS[builderSize].priceCents);
+ $("#requestCosts").textContent=`${money(BOX_PRODUCTS[builderSize].priceCents)} Box + ${money(CONFIG.shippingCents)} Versand = ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} (ggf. zusätzlich Pfand)`;
  $("#requestBoxProgress").textContent=`${current} / ${limit}`;
  $("#requestSelection").textContent=selectionText()||"Wähle zunächst deine Snacks aus. Die Auswahl erscheint hier automatisch.";
- const send=$("#requestSubmit");send.disabled=!complete||busy;send.textContent=busy?"Anfrage wird gesendet …":(complete?"Unverbindliche Anfrage senden":`Erst ${missing} Snacks auswählen`);
+ const send=$("#requestSubmit");send.disabled=!complete||busy||attempted||requestAccepted;
+ send.textContent=busy?"Anfrage wird übertragen …":attempted?"Übermittlung prüfen – nicht doppelt senden":requestAccepted?"Anfrage technisch angenommen":(complete?"Unverbindliche Anfrage senden":`Erst ${missing} Snacks auswählen`);
  saveDraft();updateFallback();
 }
 function setBuilderSize(size,scroll=false){
- if(!BOX_PRODUCTS[size])return;builderSize=size;const prior=builderSelection.length;builderSelection=normalizedSelection(size,builderSelection);
+ if((busy||requestAccepted)||!BOX_PRODUCTS[size])return;builderSize=size;const prior=builderSelection.length;builderSelection=normalizedSelection(size,builderSelection);
  if(prior!==builderSelection.length)setFeedback("Einige Produkte wurden wegen der Limits der neuen Boxgröße entfernt.");
  $$('[data-builder-size]').forEach(b=>{const active=b.dataset.builderSize===size;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  renderBuilder();if(scroll)$("#wunschbox").scrollIntoView({behavior:"smooth",block:"start"});
@@ -3913,6 +4000,7 @@ function showProductInformation(item){
 $("#builderGrid").addEventListener("click",e=>{
  const info=e.target.closest("[data-product-info]");if(info){const p=SNACK_BY_ID.get(Number(info.dataset.productInfo));if(p)showProductInformation(p);return;}
  const plus=e.target.closest("[data-builder-plus]");const minus=e.target.closest("[data-builder-minus]");
+ if(busy||requestAccepted)return;
  if(plus){const id=Number(plus.dataset.builderPlus);const result=validSelection(builderSize,[...builderSelection,id]);if(result.valid)builderSelection.push(id);else setFeedback(result.reason,"error");renderBuilder();}
  if(minus){const id=Number(minus.dataset.builderMinus),idx=builderSelection.indexOf(id);if(idx>=0){builderSelection.splice(idx,1);renderBuilder();}}
 });
@@ -3929,121 +4017,163 @@ $("#clearWishBox").addEventListener("click",()=>{builderSelection=[];renderBuild
 $("#addWishBox").addEventListener("click",()=>{if(builderSelection.length!==BOX_PRODUCTS[builderSize].snackCount)return;$("#anfrage").scrollIntoView({behavior:"smooth",block:"start"});$("#requestEmail").focus({preventScroll:true});});
 ["#requestName","#requestEmail","#requestStreet","#requestZip","#requestCity","#requestMessage"].forEach(id=>$(id).addEventListener("input",updateFallback));
 
-function buildInquiryPayload(){
- const box=BOX_PRODUCTS[builderSize];
- const form=new FormData();
- form.append("name",$("#requestName").value.trim()||"Nicht angegeben");
- form.append("email",$("#requestEmail").value.trim());
- if($("#requestStreet").value.trim())form.append("Lieferanschrift Straße/Hausnummer",$("#requestStreet").value.trim());
- if($("#requestZip").value.trim())form.append("Lieferanschrift PLZ",$("#requestZip").value.trim());
- if($("#requestCity").value.trim())form.append("Lieferanschrift Ort",$("#requestCity").value.trim());
- form.append("_subject","Neue unverbindliche BODA Snackbox-Anfrage");
- form.append("_template","table");
- form.append("_captcha","false");
- form.append("_honey",$("#requestWebsite").value);
- form.append("_url","https://boda-snacks.de/snack-shop.html");
- form.append("Art","Unverbindliche Anfrage – KEINE Bestellung");
- form.append("Snackbox",`${box.name} (${box.snackCount} Einheiten)`);
- form.append("Orientierungspreis",money(box.priceCents));
- form.append("Produktauswahl",selectionText());
- form.append("Nachricht",$("#requestMessage").value.trim()||"Keine Nachricht");
- form.append("Lieferhinweis","Deutschland 5,99 € Versand; ab 59 € Warenwert kostenlos; nach Vertrag 5–7 Werktage");
- return form;
-}
 function showInquiryFeedback(message,type=""){
  setFeedback(message,type);
- const feedback=$("#requestFeedback");
- if(!feedback.hidden){feedback.scrollIntoView({behavior:"auto",block:"center"});}
+ const node=$("#requestFeedback");
+ if(!node.hidden) node.scrollIntoView({behavior:"auto",block:"nearest"});
 }
 function checkInquiryReady(){
  const box=BOX_PRODUCTS[builderSize];
  const email=$("#requestEmail");
- const privacy=$("#requestPrivacy");
- if(builderSelection.length!==box.snackCount){showInquiryFeedback(`Bitte zuerst die Box mit ${box.snackCount} Produkten vollständig zusammenstellen.`,"error");return false;}
- if(!email.value.trim()||!email.checkValidity()){
-  showInquiryFeedback("Bitte eine gültige E-Mail-Adresse eintragen.","error");
-  email.focus();return false;
+ if(builderSelection.length!==box.snackCount || !validSelection(builderSize,builderSelection).valid){
+  showInquiryFeedback(`Bitte zuerst die Box mit ${box.snackCount} Produkten regelkonform zusammenstellen.`,"error");return false;
  }
- const street=$("#requestStreet").value.trim(),zip=$("#requestZip").value.trim(),city=$("#requestCity").value.trim();
+ if(!email.value.trim() || !email.checkValidity()){
+  showInquiryFeedback("Bitte eine gültige E-Mail-Adresse angeben.","error");email.focus();return false;
+ }
+ const street=$("#requestStreet").value.trim(), zip=$("#requestZip").value.trim(), city=$("#requestCity").value.trim();
  if(street||zip||city){
   if(!street||!zip||!city){
-   showInquiryFeedback("Wenn du eine Lieferanschrift angibst, fülle bitte Straße, PLZ und Ort vollständig aus. Alternativ kannst du alle drei Felder freilassen.","error");
+   showInquiryFeedback("Bitte Straße, PLZ und Ort gemeinsam ausfüllen – oder alle drei Felder freilassen.","error");
    (!street?$("#requestStreet"):!zip?$("#requestZip"):$("#requestCity")).focus();return false;
   }
   if(!/^[0-9]{5}$/.test(zip)){
-   showInquiryFeedback("Bitte eine fünfstellige deutsche Postleitzahl eingeben oder die Lieferanschrift vollständig freilassen.","error");
-   $("#requestZip").focus();return false;
+   showInquiryFeedback("Bitte eine fünfstellige deutsche Postleitzahl eingeben.","error");$("#requestZip").focus();return false;
   }
  }
- if(!privacy.checked){
-  showInquiryFeedback("Bitte den Datenschutzhinweis unter der Nachricht bestätigen. Setze dort das Häkchen.","error");
-  privacy.focus();return false;
- }
- if($("#requestWebsite").value.trim())return false;
  return true;
+}
+function prepareMailPanel(){
+ if(!checkInquiryReady())return false;
+ $("#requestMailText").value=`An: kontakt@boda-snacks.de\nBetreff: ${inquirySubject()}\n\n${inquiryBody()}`;
+ $("#requestMailPanel").hidden=false;
+ $("#requestMailPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ return true;
+}
+async function copyInquiry(){
+ if(!prepareMailPanel())return;
+ const content=$("#requestMailText").value;
+ try {
+  await navigator.clipboard.writeText(content);
+  showInquiryFeedback("Text kopiert. Bitte in dein Mailprogramm einfügen und selbst senden. Noch keine zusätzliche E-Mail verschickt.","success");
+ } catch {
+  $("#requestMailText").focus();$("#requestMailText").select();
+  showInquiryFeedback("Text ist markiert. Bitte mit Strg+C oder ⌘+C kopieren.");
+ }
+}
+function downloadInquiry(){
+ if(!prepareMailPanel())return;
+ const body=inquiryBody().replace(/\r?\n/g,"\r\n");
+ const eml=["MIME-Version: 1.0","To: kontakt@boda-snacks.de",`Subject: BODA Snackbox Verfuegbarkeit ${requestId}`,"Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: 8bit","",body].join("\r\n");
+ const url=URL.createObjectURL(new Blob([eml],{type:"message/rfc822;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=`BODA-Anfrage-${requestId}.eml`;document.body.appendChild(a);a.click();a.remove();
+ window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+ showInquiryFeedback("EML-Datei gespeichert. Bitte öffnen, kontrollieren und selbst senden.","success");
+}
+function showInquiryFeedback(message,type=""){
+ setFeedback(message,type);
+ const node=$("#requestFeedback");
+ if(!node.hidden)node.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function checkInquiryReady(forAuto=false){
+ const box=BOX_PRODUCTS[builderSize],email=$("#requestEmail");
+ if(builderSelection.length!==box.snackCount||!validSelection(builderSize,builderSelection).valid){
+  showInquiryFeedback(`Bitte zuerst die Box mit ${box.snackCount} Produkten regelkonform zusammenstellen.`,"error");return false;
+ }
+ if(!email.value.trim()||!email.checkValidity()){
+  showInquiryFeedback("Bitte eine gültige E-Mail-Adresse eingeben.","error");email.focus();return false;
+ }
+ const street=$("#requestStreet").value.trim(), zip=$("#requestZip").value.trim(),city=$("#requestCity").value.trim();
+ if(street||zip||city){
+  if(!street||!zip||!city){showInquiryFeedback("Bitte Straße, PLZ und Ort gemeinsam ausfüllen oder komplett freilassen.","error");return false;}
+  if(!/^[0-9]{5}$/.test(zip)){showInquiryFeedback("Bitte eine fünfstellige deutsche Postleitzahl eingeben.","error");return false;}
+ }
+ if(forAuto){
+  if(!$("#requestPrivacy").checked){showInquiryFeedback("Bitte zuerst den Datenschutzhinweis bestätigen.","error");$("#requestPrivacy").focus();return false;}
+  if($("#requestWebsite").value.trim())return false;
+ }
+ return true;
+}
+function buildInquiryPayload(){
+ const box=BOX_PRODUCTS[builderSize],form=new FormData();
+ form.append("name",$("#requestName").value.trim()||"Nicht angegeben");
+ form.append("email",$("#requestEmail").value.trim());
+ form.append("_replyto",$("#requestEmail").value.trim());
+ form.append("_subject",inquirySubject());
+ form.append("_template","table");
+ form.append("_captcha","false");
+ form.append("_honey",$("#requestWebsite").value);
+ form.append("Anfragekennung",requestId);
+ form.append("Art","Unverbindliche Verfügbarkeitsanfrage – KEINE Bestellung");
+ form.append("Snackbox",`${box.name} · ${box.snackCount} Produkte`);
+ form.append("Boxpreis",money(box.priceCents));
+ form.append("Versand",money(CONFIG.shippingCents));
+ form.append("Gesamtpreis (ohne mögliches Pfand)",money(box.priceCents+CONFIG.shippingCents));
+ form.append("Produktauswahl",[...groupedSelection()].map(([id,q])=>{const p=SNACK_BY_ID.get(id);return `${q} × ${p.name} (${p.size}) · Nr. ${String(id).padStart(2,"0")}`;}).join("\n"));
+ if($("#requestStreet").value.trim())form.append("Lieferanschrift Straße / Hausnummer",$("#requestStreet").value.trim());
+ if($("#requestZip").value.trim())form.append("Lieferanschrift PLZ",$("#requestZip").value.trim());
+ if($("#requestCity").value.trim())form.append("Lieferanschrift Ort",$("#requestCity").value.trim());
+ form.append("Nachricht",$("#requestMessage").value.trim()||"Keine Nachricht");
+ form.append("Ablauf","BODA prüft Verfügbarkeit, danach Zahlungsbestätigung; Zahlung per Überweisung erst nach dieser Bestätigung, Versand nach Zahlungseingang");
+ return form;
+}
+function setSubmissionBusy(value){
+ busy=value;
+ $("#requestSubmit").disabled=value;
+ for(const field of $("#requestForm").querySelectorAll('input:not([type="hidden"]),textarea'))field.readOnly=value;
+ renderBuilder();
 }
 $("#requestForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(busy||!checkInquiryReady())return;
- $("#requestRecovery").hidden=true;
- $("#requestResult").hidden=true;
- busy=true;renderBuilder();showInquiryFeedback("Wir übertragen die Anfrage. Bitte nicht mehrfach klicken …");
+ if(busy||attempted||requestAccepted||!checkInquiryReady(true))return;
+ attempted=true;
+ $("#requestResult").hidden=true;$("#requestRecovery").hidden=true;
+ $("#requestMailPanel").hidden=true;
+ setSubmissionBusy(true);
+ showInquiryFeedback(`Anfrage ${requestId} wird übertragen. Bitte nicht mehrfach klicken.`);
  const controller=new AbortController();
- const timer=window.setTimeout(()=>controller.abort(),CONFIG.requestTimeoutMs);
+ const timer=window.setTimeout(()=>controller.abort(),45000);
  try{
-  const res=await fetch(CONFIG.requestEndpoint,{
+  const res=await fetch("https://formsubmit.co/ajax/kontakt@boda-snacks.de",{
    method:"POST",body:buildInquiryPayload(),headers:{"Accept":"application/json"},signal:controller.signal
   });
-  const data=await res.json().catch(()=>({}));
-  const accepted=res.ok&&(data.success===true||data.success==="true");
-  if(!accepted)throw new Error(typeof data.message==="string"?data.message:"Keine Versandbestätigung vom Dienst.");
-  setFeedback("");
-  $("#requestRecovery").hidden=true;
-  $("#requestResultSummary").textContent=`${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents)} (Orientierung)\n${selectionText()}`;
+  const data=await res.json().catch(()=>null);
+  const msg=String(data?.message||"");
+  const accepted=res.ok && (data?.success===true||data?.success==="true") && !/activate|activation|verify|captcha|error|failed/i.test(msg);
+  if(!accepted)throw new Error(`Keine eindeutige Annahmebestätigung (HTTP ${res.status}). ${msg.slice(0,120)}`);
+  requestAccepted=true;
+  $("#requestFeedback").hidden=true;
+  $("#requestResultSummary").textContent=`Anfragekennung: ${requestId}\n${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} inkl. Versand (ohne mögliches Pfand)\n${selectionText()}`;
   $("#requestForm").hidden=true;
-  const result=$("#requestResult");result.hidden=false;result.scrollIntoView({behavior:"smooth",block:"start"});
-  result.focus({preventScroll:true});
+  const result=$("#requestResult");result.hidden=false;result.scrollIntoView({behavior:"smooth",block:"start"});result.focus({preventScroll:true});
  }catch(err){
   const timedOut=err?.name==="AbortError";
-  const msg=timedOut
-   ?"Die Übertragung hat zu lange gedauert. Ob die Anfrage angenommen wurde, ist unklar. Bitte prüfe zunächst dein E-Mail-Postfach bzw. nutze die Alternative unten."
-   :"Die Übermittlung wurde nicht bestätigt. Das kann an der FormSubmit-Aktivierung, einer blockierten Verbindung oder einem Serverfehler liegen. Deine Auswahl ist weiterhin gespeichert.";
-  showInquiryFeedback(msg,"error");
-  $("#requestRecovery").hidden=false;
-  $("#requestRecovery").scrollIntoView({behavior:"auto",block:"nearest"});
-  console.warn("BODA Anfrage: keine bestätigte Übermittlung",err);
+  const message=timedOut
+   ?`Die Anfrage ${requestId} hat nach 45 Sekunden keine eindeutige Antwort geliefert. Sie kann dennoch bei BODA eingegangen sein. Bitte nicht noch einmal senden.`
+   :`Die Übermittlung von Anfrage ${requestId} wurde nicht bestätigt. Sie kann trotzdem angekommen sein. Bitte nicht sofort erneut senden.`;
+  showInquiryFeedback(message,"error");
+  $("#requestRecoveryId").textContent=requestId;
+  const box=$("#requestRecovery");box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"start"});
+  console.warn("BODA: Versandstatus unbestätigt",err);
  }finally{
-  window.clearTimeout(timer);busy=false;renderBuilder();
+  window.clearTimeout(timer);setSubmissionBusy(false);
  }
 });
-$("#requestDirectPost").addEventListener("click",()=>{
- if(busy||!checkInquiryReady())return;
- // Nur durch erneuten bewussten Nutzerklick: klassischer POST auf die Formularseite.
- const form=document.createElement("form");
- form.method="POST";
- form.action="https://formsubmit.co/kontakt@boda-snacks.de";
- form.style.display="none";
- for(const [key,value] of buildInquiryPayload().entries()){
-  const field=document.createElement("input");
-  field.type="hidden";field.name=key;field.value=String(value);form.appendChild(field);
- }
- document.body.appendChild(form);
- form.submit();
+$("#requestDraft").addEventListener("click",()=>prepareMailPanel());
+$("#requestRecoveryDraft").addEventListener("click",()=>prepareMailPanel());
+$("#requestOpenMail").addEventListener("click",()=>{
+ if(!prepareMailPanel())return;
+ showInquiryFeedback("Das E-Mail-Programm wird geöffnet. Die Nachricht musst du dort selbst senden.");
+ window.location.href=inquiryMailto();
 });
+$("#requestCopy").addEventListener("click",copyInquiry);
+$("#requestDownload").addEventListener("click",downloadInquiry);
 $("#requestStartOver").addEventListener("click",()=>{
- builderSelection=[];
- $("#requestName").value="";
- $("#requestEmail").value="";
- $("#requestStreet").value="";
- $("#requestZip").value="";
- $("#requestCity").value="";
- $("#requestMessage").value="";
- $("#requestPrivacy").checked=false;
- $("#requestForm").hidden=false;
- $("#requestResult").hidden=true;
- $("#requestRecovery").hidden=true;
- setFeedback("");renderBuilder();
- $("#wunschbox").scrollIntoView({behavior:"smooth",block:"start"});
+ builderSelection=[];requestId=newRequestId();attempted=false;requestAccepted=false;
+ ["#requestName","#requestEmail","#requestStreet","#requestZip","#requestCity","#requestMessage","#requestWebsite"].forEach(id=>$(id).value="");
+ $("#requestPrivacy").checked=false;$("#requestForm").hidden=false;
+ $("#requestResult").hidden=true;$("#requestRecovery").hidden=true;$("#requestMailPanel").hidden=true;
+ setFeedback("");renderBuilder();$("#wunschbox").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 setBuilderSize(builderSize);
