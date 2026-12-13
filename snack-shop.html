@@ -1786,7 +1786,7 @@ a:focus-visible {
 .request-panel:target {outline:3px solid rgba(201,161,63,.25);outline-offset:3px;}
 @media (max-width:700px) { .request-fields{grid-template-columns:1fr;} .request-overview{grid-template-columns:1fr;} .request-panel-head{display:block;} .request-chip{display:inline-block;margin-bottom:14px;} .request-actions .btn{width:100%;} }
 
-/* BODA Konfigurator mit FormSubmit-AJAX und E-Mail-Fallback, Testfassung 13.12.2026 */
+/* BODA Konfigurator mit normalem FormSubmit-POST und E-Mail-Fallback, Testfassung 13.12.2026 */
 .request-privacy-info{padding:16px 18px;background:#fff9ed;border-left:4px solid #caa13a;border-radius:10px;font-size:14px;line-height:1.55}
 .request-mail-label{display:block;font-weight:800;margin:20px 0 7px}
 #requestMailText{display:block;width:100%;border:1px solid #cbc6ba;border-radius:11px;padding:15px;line-height:1.55;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;max-height:420px;white-space:pre-wrap}
@@ -2533,7 +2533,7 @@ a:focus-visible {
         <div class="request-payment-path" role="note" style="background:#fffaf0;border:1px solid #e1cc8b;border-left:4px solid #caa13a;border-radius:10px;padding:14px 18px;margin:17px 0 22px;line-height:1.55">
 <strong>So läuft es ab:</strong> ① Box auswählen · ② Verfügbarkeit bei BODA anfragen · ③ E-Mail mit Bestätigung und Bankdaten erhalten · ④ Erst dann überweisen · ⑤ Wir versenden nach Geldeingang. <strong>Keine Zahlung über diese Website.</strong>
 </div>
-<form id="requestForm" novalidate data-mode="auto-formsubmit">
+<form id="requestForm" action="https://formsubmit.co/kontakt@boda-snacks.de" method="POST" novalidate data-mode="native-formsubmit">
           <div class="request-fields">
             <label for="requestName">Dein Name <span>(freiwillig)</span>
               <input id="requestName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Vor- und Nachname">
@@ -2556,14 +2556,14 @@ a:focus-visible {
             </label>
           </div>
           <div class="request-honey" aria-hidden="true"><label for="requestWebsite">Website</label><input id="requestWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="request-privacy" for="requestPrivacy"><input id="requestPrivacy" type="checkbox" required><span>Ich habe die <a href="snackbox-datenschutz.html">Datenschutzhinweise zur Snackbox-Anfrage</a> gelesen und weiß, dass meine Angaben mit dem Klick auf „Anfrage senden“ über <strong>FormSubmit (formsubmit.co)</strong> an BODA übermittelt werden. <strong>Dies ist keine Bestellung.</strong></span></label>
-          <p class="request-privacy-info">Der Konfigurator speichert nur deine Produktauswahl lokal im Browser. <strong>Kontaktdaten und gegebenenfalls eine Lieferanschrift gehen erst nach deinem ausdrücklichen Klick über den externen Dienst FormSubmit an BODA.</strong> Keine Zahlungsdaten eingeben. Ein direkter E-Mail-Entwurf steht als Alternative bereit.</p>
+          <label class="request-privacy" for="requestPrivacy"><input id="requestPrivacy" type="checkbox" required><span>Ich habe die <a href="snackbox-datenschutz.html">Datenschutzhinweise zur Snackbox-Anfrage</a> gelesen und weiß, dass meine Angaben mit dem Klick auf „Anfrage senden“ über <strong>FormSubmit (formsubmit.co)</strong> per sicherer Formularübermittlung an BODA übertragen werden. <strong>Dies ist keine Bestellung.</strong></span></label>
+          <p class="request-privacy-info">Der Konfigurator speichert nur deine Produktauswahl lokal im Browser. <strong>Kontaktdaten und gegebenenfalls eine Lieferanschrift gehen erst nach deinem ausdrücklichen Klick über den externen Dienst FormSubmit an BODA.</strong> Keine Zahlungsdaten eingeben. Ein direkter E-Mail-Entwurf steht als Alternative bereit. Du wirst nach dem Absenden zur BODA-Bestätigungsseite weitergeleitet.</p>
           <div class="request-actions">
             <button type="submit" id="requestSubmit" class="btn btn-primary" disabled>Erst 12 Snacks auswählen</button>
             <button type="button" class="btn btn-secondary" id="requestDraft">Stattdessen E-Mail selbst senden</button>
           </div>
           <p id="requestFeedback" class="request-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
-          <p class="request-hint">Empfänger: <strong>kontakt@boda-snacks.de</strong>. BODA prüft die Verfügbarkeit und bestätigt danach Bankdaten, Gesamtbetrag und Pflichtinformationen. <strong>Bitte vorher nicht überweisen.</strong> Eine technische Annahme durch FormSubmit garantiert nicht die Zustellung ins Postfach.</p>
+          <p class="request-hint">Empfänger: <strong>kontakt@boda-snacks.de</strong>. BODA prüft die Verfügbarkeit und bestätigt danach Bankdaten, Gesamtbetrag und Pflichtinformationen. <strong>Bitte vorher nicht überweisen.</strong> Nach dem Absenden wird die Bestätigungsseite angezeigt, sobald der Formularservice die Anfrage angenommen hat. Die E-Mail-Zustellung kann anschließend etwas dauern.</p>
         </form>
         <section class="request-result" id="requestResult" tabindex="-1" aria-labelledby="requestResultTitle" hidden>
           <span class="request-result-icon" aria-hidden="true">✓</span>
@@ -2575,7 +2575,7 @@ a:focus-visible {
         </section>
         <section class="request-recovery" id="requestRecovery" tabindex="-1" hidden>
           <h3 id="requestRecoveryTitle">Übermittlung gestartet – Eingang noch unbestätigt</h3>
-          <p id="requestRecoveryText">Dein Browser hat den Versand gestartet, aber der Formularservice hat nicht rechtzeitig geantwortet. Die E-Mail kann dennoch bei BODA eintreffen. Bitte nicht noch einmal senden.</p>
+          <p id="requestRecoveryText">Dein Browser hat den Versand gestartet, aber die Bestätigungsseite wurde nicht erreicht. Die E-Mail kann dennoch bei BODA eintreffen. Bitte nicht noch einmal senden.</p>
           <p><strong>Anfragekennung: <span id="requestRecoveryId"></span></strong></p>
           <p><strong>Bitte die Kennung notieren und auf unsere Antwort warten.</strong> Wenn du nach zwei Werktagen nichts von uns gehört hast, kannst du uns unter <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a> mit dieser Kennung kontaktieren. Die E-Mail-Alternative kann dieselbe Anfrage doppelt auslösen.</p>
           <div class="request-actions">
@@ -3910,7 +3910,7 @@ function newRequestId(){
 let requestId=newRequestId(), attempted=false, requestAccepted=false;
 // Bewahrt die Anfragekennung nach einem Neuladen im selben Browser-Tab.
 // Es werden KEINE E-Mail-Adresse, Namen oder Anschriften gespeichert.
-const BODA_SEND_STATE_KEY="boda-snackbox-versandstatus-v1";
+const BODA_SEND_STATE_KEY="boda-snackbox-versandstatus-native-v2";
 function storeSendState(state){
  try{sessionStorage.setItem(BODA_SEND_STATE_KEY,JSON.stringify({id:requestId,size:builderSize,selection:JSON.stringify(builderSelection),state,at:Date.now()}));}catch{}
 }
@@ -3984,7 +3984,7 @@ function renderBuilder(){
  $("#requestBoxProgress").textContent=`${current} / ${limit}`;
  $("#requestSelection").textContent=selectionText()||"Wähle zunächst deine Snacks aus. Die Auswahl erscheint hier automatisch.";
  const send=$("#requestSubmit");send.disabled=!complete||busy||attempted||requestAccepted;
- send.textContent=busy?"Anfrage wird übertragen …":attempted?"Übermittlung prüfen – nicht doppelt senden":requestAccepted?"Anfrage technisch angenommen":(complete?"Unverbindliche Anfrage senden":`Erst ${missing} Snacks auswählen`);
+ send.textContent=busy?"Anfrage wird gesendet …":attempted?"Übermittlung prüfen – nicht doppelt senden":requestAccepted?"Anfrage technisch angenommen":(complete?"Unverbindliche Anfrage senden":`Erst ${missing} Snacks auswählen`);
  saveDraft();updateFallback();
 }
 function setBuilderSize(size,scroll=false){
@@ -4122,7 +4122,9 @@ function buildInquiryPayload(){
  form.append("_replyto",$("#requestEmail").value.trim());
  form.append("_subject",inquirySubject());
  form.append("_template","table");
- form.append("_captcha","false");
+ // reCAPTCHA bleibt aktiv: FormSubmit versendet die automatische Danke-E-Mail
+ // laut Dokumentation NICHT, wenn _captcha=false gesetzt ist.
+ form.append("_autoresponse","Vielen Dank fuer deine unverbindliche Snackbox-Anfrage bei BODA Snacks. Wir haben deine Anfrage erhalten und pruefen nun die Verfuegbarkeit der ausgewaehlten Produkte. Die Anfrage ist noch keine Bestellung. Bitte ueberweise noch kein Geld. Nach der Pruefung melden wir uns mit den Zahlungsinformationen und den erforderlichen Produktangaben. Erst nach deiner ausdruecklichen Annahme bzw. der vereinbarten Ueberweisung wird die Bestellung verbindlich. Dein BODA Snacks Team | kontakt@boda-snacks.de");
  form.append("_honey",$("#requestWebsite").value);
  form.append("Anfragekennung",requestId);
  form.append("Art","Unverbindliche Verfügbarkeitsanfrage – KEINE Bestellung");
@@ -4144,43 +4146,32 @@ function setSubmissionBusy(value){
  for(const field of $("#requestForm").querySelectorAll('input:not([type="hidden"]),textarea'))field.readOnly=value;
  renderBuilder();
 }
-$("#requestForm").addEventListener("submit",async e=>{
+// Direkter Standard-HTML-POST statt AJAX. Kein CORS-Fetch und kein 12-Sekunden-Abbruch.
+// FormSubmit verarbeitet die Anfrage und leitet danach per _next auf BODA zurueck.
+$("#requestForm").addEventListener("submit",e=>{
  e.preventDefault();
  if(busy||attempted||requestAccepted||!checkInquiryReady(true))return;
+ const payload=buildInquiryPayload();
+ payload.append("_next",`https://boda-snacks.de/danke.html?anfrage=${encodeURIComponent(requestId)}`);
+ payload.append("_url","https://boda-snacks.de/snack-shop.html");
+ const nativeForm=document.createElement("form");
+ nativeForm.method="POST";
+ nativeForm.action="https://formsubmit.co/kontakt@boda-snacks.de";
+ nativeForm.acceptCharset="UTF-8";
+ nativeForm.style.display="none";
+ for(const [name,value] of payload.entries()){
+  const field=document.createElement("input");
+  field.type="hidden";field.name=name;field.value=value;
+  nativeForm.appendChild(field);
+ }
+ document.body.appendChild(nativeForm);
  attempted=true;
  storeSendState("pending");
- $("#requestResult").hidden=true;$("#requestRecovery").hidden=true;
- $("#requestMailPanel").hidden=true;
  setSubmissionBusy(true);
- showInquiryFeedback(`Dein Browser sendet Anfrage ${requestId}. Spätestens nach 12 Sekunden zeigen wir dir den Status. Bitte nicht doppelt senden.`);
- const controller=new AbortController();
- const timer=window.setTimeout(()=>controller.abort(),12000);
- try{
-  const res=await fetch("https://formsubmit.co/ajax/kontakt@boda-snacks.de",{
-   method:"POST",body:buildInquiryPayload(),headers:{"Accept":"application/json"},signal:controller.signal
-  });
-  const data=await res.json().catch(()=>null);
-  const msg=String(data?.message||"");
-  const accepted=res.ok && (data?.success===true||data?.success==="true") && !/activate|activation|verify|captcha|error|failed/i.test(msg);
-  if(!accepted)throw new Error(`Keine eindeutige Annahmebestätigung (HTTP ${res.status}). ${msg.slice(0,120)}`);
-  requestAccepted=true;
-  storeSendState("accepted");
-  $("#requestFeedback").hidden=true;
-  $("#requestResultSummary").textContent=`Anfragekennung: ${requestId}\n${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} inkl. Versand (ohne mögliches Pfand)\n${selectionText()}`;
-  $("#requestForm").hidden=true;
-  const result=$("#requestResult");result.hidden=false;result.scrollIntoView({behavior:"smooth",block:"start"});result.focus({preventScroll:true});
- }catch(err){
-  const timedOut=err?.name==="AbortError";
-  const message=timedOut
-   ?`Anfrage ${requestId}: Der Formularservice hat nach 12 Sekunden noch nicht geantwortet. Die E-Mail kann dennoch bei BODA eintreffen. Bitte NICHT erneut senden.`
-   :`Anfrage ${requestId}: Der Formularservice hat den Eingang nicht eindeutig bestätigt. Eine E-Mail kann dennoch bei BODA eintreffen. Bitte NICHT erneut senden.`;
-  showInquiryFeedback(message);
-  $("#requestRecoveryId").textContent=requestId;
-  const box=$("#requestRecovery");box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"start"});
-  console.warn("BODA: Versandstatus unbestätigt",err);
- }finally{
-  window.clearTimeout(timer);setSubmissionBusy(false);
- }
+ showInquiryFeedback(`Anfrage ${requestId} wird an den Formularservice gesendet. Bitte nicht doppelt senden. Nach Annahme gelangst du auf die vorhandene BODA-Dankeseite; eine Bestaetigungs-E-Mail wird an deine E-Mail-Adresse versandt.`);
+ // Die native Form-Abgabe wird explizit per POST ausgefuehrt und kann
+ // keine Antwort-CORS- oder AJAX-Timer-Probleme verursachen.
+ nativeForm.submit();
 });
 $("#requestDraft").addEventListener("click",()=>prepareMailPanel());
 $("#requestRecoveryDraft").addEventListener("click",()=>prepareMailPanel());
