@@ -14,12 +14,12 @@
   document.addEventListener('click', e => { for (const menu of menus) if (!menu.contains(e.target)) menu.open = false; });
   const form = document.getElementById('boda-general-contact');
   if (!form) return;
-  const keys=['allgemein','angebot','kooperation','service','snackbox','buchhaltung','bewerbung'];
+  const keys=['allgemein','angebot','kooperation','service','snackbox','bewerbung'];
   const select=form.elements.namedItem('Anliegen');
   const notice=document.getElementById('boda-contact-sensitive');
   function update(){
-    notice.hidden=!['buchhaltung','bewerbung'].includes(select.value);
-    if(!notice.hidden) notice.textContent=select.value==='bewerbung'?'Bitte senden Sie hier nur eine erste Kontaktanfrage. Bewerbungsunterlagen können Sie direkt an bewerbung@boda-snacks.de senden.':'Bitte geben Sie hier keine Bankdaten, Zugangsdaten oder vertraulichen Rechnungsunterlagen ein.';
+    notice.hidden=select.value!=='bewerbung';
+    if(!notice.hidden) notice.textContent='Bitte senden Sie hier nur eine erste Kontaktanfrage. Bewerbungsunterlagen können Sie direkt an bewerbung@boda-snacks.de senden.';
   }
   form.querySelector('fieldset').disabled=false;
   const key=new URLSearchParams(location.search).get('anliegen');
