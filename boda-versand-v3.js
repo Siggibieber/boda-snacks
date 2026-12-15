@@ -1,4 +1,4 @@
-/* BODA Formularversand 3.0 – keine API-Schlüssel im Browser. */
+/* BODA Formularversand 3.1 – keine API-Schlüssel im Browser. */
 (() => {
   'use strict';
   const endpoint = 'https://boda-formularversand.kontakt-bde.workers.dev/';
@@ -12,12 +12,62 @@
       const s = document.createElement('script');
       s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       s.async=true;
-      const timer=setTimeout(()=>{s.remove();reject(new Error('Sicherheitsdienst nicht erreichbar.'));},20000);
-      s.onload=()=>{clearTimeout(timer); if(window.turnstile) window.turnstile.ready(()=>resolve(window.turnstile)); else reject(new Error('Sicherheitsdienst nicht verfügbar.'));};
+      const timer=setTimeout(()=>{s.remove();reject(new Error('Sicherheitsdienst nicht erreichbar. Bitte prüfen Sie Ihre Verbindung oder kontaktieren Sie uns direkt per E-Mail.'));},12000);
+      s.onload=()=>{if(window.turnstile) window.turnstile.ready(()=>{clearTimeout(timer);resolve(window.turnstile);}); else {clearTimeout(timer);s.remove();reject(new Error('Sicherheitsdienst nicht verfügbar.'));}};
       s.onerror=()=>{clearTimeout(timer);s.remove();reject(new Error('Sicherheitsdienst konnte nicht geladen werden.'));};
       document.head.append(s);
     }).catch(e=>{loader=null;throw e;});
     return loader;
+  }
+  // Prepare only when the visitor interacts with a form; no form data is sent yet.
+  const prepared = new WeakMap();
+  function dispose(form, state) {
+    if (!state || state.closed) return;
+    state.closed=true;
+    clearTimeout(state.expiryTimer);
+    if (prepared.get(form)===state) prepared.delete(form);
+    if(state.ts && state.widget!==undefined) try {state.ts.remove(state.widget);} catch (_) {}
+    state.challenge?.remove();
+  }
+  function prepare(form) {
+    const existing=prepared.get(form);
+    if(existing && !existing.closed) return existing;
+    const state={closed:false,token:null,created:0};
+    prepared.set(form,state);
+    state.promise=(async()=>{
+      state.ts=await loadTurnstile();
+      const challenge=state.challenge=document.createElement('div');
+      challenge.style.cssText='width:100%;max-width:100%;grid-column:1/-1;flex-basis:100%;margin:12px 0;';
+      const submit=form.querySelector('[type=submit]');
+      if(submit&&submit.parentElement) submit.before(challenge); else form.append(challenge);
+      return await new Promise((resolve,reject)=>{
+        let settled=false;
+        const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);fn(value);};
+        const fail=msg=>{finish(reject,new Error(msg));};
+        const timer=setTimeout(()=>fail('Sicherheitsprüfung dauert zu lange. Bitte erneut versuchen oder direkt per E-Mail Kontakt aufnehmen.'),60000);
+        try {
+          state.widget=state.ts.render(challenge,{sitekey,action:'boda_formular',size:'flexible',appearance:'interaction-only',execution:'render',language:'de','response-field':false,retry:'never','refresh-expired':'never','refresh-timeout':'never',
+            callback:t=>{
+              if(settled||state.closed)return;
+              state.token=t;state.created=Date.now();
+              state.expiryTimer=setTimeout(()=>dispose(form,state),240000);
+              finish(resolve,t);
+            },
+            'error-callback':()=>fail('Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen.'),
+            'expired-callback':()=>{if(settled)dispose(form,state);else fail('Sicherheitsprüfung abgelaufen. Bitte erneut versuchen.');},
+            'timeout-callback':()=>fail('Sicherheitsprüfung hat zu lange gedauert. Bitte erneut versuchen.')
+          });
+        }catch(e){finish(reject,e);}
+      });
+    })().catch(e=>{dispose(form,state);throw e;});
+    // Background errors are handled on submit; never report success early.
+    state.promise.catch(()=>{});
+    return state;
+  }
+  function warm(form) {
+    if (!['https://boda-snacks.de','https://www.boda-snacks.de'].includes(location.origin)) return;
+    if (form.getAttribute('aria-busy')==='true' || form.querySelector('[type=submit]')?.disabled) return;
+    prepare(form);
   }
   async function send(form, data, category, notify, onAttempt) {
     if (!['https://boda-snacks.de','https://www.boda-snacks.de'].includes(location.origin)) throw new Error('Versand nur auf boda-snacks.de möglich.');
@@ -35,21 +85,16 @@
     }
     const message=lines.join('\n\n');
     if(!name||name.length>150||email.length>254||!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)||!privacy||message.length>12000) throw new Error('Bitte Name, E-Mail, Datenschutz und Länge der Angaben prüfen.');
-    let widget, ts, challenge;
+    let state;
     try {
-      notify('Sicherheitsprüfung wird geladen …');
-      ts=await loadTurnstile();
-      challenge=document.createElement('div');challenge.style.cssText='width:100%;max-width:100%;grid-column:1/-1;flex-basis:100%;margin:12px 0;';
-      const submit=form.querySelector('[type=submit]');
-      if(submit&&submit.parentElement) submit.before(challenge); else form.append(challenge);
-      const token=await new Promise((resolve,reject)=>{
-        let settled=false;
-        const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);fn(value);};
-        const timer=setTimeout(()=>finish(reject,new Error('Sicherheitsprüfung abgelaufen. Bitte erneut absenden.')),120000);
-        try {
-          widget=ts.render(challenge,{sitekey,action:'boda_formular',size:'flexible',appearance:'interaction-only','response-field':false,callback:t=>finish(resolve,t),'error-callback':()=>finish(reject,new Error('Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen.')),'expired-callback':()=>finish(reject,new Error('Sicherheitsprüfung abgelaufen.')),'timeout-callback':()=>finish(reject,new Error('Sicherheitsprüfung hat zu lange gedauert.'))});
-        }catch(e){finish(reject,e);}
-      });
+      state=prepare(form);
+      if(!state.token) notify('Sicherheitsprüfung läuft …');
+      let token=await state.promise;
+      if(state.closed || Date.now()-state.created>=240000){
+        dispose(form,state);state=prepare(form);
+        notify('Sicherheitsprüfung wird erneuert …');
+        token=await state.promise;
+      }
       notify('Anfrage wird übermittelt … Bitte nicht doppelt senden.');
       onAttempt?.();
       let res, result;
@@ -63,11 +108,14 @@
         throw e;
       }
       return result;
-    } finally { if(ts&&widget!==undefined)try{ts.remove(widget);}catch(_){} challenge?.remove(); }
+    } finally { dispose(form,state); }
   }
   window.BodaVersand=Object.freeze({send});
   function setup() {
     for (const form of document.querySelectorAll('form[data-boda-versand]')) {
+      for (const event of ['focusin','input','change']) {
+        form.addEventListener(event,e=>{if(e.target.matches('input:not([type=hidden]),textarea,select'))warm(form);});
+      }
       if(form.dataset.bodaVersand==='shop')continue;
       let busy=false, locked=false;
       const submit=form.querySelector('[type=submit]');
