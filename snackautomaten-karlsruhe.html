@@ -71,6 +71,10 @@ main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:1
 </style>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+
+<link rel="stylesheet" href="boda-snack-kontakt-v33.css">
+<script src="boda-versand-v32.js" defer></script>
+<script src="boda-snack-kontakt-v33.js" defer></script>
 </head>
 <body>
 
@@ -78,7 +82,7 @@ main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:1
   <div class="container wrap head header-inner boda-head">
     <a href="/" class="boda-brand" aria-label="BODA Snacks – Unternehmensshops und Startseite">
       <span class="boda-wordmark">BODA <span>SNACKS</span></span>
-      <span class="boda-tagline">Wir leben Innovation.</span>
+      <span class="boda-tagline">Du hast den Hunger, wir die Snacks.</span>
     </a>
     <button class="boda-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="boda-main-nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -88,7 +92,7 @@ main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:1
 <a href="/snackautomaten.html">Snackautomaten</a>
 <a href="#smartfridge">Smart Fridges</a>
 <a href="/hotelshop-befuellservice.html">Hotelshops</a>
-<a href="/snackautomaten.html#regionen">Regionen</a><details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details>
+<a href="/snackautomaten.html#regionen">Regionen</a><details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="#boda-kontakt-vor-ort" data-boda-local="">Alle Kontaktmöglichkeiten</a><a href="#boda-kontakt-vor-ort" data-boda-local="allgemein">Allgemeiner Kontakt</a><a href="#boda-kontakt-vor-ort" data-boda-local="angebot">Mitarbeiterverpflegung &amp; Angebote</a><a href="#boda-kontakt-vor-ort" data-boda-local="kooperation">Kooperationen &amp; Partnerschaften</a><a href="#boda-kontakt-vor-ort" data-boda-local="service">Service &amp; Kundenbetreuung</a><a href="#boda-kontakt-vor-ort" data-boda-local="snackbox">Snackboxen &amp; Bestellungen</a><a href="#boda-kontakt-vor-ort" data-boda-local="buchhaltung">Rechnungen &amp; Buchhaltung</a><a href="#boda-kontakt-vor-ort" data-boda-local="bewerbung">Karriere &amp; Bewerbungen</a></div></details>
 </nav>
   </div>
 </header>
@@ -96,6 +100,7 @@ main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:1
 <main>
 <div class="wrap">
 <section class="campaign">
+<p class="boda-innovation-hero">Wir leben Innovation.</p>
 <h1>Verpflegung in Karlsruhe.
 <span>Neu gedacht.</span></h1>
 
@@ -250,6 +255,29 @@ Moderne Verpflegung für Bürogebäude, Technologieunternehmen, Gewerbe- und Pro
 <a class="btn gold" href="/was-kostet-ein-snackautomat.html#anfrage">Standort kostenlos prüfen</a>
 </div>
 </section>
+
+<section class="boda-local-contact" aria-label="Kontakt zu BODA Snacks">
+<details id="boda-kontakt-vor-ort" class="boda-local-details">
+<summary>Kontakt – schreiben Sie uns</summary>
+<div class="boda-local-body"><div class="boda-contact-form-card" id="boda-kontakt-formular"><h2>Schreiben Sie uns.</h2><p>Wir leiten Ihre Nachricht automatisch an den zuständigen Fachbereich weiter.</p>
+<form accept-charset="UTF-8" action="#" class="boda-contact-form" data-boda-versand="general" id="boda-general-contact" method="post" onsubmit="return false">
+<fieldset disabled="">
+<div aria-hidden="true" class="boda-honey"><label>Website<input autocomplete="off" name="_honey" tabindex="-1"/></label></div>
+<div class="boda-field"><label for="boda-anliegen">Was ist Ihr Anliegen? *</label><select id="boda-anliegen" name="Anliegen" required=""><option value="">Bitte wählen Sie Ihr Anliegen</option><option value="allgemein">Allgemeine Anfrage</option><option value="angebot">Mitarbeiterverpflegung &amp; Angebote</option><option value="kooperation">Kooperationen &amp; Partnerschaften</option><option value="service">Service, Befüllung &amp; technische Störungen</option><option value="snackbox">Snackboxen &amp; Bestellungen</option><option value="buchhaltung">Rechnungen &amp; Buchhaltung</option><option value="bewerbung">Karriere &amp; Bewerbungen</option></select></div>
+<p class="boda-form-note" hidden="" id="boda-contact-sensitive"></p>
+<div class="boda-form-grid"><div class="boda-field"><label for="boda-contact-name">Vor- und Nachname *</label><input autocomplete="name" id="boda-contact-name" maxlength="150" name="name" required=""/></div><div class="boda-field"><label for="boda-contact-company">Unternehmen (optional)</label><input autocomplete="organization" id="boda-contact-company" maxlength="180" name="Unternehmen"/></div></div>
+<div class="boda-field"><label for="boda-contact-email">E-Mail-Adresse *</label><input autocomplete="email" id="boda-contact-email" maxlength="254" name="email" required="" type="email"/></div>
+<div class="boda-field"><label for="boda-contact-message">Ihre Nachricht *</label><textarea id="boda-contact-message" maxlength="5000" name="Nachricht" required="" rows="5"></textarea></div>
+<p class="boda-form-note">* Pflichtfelder. Beim Absenden werden Ihre Angaben zur Bearbeitung an unsere Dienstleister Cloudflare und Brevo übermittelt. Bitte keine sensiblen personenbezogenen Daten oder vertraulichen Unterlagen übermitteln.</p>
+<label class="boda-check"><input name="Datenschutzhinweise zur Kenntnis genommen" required="" type="checkbox" value="Ja"/><span>Ich habe die <a href="datenschutz.html#boda-formsubmit-datenschutz">Datenschutzhinweise</a> zur Kenntnis genommen. *</span></label>
+<button class="btn boda-form-submit boda-local-submit" disabled="" type="submit">Nachricht senden →</button>
+</fieldset>
+
+<p aria-live="polite" class="boda-form-note" hidden="" id="boda-contact-status" role="status"></p>
+<noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
+</div>
+<button type="button" class="boda-local-close" data-boda-close>Kontakt schließen ↑</button>
+</div></details></section>
 </main>
 
 <footer class="footer">
@@ -264,7 +292,7 @@ Moderne Verpflegung für Bürogebäude, Technologieunternehmen, Gewerbe- und Pro
 </div>
 <p>© 2026 BODA Snacks GbR</p>
 </div>
-<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="#boda-kontakt-vor-ort" data-boda-local="">Alle Kontaktmöglichkeiten</a><a href="#boda-kontakt-vor-ort" data-boda-local="allgemein">Allgemeiner Kontakt</a><a href="#boda-kontakt-vor-ort" data-boda-local="angebot">Mitarbeiterverpflegung &amp; Angebote</a><a href="#boda-kontakt-vor-ort" data-boda-local="kooperation">Kooperationen &amp; Partnerschaften</a><a href="#boda-kontakt-vor-ort" data-boda-local="service">Service &amp; Kundenbetreuung</a><a href="#boda-kontakt-vor-ort" data-boda-local="snackbox">Snackboxen &amp; Bestellungen</a><a href="#boda-kontakt-vor-ort" data-boda-local="buchhaltung">Rechnungen &amp; Buchhaltung</a><a href="#boda-kontakt-vor-ort" data-boda-local="bewerbung">Karriere &amp; Bewerbungen</a></div></footer>
 <script id="boda-automaten-menu-script">
 (function () {
   var header = document.querySelector('.boda-auto-header');

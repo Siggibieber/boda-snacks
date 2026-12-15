@@ -1,0 +1,21 @@
+/* BODA Snackautomaten – lokale Kontaktklappe und einheitlicher Claim. */
+.boda-innovation-hero{font-family:inherit;font-weight:800;font-size:clamp(1.2rem,2.7vw,1.65rem);line-height:1.25;color:#80631a;letter-spacing:.025em;margin:0 0 16px;text-transform:uppercase;}
+.boda-local-contact{box-sizing:border-box;width:min(760px,calc(100% - 40px));margin:40px auto 64px;color:#24271f;text-align:left;}
+.boda-local-details{border:1px solid #d5c59d;border-radius:12px;background:#fff;box-shadow:0 5px 22px #0000000c;scroll-margin-top:125px;}
+.boda-local-details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;min-height:54px;padding:14px 20px;font-weight:750;font-size:1.08rem;line-height:1.4;background:#f8f4e9;color:#24271f;border-radius:11px;}
+.boda-local-details>summary::-webkit-details-marker{display:none;}
+.boda-local-details>summary::after{content:'';flex:none;width:9px;height:9px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:4px;}
+.boda-local-details[open]>summary::after{transform:rotate(225deg);}
+.boda-local-details[open]>summary{border-radius:11px 11px 0 0;}
+.boda-local-details:not([open])>.boda-local-body{display:none!important;}
+.boda-local-body{padding:clamp(12px,3vw,24px);}
+.boda-local-body .boda-contact-form-card{background:#fff;color:#24271f;box-shadow:none;border:0;padding:0;}
+.boda-local-body .boda-contact-form-card h2{color:#24271f;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 10px;}
+.boda-local-body .boda-contact-form-card p{color:#535d52;line-height:1.5;}
+.boda-local-body .boda-contact-form label{color:#24271f;}
+.boda-local-body .boda-contact-form a{color:#355a45;text-decoration:underline;}
+.boda-local-body .boda-local-submit{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;border:1px solid #a68b43;border-radius:9px;background:#d7b66b;color:#24271f;font:700 1rem/1.35 Arial,sans-serif;cursor:pointer;}
+.boda-local-close{display:block;width:100%;padding:12px;margin-top:16px;border:1px solid #d5c59d;border-radius:8px;color:#24271f;background:#fff;font:650 .95rem/1.4 Arial,sans-serif;cursor:pointer;}
+.boda-local-details :focus-visible{outline:3px solid #346b50;outline-offset:3px;}
+.boda-contact-menu .boda-contact-panel{max-height:min(65vh,460px);overflow-y:auto;}
+@media(max-width:560px){.boda-local-contact{width:calc(100% - 24px);margin:28px auto 36px;}.boda-local-details{scroll-margin-top:90px;}.boda-local-details>summary{padding:12px 14px;}}
