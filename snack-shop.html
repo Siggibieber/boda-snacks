@@ -1810,7 +1810,7 @@ a:focus-visible {
 </style>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
-<script src="boda-versand-v3.js" defer></script>
+<script src="boda-versand-v32.js" defer></script>
 </head>
 
 <body>
@@ -4153,7 +4153,7 @@ $("#requestForm").addEventListener("submit",async e=>{
  try{
   const result=await window.BodaVersand.send($("#requestForm"),payload,"snackbox",msg=>showInquiryFeedback(msg),()=>{attempted=true;storeSendState("pending");});
   attempted=true;requestAccepted=true;storeSendState("accepted");
-  $("#requestResultSummary").textContent=`Anfragekennung: ${requestId}\n${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} inkl. Versand (ohne mögliches Pfand)\n${selectionText()}\n${result.confirmation?"Automatische Eingangsbestätigung zum Versand angenommen.":"Automatische Bestätigung konnte nicht versendet werden. Bitte nicht erneut absenden."}`;
+  $("#requestResultSummary").textContent=`Anfragekennung: ${requestId}\n${BOX_PRODUCTS[builderSize].name} · ${money(BOX_PRODUCTS[builderSize].priceCents+CONFIG.shippingCents)} inkl. Versand (ohne mögliches Pfand)\n${selectionText()}\n${result.confirmationPending?"Die automatische Eingangsbestätigung wird separat versendet; die Zustellung kann etwas dauern.":result.confirmation?"Automatische Eingangsbestätigung zum Versand angenommen.":"Automatische Bestätigung konnte nicht versendet werden. Bitte nicht erneut absenden."}`;
   $("#requestForm").hidden=true;$("#requestResult").hidden=false;$("#requestFeedback").hidden=true;$("#requestResult").focus();
  }catch(err){
   if(err.uncertain){attempted=true;storeSendState("pending");$("#requestRecoveryId").textContent=requestId;$("#requestRecovery").hidden=false;}
