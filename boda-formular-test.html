@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>BODA – Interner Formulartest</title>
+<style> *{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#171717;font:16px/1.5 system-ui,sans-serif}main{max-width:620px;margin:40px auto;background:#fff;padding:clamp(20px,5vw,36px);border-top:5px solid #d21d27;border-radius:8px}h1{font-size:26px;margin:0 0 12px}label{display:block;font-weight:600;margin:18px 0 6px}input,select,button{font:inherit;padding:12px;width:100%;border:1px solid #aaa;border-radius:5px}input[type=checkbox]{width:auto;margin-right:8px}button{background:#171717;color:white;border:0;margin-top:16px;font-weight:650}button:disabled{opacity:.55}#status{white-space:pre-wrap;overflow-wrap:anywhere}small{display:block;color:#444}#challenge{margin-top:18px;min-height:70px}</style></head>
+<body><main><h1>BODA Snacks – interner Formulartest</h1><p>Nur zum technischen Test. Keine echten Kundendaten eingeben. Cloudflare prüft die Anfrage; Brevo versendet die Test-E-Mails. Die Testseite ist öffentlich erreichbar, aber nicht verlinkt. Nach dem Test wieder entfernen.</p>
+<form id="test" method="post"><label for="email">Eigenes BODA-Testpostfach (für die Danke-E-Mail)</label><input id="email" type="email" required maxlength="254" value="kontakt@boda-snacks.de" autocomplete="off"><label for="category">Anfrage an</label><select id="category"><option value="kontakt">Kontakt</option><option value="vertrieb">Vertrieb</option><option value="service">Service</option><option value="buchhaltung">Buchhaltung</option><option value="bewerbung">Bewerbung</option></select><label><input type="checkbox" id="privacy" required>Ich führe einen internen Test mit eigenen Geschäftsdaten durch.</label><div id="challenge"></div><button id="send" disabled type="submit">Test-E-Mails senden</button><p id="status" role="status" aria-live="polite">Sicherheitsprüfung wird geladen …</p></form><small>Ein erfolgreicher API-Aufruf bestätigt die Annahme durch den Versanddienst, nicht den tatsächlichen Postfacheingang.</small><noscript>JavaScript ist für diesen Test erforderlich.</noscript></main>
+<script>
+'use strict';
+const endpoint='https://boda-formularversand.kontakt-bde.workers.dev/';
+const form=document.getElementById('test'), button=document.getElementById('send'), status=document.getElementById('status');
+let token='', widget, busy=false, completed=false;
+const enabled=()=>{button.disabled=busy||completed||!token;};
+function initTurnstile(){
+ if(location.origin!=='https://boda-snacks.de'&&location.origin!=='https://www.boda-snacks.de'){status.textContent='Bitte die veröffentlichte Testseite auf boda-snacks.de öffnen.';return;}
+ widget=turnstile.render('#challenge',{sitekey:'0x4AAAAAAGw83w0BUhkhuFc4',action:'boda_formular',size:'flexible',callback(value){token=value;if(!busy&&!completed)status.textContent='Sicherheitsprüfung erfolgreich. Test bereit.';enabled();},'expired-callback'(){token='';enabled();if(!busy&&!completed)status.textContent='Sicherheitsprüfung abgelaufen. Bitte erneut prüfen.';},'error-callback'(){token='';enabled();if(!busy&&!completed)status.textContent='Sicherheitsprüfung fehlgeschlagen. Prüfen Sie den Site Key und Hostnamen.';}});
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||completed||!token||!form.reportValidity())return;
+ const email=document.getElementById('email').value.trim();
+ if(!/^[^\s@,;<>]+@boda-snacks\.de$/i.test(email)){status.textContent='Für diesen Test bitte ausschließlich ein eigenes BODA-Postfach verwenden.';return;}
+ const category=document.getElementById('category').value;
+ busy=true;enabled();status.textContent='Test wird übermittelt …';
+ try{
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'BODA interner Systemtest',email,message:'Interner Funktionstest des neuen Formularversands. Keine Kundenanfrage. '+new Date().toISOString(),category,token,privacy:true}),signal:AbortSignal.timeout(25000)});
+ const result=await res.json();
+ if(!res.ok||result.success!==true){status.textContent='Test fehlgeschlagen (HTTP '+res.status+'). '+(typeof result.message==='string'?result.message:'Keine Versandbestätigung.');return;}
+ completed=true;
+ status.textContent='Testanfrage vom Versanddienst angenommen.\nDanke-E-Mail: '+(result.confirmation===true?'vom Versanddienst angenommen.':'nicht bestätigt.')+'\nJetzt beide Postfächer und ggf. Spamordner prüfen.';
+ }catch{completed=true;status.textContent='Keine eindeutige Rückmeldung. Bitte zuerst die Postfächer und Brevo-Protokolle prüfen, bevor Sie einen neuen Test starten.';}
+ finally{busy=false;token='';enabled();if(!completed&&widget!==undefined)turnstile.reset(widget);}
+});
+</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initTurnstile&render=explicit" async defer></script></body></html>
