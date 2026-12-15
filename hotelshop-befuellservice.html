@@ -14,7 +14,7 @@
 [data-boda-consent-panel] button:focus-visible{outline:3px solid #244b39;outline-offset:3px}
 </style>
 
-<script defer src="boda-hotel-form.js?v=20261111-1"></script>
+
 
 <style id="boda-hotel-sales-style">
 .hotel-inline-link{display:inline-block;color:#78591d;font-size:.87rem;font-weight:800;text-underline-offset:4px}
@@ -31,6 +31,7 @@
 
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head><body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-header"><div class="wrap nav-bar">
@@ -139,9 +140,9 @@
         <p class="smallprint">BODA Snacks GbR · Pforzheim<br>Leistungsumfang und Starttermin nach persönlicher Abstimmung.</p>
         <p class="nav-crumb"><a href="fuer-betreiber.html">Alle Leistungen für Betreiber ansehen →</a></p>
       </div>
-      <form id="hotelshop-anfrage" class="form-card" action="https://formsubmit.co/vertrieb@boda-snacks.de" method="POST">
-<input type="hidden" name="_next" value="https://boda-snacks.de/hotelshop-danke.html"><input type="hidden" name="Service" value="Hotelshop-Befüllung">
-<input type="hidden" name="_subject" value="Neue Hotelshop-Anfrage – BODA Snacks"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form id="hotelshop-anfrage" class="form-card" method="POST" action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Hotelshop-Anfrage – BODA Snacks">
+<input type="hidden" name="Service" value="Hotelshop-Befüllung">
+<input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <h3>Hotelversorgung anfragen</h3><p>Ihre Anfrage ist unverbindlich. Wenn der Besuchsrhythmus noch offen ist, wählen Sie einfach „Noch offen – bitte beraten“.</p>
 <div class="form-grid"><div class="field"><label for="firma">Unternehmen *</label><input id="firma" name="Unternehmen" required maxlength="120" autocomplete="organization"></div><div class="field"><label for="ansprechpartner">Ansprechpartner *</label><input id="ansprechpartner" name="Ansprechpartner" required maxlength="100" autocomplete="name"></div></div>
 <div class="form-grid"><div class="field"><label for="email">Geschäftliche E-Mail *</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div><div class="field"><label for="telefon">Telefon (optional)</label><input id="telefon" name="Telefon" type="tel" maxlength="40" autocomplete="tel"></div></div>
@@ -150,8 +151,8 @@
 <div class="field"><label for="rhythmus">Besuche je Standort und Woche *</label><select id="rhythmus" name="Befüllungsrhythmus je Standort" required><option value="" selected disabled>Bitte wählen</option><option>1 Besuch pro Woche</option><option>2–3 Besuche pro Woche</option><option>4 oder mehr Besuche pro Woche</option><option>Anderer Rhythmus</option><option>Noch offen – bitte beraten</option></select></div></div>
 <div class="field"><label for="warenbereitstellung">Warenbereitstellung (optional)</label><select id="warenbereitstellung" name="Warenbereitstellung"><option value="" selected>Bitte wählen, falls bereits bekannt</option><option>Lieferung direkt an das Hotel</option><option>Abholung an einem vereinbarten Ort</option><option>Warenannahme und Lagerung gewünscht</option><option>Noch offen – bitte besprechen</option></select></div>
 <div class="field"><label for="details">Weitere Angaben (optional)</label><textarea id="details" name="Projektbeschreibung" maxlength="4500" placeholder="z. B. Shop vorhanden oder geplant, Warenarten und ungefähre Menge je Besuch, gewünschter Start"></textarea></div>
-<label class="privacy"><input type="checkbox" required name="Datenschutz zur Kenntnis genommen" value="Ja"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung meiner Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
-<button class="btn" type="submit">Hotelversorgung unverbindlich anfragen →</button><p id="hotel-form-status" class="form-note" role="status" aria-live="polite" hidden></p><p class="form-note">* Pflichtfeld · Keine automatisierte Auftragszusage. Technische Machbarkeit und Leistungsumfang werden gemeinsam abgestimmt.</p></form>
+<label class="privacy"><input type="checkbox" required name="Datenschutz zur Kenntnis genommen" value="Ja"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung meiner Anfrage über unsere Dienstleister Cloudflare und Brevo übermittelt. *</span></label>
+<button disabled class="btn" type="submit">Hotelversorgung unverbindlich anfragen →</button><p id="hotel-form-status" class="form-note" role="status" aria-live="polite" hidden></p><p class="form-note">* Pflichtfeld · Keine automatisierte Auftragszusage. Technische Machbarkeit und Leistungsumfang werden gemeinsam abgestimmt.</p><noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
     </div>
   </section>
 </main><footer class="site-footer"><div class="wrap"><div class="footer-top"><div><strong style="font-size:1.2rem">BODA <span style="color:#DBB86E">SNACKS</span></strong><p>Du hast den Hunger, wir die Snacks.<br>Regionale Versorgungslösungen aus Pforzheim.</p></div><nav class="footer-nav" aria-label="Weitere Informationen"><a href="./">Startseite</a><a href="fuer-betreiber.html">Für Betreiber</a><a href="hotelshop-befuellservice.html">Hotelshop-Befüllung</a><a href="automatenpartner-werden.html">Automatenpartner werden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div><div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><span>Mobil: <a href="tel:+491776901863">0177 6901863</a> · Festnetz: <a href="tel:+4972317703719">07231 7703719</a> · <button class="link-button" type="button" id="cookie-settings" hidden>Cookie-Einstellungen</button></span></div></div><div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>

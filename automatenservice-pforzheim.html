@@ -1224,6 +1224,7 @@
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 <body>
@@ -1904,11 +1905,11 @@ Die endgültige Bewertung besprechen wir direkt mit Ihnen.
 </div>
 </div>
 </div>
-<form action="https://formsubmit.co/vertrieb@boda-snacks.de" class="check-card" id="pforzheimCheck" method="POST">
-<input name="_captcha" type="hidden" value="false"/>
-<input name="_subject" type="hidden" value="Neue Standortprüfung – Automatenservice Pforzheim"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_next" type="hidden" value="https://boda-snacks.de/danke.html"/>
+<form class="check-card" id="pforzheimCheck" method="POST" action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Standortprüfung – Automatenservice Pforzheim">
+
+
+
+
 <input id="resultHidden" name="Automatische Orientierung" type="hidden"/>
 <input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
 <div class="progress">
@@ -2196,13 +2197,13 @@ Sie beauftragen mit dieser Anfrage noch keine Automatenaufstellung.
 <button class="btn btn-secondary back" type="button">
 ← Zurück
 </button>
-<button class="btn btn-primary" id="submitButton" type="submit">
+<button disabled class="btn btn-primary" id="submitButton" type="submit">
 Standortprüfung anfragen ↗
 </button>
 </div>
 <p class="status" hidden="" id="formStatus"></p>
 </div>
-</form>
+<noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 </div>
 </section>
 

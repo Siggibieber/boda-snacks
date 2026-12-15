@@ -306,6 +306,7 @@ z-index:2;
 
 </style>
 <script defer src="/boda-consent.js?v=20261208-2"></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 <body>
 
@@ -1337,17 +1338,16 @@ Pforzheim · Karlsruhe · Stuttgart · Enzkreis · Böblingen
 <div class="contact-form">
 
 <form
-action="https://formsubmit.co/kontakt@boda-snacks.de"
-method="POST">
+method="POST" action="#" onsubmit="return false" data-boda-versand="kontakt" data-boda-thanks="danke.html" data-boda-subject="Neue Standortanfrage von boda-snacks.de">
 
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_subject" value="Neue Standortanfrage von boda-snacks.de">
 
-<input type="hidden" name="_autoresponse" value="Vielen Dank für Ihre Anfrage bei BODA Snacks.<br><br>Wir haben Ihre Nachricht erhalten und melden uns innerhalb von 24 Stunden persönlich bei Ihnen.<br><br>Freundliche Grüße<br>Ihr BODA Snacks Team<br>www.boda-snacks.de">
 
-<input type="hidden" name="_next" value="https://boda-snacks.de/danke.html">
 
-<input type="hidden" name="_template" value="table">
+<br>Wir haben Ihre Nachricht erhalten und melden uns innerhalb von 24 Stunden persönlich bei Ihnen.<br><br>Freundliche Grüße<br>Ihr BODA Snacks Team<br>www.boda-snacks.de">
+
+
+
+
   
 <input
 type="text"
@@ -1384,7 +1384,7 @@ Ich stimme der Verarbeitung meiner Daten gemäß Datenschutzerklärung zu.
 
 </label>
 
-<button
+<button disabled
 type="submit"
 class="btn-primary">
 
@@ -1392,11 +1392,11 @@ Standort kostenlos prüfen
 
 </button>
 
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_subject" value="Neue Anfrage über BODA Snacks">
-<input type="hidden" name="_template" value="table">
 
-</form>
+
+
+
+<noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 </div>
 </div>
 </div>

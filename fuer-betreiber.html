@@ -630,6 +630,7 @@ details p { margin:16px 0 0; }
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 <body>
@@ -937,12 +938,10 @@ details p { margin:16px 0 0; }
     </div>
 
     <form class="form"
-          action="https://formsubmit.co/vertrieb@boda-snacks.de"
-          method="POST">
+          method="POST" action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Betreiberanfrage – BODA Snacks">
 
-      <input type="hidden" name="_subject"
-             value="Neue Betreiberanfrage – BODA Snacks">
-      <input type="hidden" name="_captcha" value="true">
+      
+      
       <input type="text" name="_honey"
              style="display:none" tabindex="-1"
              autocomplete="off" aria-hidden="true">
@@ -1006,11 +1005,11 @@ details p { margin:16px 0 0; }
           <a href="datenschutz.html" target="_blank"
              rel="noopener noreferrer">Datenschutzerklärung</a>
           zur Kenntnis genommen. Meine Angaben werden über
-          FormSubmit zur Bearbeitung meiner Anfrage übermittelt. *
+          Cloudflare und Brevo zur Bearbeitung meiner Anfrage übermittelt. *
         </span>
       </label>
 
-      <button class="btn" type="submit">
+      <button disabled class="btn" type="submit">
         Unverbindliche Anfrage senden
       </button>
 
@@ -1018,7 +1017,7 @@ details p { margin:16px 0 0; }
         * Pflichtfeld. Keine automatische Auftragszusage.
       </p>
 
-    </form>
+    <noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 
   </div>
 </section>

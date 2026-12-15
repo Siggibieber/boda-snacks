@@ -2468,6 +2468,7 @@
   </style>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 <body>
@@ -2936,33 +2937,16 @@
       <form
         class="check-card"
         id="standortCheck"
-        action="https://formsubmit.co/vertrieb@boda-snacks.de"
         method="POST"
-      >
+       action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Standortprüfung Snack- &amp; Getränkeautomat">
 
-        <input
-          type="hidden"
-          name="_captcha"
-          value="false"
-        >
+        
 
-        <input
-          type="hidden"
-          name="_template"
-          value="table"
-        >
+        
 
-        <input
-          type="hidden"
-          name="_subject"
-          value="Neue Standortprüfung Snack- & Getränkeautomat"
-        >
+        
 
-        <input
-          type="hidden"
-          name="_next"
-          value="https://boda-snacks.de/danke.html"
-        >
+        
 
         <input
           type="hidden"
@@ -3612,7 +3596,7 @@
               ← Zurück
             </button>
 
-            <button
+            <button disabled
               type="submit"
               class="btn"
               id="submitButton"
@@ -3631,7 +3615,7 @@
 
         </div>
 
-      </form>
+      <noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 
     </div>
 

@@ -1353,6 +1353,7 @@
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 <body>
@@ -2102,25 +2103,16 @@
         <form
           id="coffeeForm"
           class="coffee-form"
-          action="https://formsubmit.co/vertrieb@boda-snacks.de"
           method="POST"
-        >
+         action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Kaffee-Anfrage über boda-snacks.de">
 
-          <input type="hidden" name="_captcha" value="false">
+          
 
-          <input
-            type="hidden"
-            name="_subject"
-            value="Neue Kaffee-Anfrage über boda-snacks.de"
-          >
+          
 
-          <input
-            type="hidden"
-            name="_next"
-            value="https://boda-snacks.de/kaffeevollautomat-fuer-unternehmen.html#anfrage-status"
-          >
+          
 
-          <input type="hidden" name="_template" value="table">
+          
 
           <div class="honeypot" aria-hidden="true">
             <label>
@@ -2273,11 +2265,11 @@
               >Datenschutzerklärung</a>
               gelesen. Meine Angaben werden zur Bearbeitung
               meiner Anfrage über den Formulardienst
-              FormSubmit übermittelt. *
+              Cloudflare und Brevo übermittelt. *
             </span>
           </label>
 
-          <button
+          <button disabled
             type="submit"
             class="btn btn-primary"
             style="width:100%"
@@ -2290,7 +2282,7 @@
             noch keinen Automaten und schließen keinen Vertrag ab.
           </p>
 
-        </form>
+        <noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 
       </div>
     </section>

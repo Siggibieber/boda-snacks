@@ -2267,6 +2267,7 @@ p{
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 
@@ -2671,34 +2672,17 @@ noch einmal individuell.
 <form
   class="check-card"
   id="versorgungCheck"
-  action="https://formsubmit.co/vertrieb@boda-snacks.de"
   method="POST"
->
+ action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Standortprüfung Snack- und Getränkeversorgung">
 
 
-<input
-  type="hidden"
-  name="_captcha"
-  value="false"
->
 
-<input
-  type="hidden"
-  name="_template"
-  value="table"
->
 
-<input
-  type="hidden"
-  name="_subject"
-  value="Neue Standortprüfung Snack- und Getränkeversorgung"
->
 
-<input
-  type="hidden"
-  name="_next"
-  value="https://boda-snacks.de/danke.html"
->
+
+
+
+
 
 <input
   type="hidden"
@@ -3383,7 +3367,7 @@ Weitere Angaben
   zur Kenntnis genommen. Meine Angaben werden zur Prüfung und
   Beantwortung meiner Anfrage verarbeitet. <strong>*</strong>
   <small class="privacy-detail">Für die technische Übermittlung dieser Standortanfrage
-  nutzen wir weiterhin FormSubmit. Einzelheiten stehen in der Datenschutzerklärung.
+  nutzen wir weiterhin Cloudflare und Brevo. Einzelheiten stehen in der Datenschutzerklärung.
   </small>
 </span>
 
@@ -3411,7 +3395,7 @@ beauftragen Sie noch keine Automatenaufstellung.
   ← Zurück
 </button>
 
-<button
+<button disabled
   type="submit"
   class="btn"
   id="submitButton"
@@ -3431,7 +3415,7 @@ beauftragen Sie noch keine Automatenaufstellung.
 </div>
 
 
-</form>
+<noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 
 </div>
 

@@ -2118,6 +2118,7 @@
 
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 
@@ -3482,9 +3483,8 @@
         <form
           class="contact-form"
           id="standort-form"
-          action="https://formsubmit.co/vertrieb@boda-snacks.de"
           method="POST"
-        >
+         action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Anfrage Verpflegungsautomat">
 
 
           <div class="form-top">
@@ -3502,32 +3502,16 @@
 
 
 
-          <input
-            type="hidden"
-            name="_captcha"
-            value="false"
-          >
+          
 
 
-          <input
-            type="hidden"
-            name="_subject"
-            value="Anfrage Verpflegungsautomat"
-          >
+          
 
 
-          <input
-            type="hidden"
-            name="_next"
-            value="https://boda-snacks.de/danke.html"
-          >
+          
 
 
-          <input
-            type="hidden"
-            name="_template"
-            value="table"
-          >
+          
 
 
           <input
@@ -3772,7 +3756,7 @@
 
               Meine Angaben werden zur Bearbeitung
               der Anfrage über den Formulardienst
-              FormSubmit übermittelt. *
+              Cloudflare und Brevo übermittelt. *
 
             </span>
 
@@ -3780,7 +3764,7 @@
 
 
 
-          <button
+          <button disabled
             class="btn"
             type="submit"
           >
@@ -3804,7 +3788,7 @@
           ></p>
 
 
-        </form>
+        <noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 
 
       </div>

@@ -1854,6 +1854,7 @@ textarea{
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 
 
@@ -2969,30 +2970,17 @@ vertrieb@boda-snacks.de
 
 <form
   class="contact-form"
-  action="https://formsubmit.co/vertrieb@boda-snacks.de"
   method="POST"
->
+ action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Anfrage Befüllungsservice bestehender Automat">
 
 
-<input
-  type="hidden"
-  name="_subject"
-  value="Anfrage Befüllungsservice bestehender Automat"
->
 
 
-<input
-  type="hidden"
-  name="_template"
-  value="table"
->
 
 
-<input
-  type="hidden"
-  name="_next"
-  value="https://boda-snacks.de/danke.html"
->
+
+
+
 
 
 <h3>
@@ -3233,7 +3221,7 @@ meiner Anfrage übermittelt. *
 
 
 
-<button
+<button disabled
   type="submit"
   class="btn btn-primary form-submit"
 >
@@ -3241,7 +3229,7 @@ Automatenservice kostenlos prüfen lassen ↗
 </button>
 
 
-</form>
+<noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 
 
 </div>

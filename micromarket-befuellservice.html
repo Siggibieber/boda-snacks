@@ -259,6 +259,7 @@
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -397,9 +398,9 @@
           </div>
           <p style="margin-top:38px;font-size:.83rem">BODA Snacks GbR · Pforzheim · Anfragen für Stuttgart und Baden-Württemberg.</p>
         </div>
-        <form class="form-card" action="https://formsubmit.co/vertrieb@boda-snacks.de" method="POST">
-          <input type="hidden" name="_subject" value="Neue Micromarket-Kooperationsanfrage – BODA Snacks">
-          <input type="hidden" name="_captcha" value="true">
+        <form class="form-card" method="POST" action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Micromarket-Kooperationsanfrage – BODA Snacks">
+          
+          
           <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
           <h3>Zusammenarbeit anfragen</h3>
           <p>Ein paar Angaben genügen. Ihre Anfrage ist unverbindlich.</p>
@@ -416,10 +417,10 @@
             <div class="field"><label for="region">Standorte / Region *</label><input id="region" name="Standorte / Region" required maxlength="160" placeholder="z. B. 4 Standorte im Raum Stuttgart"></div>
           </div>
           <div class="field"><label for="details">Gewünschte Unterstützung *</label><textarea id="details" name="Projektbeschreibung" required maxlength="4500" placeholder="Wie viele Standorte? Wie oft soll befüllt werden? Welche Produkte und welche Logistik sind vorgesehen?"></textarea></div>
-          <label class="privacy"><input type="checkbox" name="Datenschutz zur Kenntnis genommen" value="Ja" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
-          <button class="btn" type="submit">Kooperationsanfrage senden</button>
+          <label class="privacy"><input type="checkbox" name="Datenschutz zur Kenntnis genommen" value="Ja" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über unsere Dienstleister Cloudflare und Brevo übermittelt. *</span></label>
+          <button disabled class="btn" type="submit">Kooperationsanfrage senden</button>
           <p class="form-note">* Pflichtfeld · Es entsteht durch die Anfrage noch kein Auftrag und keine automatische Leistungszusage.</p>
-        </form>
+        <noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
       </div>
     </section>
   </main>

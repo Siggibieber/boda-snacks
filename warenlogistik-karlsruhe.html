@@ -285,6 +285,7 @@
 <script defer src="/boda-consent.js?v=20261208-2"></script>
 <link rel="stylesheet" href="boda-kontakt.css">
 <script src="boda-kontakt.js" defer></script>
+<script src="boda-versand-v3.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -382,18 +383,18 @@
 <div class="contact-links"><a href="tel:+491776901863"><span class="symbol">☎</span>Mobil: 0177 6901863</a><a href="tel:+4972317703719"><span class="symbol">☎</span>Festnetz: 07231 7703719</a><a href="mailto:vertrieb@boda-snacks.de"><span class="symbol">✉</span>vertrieb@boda-snacks.de</a></div>
 <p style="margin-top:38px;font-size:.83rem">BODA Snacks GbR · Sitz in Pforzheim · Anfragen für Karlsruhe und Umgebung nach individueller Prüfung.</p>
 </div>
-<form action="https://formsubmit.co/vertrieb@boda-snacks.de" class="form-card" method="POST">
-<input name="_subject" type="hidden" value="Neue Warenlogistik-Anfrage Karlsruhe – BODA Snacks"/>
-<input name="_captcha" type="hidden" value="true"/>
+<form class="form-card" method="POST" action="#" onsubmit="return false" data-boda-versand="vertrieb" data-boda-thanks="danke.html" data-boda-subject="Neue Warenlogistik-Anfrage Karlsruhe – BODA Snacks">
+
+
 <input aria-hidden="true" autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text" value=""/>
 <h3>Zusammenarbeit anfragen</h3><p>Ein paar Angaben genügen. Ihre Anfrage ist unverbindlich.</p>
 <div class="form-grid"><div class="field"><label for="unternehmen">Unternehmen *</label><input autocomplete="organization" id="unternehmen" maxlength="120" name="Unternehmen" required=""/></div><div class="field"><label for="ansprechpartner">Ansprechpartner *</label><input autocomplete="name" id="ansprechpartner" maxlength="100" name="Ansprechpartner" required=""/></div></div>
 <div class="form-grid"><div class="field"><label for="email">Geschäftliche E-Mail *</label><input autocomplete="email" id="email" maxlength="160" name="E-Mail" required="" type="email"/></div><div class="field"><label for="telefon">Telefon (optional)</label><input autocomplete="tel" id="telefon" maxlength="40" name="Telefon" type="tel"/></div></div>
 <div class="form-grid"><div class="field"><label for="service">Gewünschter Logistikbereich *</label><select id="service" name="Leistungsbereich" required=""><option disabled="" selected="" value="">Bitte wählen</option><option>Warenannahme und Lagerorganisation</option><option>Kommissionierung und Touren</option><option>Befüllung mehrerer Standorte</option><option>Gesamte regionale Versorgung</option><option>Andere Logistikaufgabe</option></select></div><div class="field"><label for="region">Standorte / Region *</label><input id="region" maxlength="160" name="Standorte / Region" placeholder="z. B. Verkaufsflächen in Karlsruhe, Durlach und Ettlingen" required=""/></div></div>
 <div class="field"><label for="details">Projektbeschreibung *</label><textarea id="details" maxlength="4500" name="Projektbeschreibung" placeholder="Wo in Karlsruhe liegen die Standorte? Welche Waren, Mengen und Besuchsintervalle sind geplant?" required=""></textarea></div>
-<label class="privacy"><input name="Datenschutzhinweis gelesen" required="" type="checkbox" value="Ja"/><span>Ich habe die <a href="datenschutz.html" rel="noopener noreferrer" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
-<button class="btn" type="submit">Kooperationsanfrage senden</button><p class="form-note">* Pflichtfeld · Die Anfrage ist unverbindlich und führt nicht automatisch zu einer Leistungszusage.</p>
-</form>
+<label class="privacy"><input name="Datenschutzhinweis gelesen" required="" type="checkbox" value="Ja"/><span>Ich habe die <a href="datenschutz.html" rel="noopener noreferrer" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über unsere Dienstleister Cloudflare und Brevo übermittelt. *</span></label>
+<button disabled class="btn" type="submit">Kooperationsanfrage senden</button><p class="form-note">* Pflichtfeld · Die Anfrage ist unverbindlich und führt nicht automatisch zu einer Leistungszusage.</p>
+<noscript><p>Für den sicheren Formularversand benötigen Sie JavaScript. Alternativ: <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript></form>
 </div>
 </section>
 </main>
