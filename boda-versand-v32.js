@@ -1,9 +1,9 @@
-/* BODA Formularversand 3.2 – keine API-Schlüssel im Browser. */
+/* BODA Formularversand 3.7 – keine API-Schlüssel im Browser. */
 (() => {
   'use strict';
   const endpoint = 'https://boda-formularversand.kontakt-bde.workers.dev/';
   const sitekey = '0x4AAAAAAGw83w0BUhkhuFc4';
-  const categories = Object.freeze({allgemein:'kontakt',angebot:'vertrieb',kooperation:'kooperation',service:'service',snackbox:'snackbox',buchhaltung:'buchhaltung',bewerbung:'bewerbung'});
+  const categories = Object.freeze({allgemein:'kontakt',angebot:'vertrieb',kooperation:'kooperation',service:'service',snackbox:'snackbox',bewerbung:'bewerbung'});
   let loader;
   function loadTurnstile() {
     if (window.turnstile) return Promise.resolve(window.turnstile);
@@ -104,7 +104,7 @@
       onAttempt?.();
       let res, result;
       try {
-        res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message,category,token,privacy:true}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});
+        res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message,category,token,privacy:true}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(45000)});
         result=await res.json();
       } catch (_) { const e=new Error('Versandstatus unbekannt. Bitte nicht erneut absenden; kontaktieren Sie BODA direkt.'); e.uncertain=true;throw e; }
       if(!res.ok||result.success!==true){
@@ -128,8 +128,11 @@
       let busy=false, locked=false;
       const submit=form.querySelector('[type=submit]');
       if(!submit)continue;
-      const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.hidden=true;status.style.cssText='width:100%;grid-column:1/-1;flex-basis:100%;margin:12px 0;line-height:1.5;overflow-wrap:anywhere;';submit.before(status);
-      const notify=msg=>{status.hidden=false;status.textContent=msg;};
+      const status=form.querySelector('#boda-contact-status')||document.createElement('p');
+      status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('tabindex','-1');status.hidden=true;
+      status.style.cssText='width:100%;grid-column:1/-1;flex-basis:100%;margin:12px 0;line-height:1.5;overflow-wrap:anywhere;box-sizing:border-box;';submit.before(status);
+      const notify=(msg,kind='progress')=>{status.hidden=false;status.textContent=msg;status.style.cssText+=';display:block;padding:14px 16px;border:1px solid '+(kind==='error'?'#a21b1b':kind==='success'?'#287342':'#b8b8b8')+';border-radius:8px;background:'+(kind==='error'?'#fff1f1':kind==='success'?'#eaf6ed':'#f4f4f4')+';color:#171717;font-weight:600;';};
+      const reveal=()=>{status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'auto'});};
       submit.disabled=false;
       form.addEventListener('submit',async e=>{
         e.preventDefault();
@@ -141,10 +144,11 @@
         try {
           const result=await send(form,data,category,notify);
           locked=true;completed.add(form);observer?.unobserve(form);
-          notify('Vielen Dank für Ihre Nachricht! Ihre Anfrage wurde zum Versand angenommen.');
-          if(result.confirmation===false && result.confirmationPending!==true) notify('Vielen Dank! Ihre Anfrage wurde zum Versand angenommen. Die automatische Bestätigung konnte nicht versendet werden. Bitte nicht erneut absenden.');
-          else if(form.dataset.bodaThanks) location.assign(form.dataset.bodaThanks);
-        } catch(e) { locked=!!e.uncertain; notify(e.message+(locked?' Bitte nicht erneut absenden.':'')); }
+          const thanks='Vielen Dank für Ihre Anfrage! Wir bearbeiten Ihr Anliegen schnellstmöglich und melden uns bei Ihnen.';
+          const detail=result.confirmation===true?' Eine automatische Eingangsbestätigung wurde zum Versand angenommen. Bitte prüfen Sie auch Ihren Spamordner.':result.confirmationPending===true?' Die Eingangsbestätigung wird separat versendet.':result.confirmation===false?' Der Versand der automatischen Eingangsbestätigung konnte nicht bestätigt werden. Bitte senden Sie Ihre Anfrage nicht erneut.':' Der Status der automatischen Eingangsbestätigung ist unbekannt. Bitte senden Sie Ihre Anfrage nicht erneut.';
+          notify(thanks+detail,'success');submit.textContent='Anfrage übermittelt ✓';reveal();
+          // Stay on the current page; no redirect can hide the confirmation.
+        } catch(e) { locked=!!e.uncertain; notify(e.message+(locked&&!e.message.includes('nicht erneut')?' Bitte nicht erneut absenden.':''),'error');reveal(); }
         finally {busy=false;submit.disabled=locked;form.removeAttribute('aria-busy');}
       });
     }
