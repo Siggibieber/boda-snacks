@@ -79,6 +79,8 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script defer src="/boda-consent.js?v=20261208-2"></script>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -91,7 +93,7 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
    <a href="automatenvermittlung-deutschlandweit.html">Vermittlung</a>
    <a href="automaten-kaufen.html">Automaten kaufen</a>
    <a class="btn" href="#anmelden">Partner werden</a>
-  </nav>
+  <details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></nav>
  </div>
 </header>
 <main>
@@ -159,7 +161,7 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
       <p><strong>Datenschutz:</strong> Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Partnerbewerbung. Die technische Übermittlung erfolgt über Form.taxi. Ihre Daten werden nicht automatisch an andere Netzwerkpartner weitergegeben.</p>
       <label class="privacy-confirm" for="privacy-ack">
         <input type="checkbox" id="privacy-ack" name="Datenschutzhinweise zur Kenntnis genommen" value="Ja" required aria-required="true">
-        <span>Ich habe die <a href="https://boda-snacks.de/Datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von BODA Snacks</a> gelesen und zur Kenntnis genommen. <strong aria-label="Pflichtfeld">*</strong></span>
+        <span>Ich habe die <a href="https://boda-snacks.de/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von BODA Snacks</a> gelesen und zur Kenntnis genommen. <strong aria-label="Pflichtfeld">*</strong></span>
       </label>
       <p class="privacy-hint">* Pflichtfeld – ohne Bestätigung kann die Partnerbewerbung nicht abgesendet werden.</p>
     </div>
@@ -168,10 +170,10 @@ footer{background:#202821;color:#fff;padding:42px 0 24px}footer p{color:#C9D0C9}
    </form>
   </div>
  </div></section>
- <section class="contact"><div class="wrap"><span class="eyebrow">Persönlicher Kontakt</span><h2>Fragen zur Zusammenarbeit?</h2><p>Sie erreichen uns auch direkt unter <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a> oder telefonisch unter <a href="tel:+4972317703719">07231 7703719</a>.</p></div></section>
+ <section class="contact"><div class="wrap"><span class="eyebrow">Persönlicher Kontakt</span><h2>Fragen zur Zusammenarbeit?</h2><p>Sie erreichen uns auch direkt unter <a href="mailto:vertrieb@boda-snacks.de">vertrieb@boda-snacks.de</a> oder telefonisch unter <a href="tel:+4972317703719">07231 7703719</a>.</p></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-inner"><div><strong>BODA SNACKS GbR</strong><p>Automatenservice, Vermittlung und Partnernetzwerk.</p></div><nav aria-label="Fußnavigation"><a href="index.html">Startseite</a><a href="automatenvermittlung-deutschlandweit.html">Vermittlung</a><a href="automaten-kaufen.html">Automaten kaufen</a><a href="impressum.html">Impressum</a><a href="Datenschutz.html">Datenschutz</a></nav></div><div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><button class="cookie-settings" id="cookie-settings" type="button">Cookie-Einstellungen</button></div></div></footer>
-<div class="cookie" id="cookie" hidden><h2>Datenschutzeinstellungen</h2><p>Mit Ihrer Zustimmung verwenden wir Google Analytics zur Auswertung der Websitenutzung. Ohne Zustimmung bleibt die Analyse deaktiviert. <a href="Datenschutz.html">Datenschutz</a></p><div class="cookie-buttons"><button type="button" id="cookie-no">Ohne Analyse</button><button type="button" id="cookie-yes">Analyse erlauben</button></div></div>
+<footer><div class="wrap"><div class="footer-inner"><div><strong>BODA SNACKS GbR</strong><p>Automatenservice, Vermittlung und Partnernetzwerk.</p></div><nav aria-label="Fußnavigation"><a href="index.html">Startseite</a><a href="automatenvermittlung-deutschlandweit.html">Vermittlung</a><a href="automaten-kaufen.html">Automaten kaufen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div><div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><button class="cookie-settings" id="cookie-settings" type="button">Cookie-Einstellungen</button></div></div><div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
+<div class="cookie" id="cookie" hidden><h2>Datenschutzeinstellungen</h2><p>Mit Ihrer Zustimmung verwenden wir Google Analytics zur Auswertung der Websitenutzung. Ohne Zustimmung bleibt die Analyse deaktiviert. <a href="datenschutz.html">Datenschutz</a></p><div class="cookie-buttons"><button type="button" id="cookie-no">Ohne Analyse</button><button type="button" id="cookie-yes">Analyse erlauben</button></div></div>
 <script>
 const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});

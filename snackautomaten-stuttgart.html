@@ -69,6 +69,8 @@ main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:1
 #kontakt a[href^="tel:"], #kontakt a[href^="mailto:"] {display:inline-block;padding:4px 0;text-underline-offset:3px;overflow-wrap:anywhere;}
 @media(max-width:600px){.boda-standortcheck{margin-bottom:26px;}.boda-standortcheck .btn{width:100%;}#kontakt .btn{max-width:100%;min-height:48px;}}
 </style>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 <body>
 
@@ -86,7 +88,7 @@ main .campaign .campaign-sub, main .campaign .campaign-subtitle {margin-bottom:1
 <a href="/snackautomaten.html">Snackautomaten</a>
 <a href="#smartfridge">Smart Fridges</a>
 <a href="/hotelshop-befuellservice.html">Hotelshops</a>
-<a href="/snackautomaten.html#regionen">Regionen</a><a class="btn" href="#kontakt">Kontakt →</a>
+<a href="/snackautomaten.html#regionen">Regionen</a><details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details>
 </nav>
   </div>
 </header>
@@ -262,7 +264,7 @@ Für Unternehmen in der Wirtschaftsregion Stuttgart entwickeln wir individuelle 
 </div>
 <p>© 2026 BODA Snacks GbR</p>
 </div>
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 <script id="boda-automaten-menu-script">
 (function () {
   var header = document.querySelector('.boda-auto-header');

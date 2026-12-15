@@ -2514,6 +2514,8 @@
 .boda-hotel-entry span{display:block;margin-bottom:4px;font-size:.76rem;font-weight:750;color:#58645c}
 .boda-hotel-entry a{display:inline-block;font-size:.93rem;line-height:1.5;font-weight:750;color:#70521d;text-underline-offset:4px}
 </style>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -2530,7 +2532,7 @@
 <button aria-controls="navigation" aria-expanded="false" class="menu-toggle" type="button">
       Menü ☰
     </button>
-<nav aria-label="Hauptnavigation" class="navigation" id="navigation"><a href="#unternehmensshops">Unternehmensshops</a><a href="#fuer-betreiber">Hotelshops</a><a href="#loesungen">Snackautomaten</a><a href="#boda-netzwerk">Weitere Angebote</a><a class="btn" href="#kontakt">Kontakt →</a></nav>
+<nav aria-label="Hauptnavigation" class="navigation" id="navigation"><a href="#unternehmensshops">Unternehmensshops</a><a href="#fuer-betreiber">Hotelshops</a><a href="#loesungen">Snackautomaten</a><a href="#boda-netzwerk">Weitere Angebote</a><details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></nav>
 </div>
 </header>
 <main id="inhalt">
@@ -2826,7 +2828,7 @@
 <!-- =================================================
            FORMULAR
       ================================================== -->
-<form action="https://formsubmit.co/kontakt@boda-snacks.de" class="standort-card" id="standort-form" method="POST">
+<form action="https://formsubmit.co/vertrieb@boda-snacks.de" class="standort-card" id="standort-form" method="POST">
 <input name="_captcha" type="hidden" value="false"/>
 <input name="_subject" type="hidden" value="Neue Standortprüfung von boda-snacks.de"/>
 <input name="_next" type="hidden" value="https://boda-snacks.de/danke.html"/>
@@ -3129,7 +3131,7 @@
 
               Ich habe die
 
-              <a href="Datenschutz.html" rel="noopener" target="_blank">
+              <a href="datenschutz.html" rel="noopener" target="_blank">
                 Datenschutzerklärung
               </a>
 
@@ -3522,6 +3524,32 @@
           </a>
 </p>
 </div>
+
+<div class="boda-contact-extension" id="boda-kontakt-fachbereiche">
+  <div><h2>Ihr Anliegen. Der richtige Ansprechpartner.</h2><p>Wählen Sie Ihren Fachbereich oder nutzen Sie direkt unser Kontaktformular.</p><div class="boda-dept-list"><details class="boda-dept"><summary>Allgemeiner Kontakt</summary><div class="boda-dept-content"><p>Allgemeine Fragen rund um BODA Snacks.</p><a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a></div></details><details class="boda-dept"><summary>Vertrieb &amp; Kooperationen</summary><div class="boda-dept-content"><p>Angebote, Mitarbeiterverpflegung, Automatenlösungen und Partnerschaften.</p><a href="mailto:vertrieb@boda-snacks.de">vertrieb@boda-snacks.de</a></div></details><details class="boda-dept"><summary>Service &amp; Kundenbetreuung</summary><div class="boda-dept-content"><p>Befüllung, technische Störungen und Fragen zu bestehenden Verträgen.</p><a href="mailto:service@boda-snacks.de">service@boda-snacks.de</a></div></details><details class="boda-dept"><summary>Karriere &amp; Bewerbungen</summary><div class="boda-dept-content"><p>Kontakt für berufliche Möglichkeiten und Initiativbewerbungen.</p><a href="mailto:bewerbung@boda-snacks.de">bewerbung@boda-snacks.de</a></div></details></div></div>
+  <div class="boda-contact-form-card" id="boda-kontakt-formular"><h2>Schreiben Sie uns.</h2><p>Wir leiten Ihre Nachricht automatisch an den zuständigen Fachbereich weiter.</p>
+    <form class="boda-contact-form" id="boda-general-contact" method="post" accept-charset="UTF-8">
+      <fieldset disabled>
+        <input type="hidden" name="_subject" value="">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_next" value="https://boda-snacks.de/kontakt-danke.html">
+        <input type="hidden" name="_url" value="https://boda-snacks.de/index.html#boda-kontakt-formular">
+        <div class="boda-honey" aria-hidden="true"><label>Website<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="boda-field"><label for="boda-anliegen">Was ist Ihr Anliegen? *</label><select name="Anliegen" id="boda-anliegen" required><option value="">Bitte wählen Sie Ihr Anliegen</option><option value="allgemein">Allgemeine Anfrage</option><option value="angebot">Mitarbeiterverpflegung &amp; Angebote</option><option value="kooperation">Kooperationen &amp; Partnerschaften</option><option value="service">Service, Befüllung &amp; technische Störungen</option><option value="snackbox">Snackboxen &amp; Bestellungen</option><option value="buchhaltung">Rechnungen &amp; Buchhaltung</option><option value="bewerbung">Karriere &amp; Bewerbungen</option></select></div>
+        <p id="boda-contact-sensitive" class="boda-form-note" hidden></p>
+        <div class="boda-form-grid"><div class="boda-field"><label for="boda-contact-name">Vor- und Nachname *</label><input id="boda-contact-name" name="name" autocomplete="name" maxlength="150" required></div><div class="boda-field"><label for="boda-contact-company">Unternehmen (optional)</label><input id="boda-contact-company" name="Unternehmen" autocomplete="organization" maxlength="180"></div></div>
+        <div class="boda-field"><label for="boda-contact-email">E-Mail-Adresse *</label><input type="email" id="boda-contact-email" name="email" autocomplete="email" maxlength="254" required></div>
+        <div class="boda-field"><label for="boda-contact-message">Ihre Nachricht *</label><textarea id="boda-contact-message" name="Nachricht" rows="5" maxlength="5000" required></textarea></div>
+        <p class="boda-form-note">* Pflichtfelder. Beim Absenden werden Ihre Angaben zur Bearbeitung an unseren Formularanbieter FormSubmit übermittelt. Bitte keine sensiblen personenbezogenen Daten oder vertraulichen Unterlagen übermitteln.</p>
+        <label class="boda-check"><input type="checkbox" required name="Datenschutzhinweise zur Kenntnis genommen" value="Ja"><span>Ich habe die <a href="datenschutz.html#boda-formsubmit-datenschutz">Datenschutzhinweise</a> zur Kenntnis genommen. *</span></label>
+        <button type="submit" class="btn boda-form-submit">Nachricht senden →</button>
+      </fieldset>
+      <noscript><p>Für die automatische Zuordnung ist JavaScript erforderlich. Bitte nutzen Sie die direkten E-Mail-Adressen oben oder <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a>.</p></noscript>
+      <p class="boda-form-note" id="boda-contact-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</div>
 </div>
 </section>
 </main>
@@ -3572,7 +3600,7 @@
 <a href="impressum.html">
           Impressum
         </a>
-<a href="Datenschutz.html">
+<a href="datenschutz.html">
           Datenschutz
         </a>
 <button class="link-button" hidden="" id="cookie-settings" type="button">
@@ -3581,7 +3609,7 @@
 </div>
 </div>
 </div>
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 <!-- =====================================================
      COOKIE-EINSTELLUNGEN
 ===================================================== -->
@@ -3598,7 +3626,7 @@
 
   </p>
 <p>
-<a href="Datenschutz.html">
+<a href="datenschutz.html">
       Informationen zum Datenschutz
     </a>
 </p>

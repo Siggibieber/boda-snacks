@@ -628,6 +628,8 @@ details p { margin:16px 0 0; }
 }
 </style>
 <script defer src="/boda-consent.js?v=20261208-2"></script>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 
 <body>
@@ -653,7 +655,7 @@ details p { margin:16px 0 0; }
       <a href="hotelshop-befuellservice.html">Hotelshops</a>
       <a href="micromarket-befuellservice.html">Micromarkets</a>
       <a href="#kontakt" class="btn">Kooperation anfragen</a>
-    </nav>
+    <details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></nav>
 
   </div>
 </header>
@@ -924,8 +926,8 @@ details p { margin:16px 0 0; }
       <div class="contacts">
         <a href="tel:+491776901863">☎ Mobil: 0177 6901863</a>
         <a href="tel:+4972317703719">☎ Festnetz: 07231 7703719</a>
-        <a href="mailto:kontakt@boda-snacks.de">
-          ✉ kontakt@boda-snacks.de
+        <a href="mailto:vertrieb@boda-snacks.de">
+          ✉ vertrieb@boda-snacks.de
         </a>
         <a href="https://wa.me/491776901863"
            target="_blank" rel="noopener noreferrer">
@@ -935,7 +937,7 @@ details p { margin:16px 0 0; }
     </div>
 
     <form class="form"
-          action="https://formsubmit.co/kontakt@boda-snacks.de"
+          action="https://formsubmit.co/vertrieb@boda-snacks.de"
           method="POST">
 
       <input type="hidden" name="_subject"
@@ -1001,7 +1003,7 @@ details p { margin:16px 0 0; }
                name="Datenschutzhinweis gelesen" value="Ja">
         <span>
           Ich habe die
-          <a href="Datenschutz.html" target="_blank"
+          <a href="datenschutz.html" target="_blank"
              rel="noopener noreferrer">Datenschutzerklärung</a>
           zur Kenntnis genommen. Meine Angaben werden über
           FormSubmit zur Bearbeitung meiner Anfrage übermittelt. *
@@ -1041,7 +1043,7 @@ details p { margin:16px 0 0; }
         <a href="hotelshop-befuellservice.html">Hotelshops</a>
         <a href="micromarket-befuellservice.html">Micromarkets</a>
         <a href="impressum.html">Impressum</a>
-        <a href="Datenschutz.html">Datenschutz</a>
+        <a href="datenschutz.html">Datenschutz</a>
       </nav>
     </div>
 
@@ -1057,7 +1059,7 @@ details p { margin:16px 0 0; }
     </div>
 
   </div>
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 
 <div class="consent" id="consent"
      role="dialog" aria-labelledby="consent-title" hidden>
@@ -1066,7 +1068,7 @@ details p { margin:16px 0 0; }
     Google Analytics verwenden wir ausschließlich nach
     Ihrer Einwilligung. Ohne Ihre Zustimmung wird kein
     Analytics-Skript geladen.
-    <a href="Datenschutz.html">Datenschutz</a>
+    <a href="datenschutz.html">Datenschutz</a>
   </p>
   <div class="consent-actions">
     <button type="button" id="no-analytics">Ohne Analyse</button>

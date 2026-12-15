@@ -1,0 +1,46 @@
+/* BODA – Fachbereiche & Kontakt. Nur namensgeschützte Regeln. */
+.boda-contact-menu{position:relative;display:block;flex:0 0 auto;min-width:0;margin:0;color:#24271f;font:inherit}
+.boda-contact-menu>summary{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;list-style:none;min-height:44px;padding:10px 14px;border:1px solid #bca05e;border-radius:9px;background:#d7b66b;color:#24271f;font-weight:750;font-size:.94rem;line-height:1.35;white-space:nowrap;box-sizing:border-box}
+.boda-contact-menu>summary::-webkit-details-marker,.boda-dept>summary::-webkit-details-marker{display:none}
+.boda-contact-menu>summary::after,.boda-dept>summary::after{content:'';width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 4px 5px}
+.boda-contact-menu[open]>summary::after,.boda-dept[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.boda-contact-menu>summary:focus-visible,.boda-dept>summary:focus-visible,.boda-contact-panel a:focus-visible,.boda-contact-form :focus-visible{outline:3px solid #346b50;outline-offset:3px}
+.boda-contact-panel{position:absolute;z-index:100;right:0;top:calc(100% + 8px);width:min(310px,calc(100vw - 32px));padding:8px;border:1px solid #ded9ce;border-radius:12px;background:#fff;color:#24271f;box-shadow:0 12px 32px #0002;box-sizing:border-box;text-align:left}
+.boda-contact-menu:not([open])>.boda-contact-panel{display:none!important}
+.boda-contact-panel a{display:block!important;box-sizing:border-box;min-height:44px;padding:10px 12px!important;font:600 .94rem/1.45 Arial,sans-serif!important;color:#24271f!important;border:0!important;text-decoration:none!important;border-radius:7px;white-space:normal;overflow-wrap:anywhere}
+.boda-contact-panel a:hover,.boda-contact-panel a:focus-visible{background:#f4efe2;color:#244b39!important}
+.boda-contact-panel a+a{border-top:1px solid #eeeae2!important}
+.boda-contact-toplink{padding:10px 0;display:block;max-width:310px;margin:0 0 0 auto}
+.boda-contact-toplink .boda-contact-menu{width:max-content;margin-left:auto;max-width:100%}
+.boda-contact-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:.86rem;padding:16px 18px;text-align:center;border-top:1px solid #a6a6a64d;margin-top:12px}
+.boda-contact-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#boda-kontakt-fachbereiche,#boda-kontakt-formular{scroll-margin-top:110px}
+.boda-contact-extension{margin-top:38px;display:grid;gap:24px;color:#24271f}
+.boda-contact-extension h2{margin:0 0 9px;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2}
+.boda-contact-extension p{margin:0 0 16px!important;line-height:1.55}
+.boda-dept-list{display:grid;gap:9px;margin:0}
+.boda-dept{background:#fff;border:1px solid #d6ddd4;border-radius:10px;padding:0 15px;min-width:0}
+.boda-dept>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:50px;padding:11px 0;font-weight:700;line-height:1.4}
+.boda-dept-content{border-top:1px solid #e4e6df;padding:14px 0;line-height:1.55;font-size:.95rem;overflow-wrap:anywhere}
+.boda-dept-content p{margin:0 0 8px!important}.boda-dept-content a{color:#244b39;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.boda-contact-form-card{padding:clamp(16px,4vw,30px);background:#fff;border:1px solid #d6ddd4;border-radius:14px;min-width:0;box-shadow:0 6px 24px #24372b09}
+.boda-contact-form{display:grid;gap:14px;font:inherit;min-width:0}
+.boda-contact-form fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:14px}
+.boda-contact-form .boda-field{display:grid;gap:5px;min-width:0}
+.boda-contact-form label{font-weight:650;font-size:.95rem;line-height:1.45}
+.boda-contact-form input:not([type=hidden]):not([type=checkbox]),.boda-contact-form select,.boda-contact-form textarea{width:100%;min-width:0;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid #b9c5b9;border-radius:8px;background:#fff;color:#24271f;font:inherit;line-height:1.45}
+.boda-contact-form select{appearance:auto;cursor:pointer}.boda-contact-form textarea{resize:vertical;min-height:116px}
+.boda-contact-form .boda-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.boda-contact-form .boda-check{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:.9rem}
+.boda-contact-form .boda-check input{flex:none;margin:4px 0 0;width:18px;height:18px;accent-color:#346b50}
+.boda-contact-form .boda-form-note{font-size:.86rem;line-height:1.5;color:#535d52;margin:0!important}
+.boda-contact-form .boda-form-submit{width:100%;min-height:48px;cursor:pointer;justify-content:center}
+.boda-contact-form .boda-form-submit:disabled{opacity:.55;cursor:not-allowed}
+.boda-contact-form [hidden],.boda-contact-extension [hidden]{display:none!important}
+.boda-contact-form .boda-honey{display:none!important}
+@media(max-width:1100px){header nav:has(>.boda-contact-menu){gap:12px;flex-wrap:wrap}}
+@media(max-width:850px){.boda-contact-menu{flex:1 1 100%;width:100%}.boda-contact-menu>summary{justify-content:space-between}.boda-contact-panel{position:static;width:100%;margin-top:5px;box-shadow:none}.boda-contact-toplink .boda-contact-menu{width:100%}}
+@media(max-width:560px){.boda-contact-form .boda-form-grid{grid-template-columns:1fr}.boda-contact-footer{justify-content:flex-start;text-align:left}}
+/* Shop-Navigation wird auf kleineren Geräten bereits im Original ausgeblendet. */
+.boda-shop-mobile-menu{display:none}
+@media(max-width:980px){.boda-shop-desktop-menu{display:none!important}.boda-shop-mobile-menu{display:block;width:min(100% - 32px,560px);margin:0 auto;padding:0 0 10px}.boda-shop-mobile-menu .boda-contact-menu{width:100%}.boda-shop-mobile-menu .boda-contact-menu>summary{justify-content:space-between}.boda-shop-mobile-menu .boda-contact-panel{position:static;width:100%;margin-top:5px;box-shadow:none}}

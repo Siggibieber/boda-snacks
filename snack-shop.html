@@ -1808,6 +1808,8 @@ a:focus-visible {
 .request-honey{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important}
 @media(max-width:600px){.request-mail-panel{padding:16px}.request-mail-panel .btn{width:100%}}
 </style>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 
 <body>
@@ -1868,14 +1870,14 @@ a:focus-visible {
       <a href="#boxen">Boxen</a>
       <a href="#wunschbox">Box zusammenstellen</a>
       <a href="#so-gehts">So geht's</a>
-    </nav>
+    <details class="boda-contact-menu boda-shop-desktop-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></nav>
 
 
     <a class="cart-btn" href="#anfrage" id="openInquiry" aria-label="Zur unverbindlichen Snackbox-Anfrage">✉ Anfrage</a>
 
   </div>
 
-</header>
+<div class="boda-shop-mobile-menu"><details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></div></header>
 
 <div class="preview-notice" role="status">
   <div class="container">
@@ -2533,7 +2535,7 @@ a:focus-visible {
         <div class="request-payment-path" role="note" style="background:#fffaf0;border:1px solid #e1cc8b;border-left:4px solid #caa13a;border-radius:10px;padding:14px 18px;margin:17px 0 22px;line-height:1.55">
 <strong>So läuft es ab:</strong> ① Box auswählen · ② Verfügbarkeit bei BODA anfragen · ③ E-Mail mit Bestätigung und Bankdaten erhalten · ④ Erst dann überweisen · ⑤ Wir versenden nach Geldeingang. <strong>Keine Zahlung über diese Website.</strong>
 </div>
-<form id="requestForm" action="https://formsubmit.co/kontakt@boda-snacks.de" method="POST" novalidate data-mode="native-formsubmit">
+<form id="requestForm" action="https://formsubmit.co/vertrieb@boda-snacks.de" method="POST" novalidate data-mode="native-formsubmit">
           <div class="request-fields">
             <label for="requestName">Dein Name <span>(freiwillig)</span>
               <input id="requestName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Vor- und Nachname">
@@ -2563,7 +2565,7 @@ a:focus-visible {
             <button type="button" class="btn btn-secondary" id="requestDraft">Stattdessen E-Mail selbst senden</button>
           </div>
           <p id="requestFeedback" class="request-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
-          <p class="request-hint">Empfänger: <strong>kontakt@boda-snacks.de</strong>. BODA prüft die Verfügbarkeit und bestätigt danach Bankdaten, Gesamtbetrag und Pflichtinformationen. <strong>Bitte vorher nicht überweisen.</strong> Nach dem Absenden wird die Bestätigungsseite angezeigt, sobald der Formularservice die Anfrage angenommen hat. Die E-Mail-Zustellung kann anschließend etwas dauern.</p>
+          <p class="request-hint">Empfänger: <strong>vertrieb@boda-snacks.de</strong>. BODA prüft die Verfügbarkeit und bestätigt danach Bankdaten, Gesamtbetrag und Pflichtinformationen. <strong>Bitte vorher nicht überweisen.</strong> Nach dem Absenden wird die Bestätigungsseite angezeigt, sobald der Formularservice die Anfrage angenommen hat. Die E-Mail-Zustellung kann anschließend etwas dauern.</p>
         </form>
         <section class="request-result" id="requestResult" tabindex="-1" aria-labelledby="requestResultTitle" hidden>
           <span class="request-result-icon" aria-hidden="true">✓</span>
@@ -2577,7 +2579,7 @@ a:focus-visible {
           <h3 id="requestRecoveryTitle">Übermittlung gestartet – Eingang noch unbestätigt</h3>
           <p id="requestRecoveryText">Dein Browser hat den Versand gestartet, aber die Bestätigungsseite wurde nicht erreicht. Die E-Mail kann dennoch bei BODA eintreffen. Bitte nicht noch einmal senden.</p>
           <p><strong>Anfragekennung: <span id="requestRecoveryId"></span></strong></p>
-          <p><strong>Bitte die Kennung notieren und auf unsere Antwort warten.</strong> Wenn du nach zwei Werktagen nichts von uns gehört hast, kannst du uns unter <a href="mailto:kontakt@boda-snacks.de">kontakt@boda-snacks.de</a> mit dieser Kennung kontaktieren. Die E-Mail-Alternative kann dieselbe Anfrage doppelt auslösen.</p>
+          <p><strong>Bitte die Kennung notieren und auf unsere Antwort warten.</strong> Wenn du nach zwei Werktagen nichts von uns gehört hast, kannst du uns unter <a href="mailto:vertrieb@boda-snacks.de">vertrieb@boda-snacks.de</a> mit dieser Kennung kontaktieren. Die E-Mail-Alternative kann dieselbe Anfrage doppelt auslösen.</p>
           <div class="request-actions">
             <button type="button" class="btn btn-secondary" id="requestRecoveryDraft">E-Mail-Alternative anzeigen</button>
             <button type="button" class="btn btn-secondary" id="requestRecoveryStartOver">Eine neue, andere Box anfragen</button>
@@ -2804,7 +2806,7 @@ a:focus-visible {
           Kaffee
         </a>
 
-        <a href="mailto:kontakt@boda-snacks.de">
+        <a href="mailto:vertrieb@boda-snacks.de">
           Kontakt
         </a>
 
@@ -2856,7 +2858,7 @@ a:focus-visible {
 
   </div>
 
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 
 
 
@@ -3958,7 +3960,7 @@ function inquiryMailto(){
  const body=encodeURIComponent(inquiryBody());
  // URL-Längen über 1800 Zeichen werden von Mail-Clients teils abgeschnitten.
  const suffix=(subject.length+body.length<1750)?`&body=${body}`:"";
- return `mailto:kontakt@boda-snacks.de?subject=${subject}${suffix}`;
+ return `mailto:vertrieb@boda-snacks.de?subject=${subject}${suffix}`;
 }
 function updateFallback(){/* Fallback wird nur auf ausdrücklichen Nutzerklick angezeigt. */}
 function renderBuilder(){
@@ -4066,7 +4068,7 @@ function checkInquiryReady(){
 }
 function prepareMailPanel(){
  if(!checkInquiryReady())return false;
- $("#requestMailText").value=`An: kontakt@boda-snacks.de\nBetreff: ${inquirySubject()}\n\n${inquiryBody()}`;
+ $("#requestMailText").value=`An: vertrieb@boda-snacks.de\nBetreff: ${inquirySubject()}\n\n${inquiryBody()}`;
  $("#requestMailPanel").hidden=false;
  $("#requestMailPanel").scrollIntoView({behavior:"smooth",block:"start"});
  return true;
@@ -4085,7 +4087,7 @@ async function copyInquiry(){
 function downloadInquiry(){
  if(!prepareMailPanel())return;
  const body=inquiryBody().replace(/\r?\n/g,"\r\n");
- const eml=["MIME-Version: 1.0","To: kontakt@boda-snacks.de",`Subject: BODA Snackbox Verfuegbarkeit ${requestId}`,"Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: 8bit","",body].join("\r\n");
+ const eml=["MIME-Version: 1.0","To: vertrieb@boda-snacks.de",`Subject: BODA Snackbox Verfuegbarkeit ${requestId}`,"Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: 8bit","",body].join("\r\n");
  const url=URL.createObjectURL(new Blob([eml],{type:"message/rfc822;charset=utf-8"}));
  const a=document.createElement("a");a.href=url;a.download=`BODA-Anfrage-${requestId}.eml`;document.body.appendChild(a);a.click();a.remove();
  window.setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -4124,7 +4126,7 @@ function buildInquiryPayload(){
  form.append("_template","table");
  // reCAPTCHA bleibt aktiv: FormSubmit versendet die automatische Danke-E-Mail
  // laut Dokumentation NICHT, wenn _captcha=false gesetzt ist.
- form.append("_autoresponse","Vielen Dank fuer deine unverbindliche Snackbox-Anfrage bei BODA Snacks. Wir haben deine Anfrage erhalten und pruefen nun die Verfuegbarkeit der ausgewaehlten Produkte. Die Anfrage ist noch keine Bestellung. Bitte ueberweise noch kein Geld. Nach der Pruefung melden wir uns mit den Zahlungsinformationen und den erforderlichen Produktangaben. Erst nach deiner ausdruecklichen Annahme bzw. der vereinbarten Ueberweisung wird die Bestellung verbindlich. Dein BODA Snacks Team | kontakt@boda-snacks.de");
+ form.append("_autoresponse","Vielen Dank fuer deine unverbindliche Snackbox-Anfrage bei BODA Snacks. Wir haben deine Anfrage erhalten und pruefen nun die Verfuegbarkeit der ausgewaehlten Produkte. Die Anfrage ist noch keine Bestellung. Bitte ueberweise noch kein Geld. Nach der Pruefung melden wir uns mit den Zahlungsinformationen und den erforderlichen Produktangaben. Erst nach deiner ausdruecklichen Annahme bzw. der vereinbarten Ueberweisung wird die Bestellung verbindlich. Dein BODA Snacks Team | vertrieb@boda-snacks.de");
  form.append("_honey",$("#requestWebsite").value);
  form.append("Anfragekennung",requestId);
  form.append("Art","Unverbindliche Verfügbarkeitsanfrage – KEINE Bestellung");
@@ -4156,7 +4158,7 @@ $("#requestForm").addEventListener("submit",e=>{
  payload.append("_url","https://boda-snacks.de/snack-shop.html");
  const nativeForm=document.createElement("form");
  nativeForm.method="POST";
- nativeForm.action="https://formsubmit.co/kontakt@boda-snacks.de";
+ nativeForm.action="https://formsubmit.co/vertrieb@boda-snacks.de";
  nativeForm.acceptCharset="UTF-8";
  nativeForm.style.display="none";
  for(const [name,value] of payload.entries()){

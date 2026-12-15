@@ -283,6 +283,8 @@
     @media(max-width:620px) { .city-focus {padding:76px 0;} .city-grid {grid-template-columns:1fr;gap:17px;} .city-tile {padding:28px 24px 31px;} .city-planning {padding:26px 23px;} .city-neighbors {padding:65px 0;} }
 </style>
 <script defer src="/boda-consent.js?v=20261208-2"></script>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -299,7 +301,7 @@
 <a href="#regional">Region Ludwigsburg</a>
 <a href="#fragen">FAQ</a>
 <a class="btn" href="#kontakt">Zusammenarbeit anfragen</a>
-</nav>
+<details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></nav>
 </div>
 </header>
 <main id="inhalt">
@@ -377,10 +379,10 @@
 <div class="contact-intro">
 <span class="eyebrow">Kontakt für Geschäftskunden</span><h2>Warenlogistik in Ludwigsburg gemeinsam prüfen.</h2><p>Beschreiben Sie uns Ihre Verkaufsstellen, die gewünschten Liefer- oder Befüllungsintervalle und die Warengruppen in Ludwigsburg und Landkreis. Wir prüfen gemeinsam, ob und mit welchen Kapazitäten eine Zusammenarbeit sinnvoll ist.</p>
 <a class="btn blue" href="https://wa.me/491776901863" rel="noopener noreferrer" target="_blank">WhatsApp-Anfrage</a>
-<div class="contact-links"><a href="tel:+491776901863"><span class="symbol">☎</span>Mobil: 0177 6901863</a><a href="tel:+4972317703719"><span class="symbol">☎</span>Festnetz: 07231 7703719</a><a href="mailto:kontakt@boda-snacks.de"><span class="symbol">✉</span>kontakt@boda-snacks.de</a></div>
+<div class="contact-links"><a href="tel:+491776901863"><span class="symbol">☎</span>Mobil: 0177 6901863</a><a href="tel:+4972317703719"><span class="symbol">☎</span>Festnetz: 07231 7703719</a><a href="mailto:vertrieb@boda-snacks.de"><span class="symbol">✉</span>vertrieb@boda-snacks.de</a></div>
 <p style="margin-top:38px;font-size:.83rem">BODA Snacks GbR · Sitz in Pforzheim · Anfragen für Ludwigsburg und Landkreis nach individueller Prüfung.</p>
 </div>
-<form action="https://formsubmit.co/kontakt@boda-snacks.de" class="form-card" method="POST">
+<form action="https://formsubmit.co/vertrieb@boda-snacks.de" class="form-card" method="POST">
 <input name="_subject" type="hidden" value="Neue Warenlogistik-Anfrage Ludwigsburg – BODA Snacks"/>
 <input name="_captcha" type="hidden" value="true"/>
 <input aria-hidden="true" autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text" value=""/>
@@ -389,7 +391,7 @@
 <div class="form-grid"><div class="field"><label for="email">Geschäftliche E-Mail *</label><input autocomplete="email" id="email" maxlength="160" name="E-Mail" required="" type="email"/></div><div class="field"><label for="telefon">Telefon (optional)</label><input autocomplete="tel" id="telefon" maxlength="40" name="Telefon" type="tel"/></div></div>
 <div class="form-grid"><div class="field"><label for="service">Gewünschter Logistikbereich *</label><select id="service" name="Leistungsbereich" required=""><option disabled="" selected="" value="">Bitte wählen</option><option>Warenannahme und Lagerorganisation</option><option>Kommissionierung und Touren</option><option>Befüllung mehrerer Standorte</option><option>Gesamte regionale Versorgung</option><option>Andere Logistikaufgabe</option></select></div><div class="field"><label for="region">Standorte / Region *</label><input id="region" maxlength="160" name="Standorte / Region" placeholder="z. B. Micromarkets in Ludwigsburg und Kornwestheim" required=""/></div></div>
 <div class="field"><label for="details">Projektbeschreibung *</label><textarea id="details" maxlength="4500" name="Projektbeschreibung" placeholder="Wo in Ludwigsburg liegen die Standorte? Welche Waren, Mengen und Besuchsintervalle sind geplant?" required=""></textarea></div>
-<label class="privacy"><input name="Datenschutzhinweis gelesen" required="" type="checkbox" value="Ja"/><span>Ich habe die <a href="Datenschutz.html" rel="noopener noreferrer" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
+<label class="privacy"><input name="Datenschutzhinweis gelesen" required="" type="checkbox" value="Ja"/><span>Ich habe die <a href="datenschutz.html" rel="noopener noreferrer" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung der Anfrage über den Formulardienst FormSubmit übermittelt. *</span></label>
 <button class="btn" type="submit">Kooperationsanfrage senden</button><p class="form-note">* Pflichtfeld · Die Anfrage ist unverbindlich und führt nicht automatisch zu einer Leistungszusage.</p>
 </form>
 </div>
@@ -397,13 +399,13 @@
 </main>
 <footer class="site-footer">
 <div class="wrap"><div class="footer-top"><div><strong>BODA <span style="color:#DBB86E">SNACKS</span></strong><p>Du hast den Hunger, wir die Snacks.<br/>Regionale Versorgungslösungen aus Pforzheim.</p></div>
-<nav aria-label="Weitere Informationen" class="footer-nav"><a href="./">Startseite</a><a href="fuer-betreiber.html">Für Betreiber</a><a href="hotelshop-befuellservice.html">Hotelshops</a><a href="micromarket-befuellservice.html">Micromarkets</a><a href="warenlogistik-befuellservice.html">Warenlogistik</a><a href="servicepartner-vending.html">Servicepartner</a><a href="impressum.html">Impressum</a><a href="Datenschutz.html">Datenschutz</a></nav></div>
+<nav aria-label="Weitere Informationen" class="footer-nav"><a href="./">Startseite</a><a href="fuer-betreiber.html">Für Betreiber</a><a href="hotelshop-befuellservice.html">Hotelshops</a><a href="micromarket-befuellservice.html">Micromarkets</a><a href="warenlogistik-befuellservice.html">Warenlogistik</a><a href="servicepartner-vending.html">Servicepartner</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div>
 <div class="footer-bottom"><span>© 2026 BODA Snacks GbR</span><span>Mobil: <a href="tel:+491776901863">0177 6901863</a> · Festnetz: <a href="tel:+4972317703719">07231 7703719</a> · <button class="link-button" hidden="" id="cookie-settings" type="button">Cookie-Einstellungen</button></span></div>
 </div>
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 <aside aria-labelledby="cookie-title" class="cookie-panel" hidden="" id="cookie-panel">
 <h2 id="cookie-title">Ihre Datenschutzeinstellungen</h2>
-<p>Nur mit Ihrer Zustimmung nutzen wir Google Analytics zur Auswertung der Website. Ohne Zustimmung wird Google Analytics nicht geladen. <a href="Datenschutz.html">Datenschutz</a></p>
+<p>Nur mit Ihrer Zustimmung nutzen wir Google Analytics zur Auswertung der Website. Ohne Zustimmung wird Google Analytics nicht geladen. <a href="datenschutz.html">Datenschutz</a></p>
 <div class="cookie-actions"><button id="cookie-decline" type="button">Ohne Analyse</button><button id="cookie-accept" type="button">Analyse erlauben</button></div>
 <button id="cookie-close" type="button">Schließen, Auswahl beibehalten</button>
 </aside>

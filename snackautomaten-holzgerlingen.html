@@ -72,6 +72,8 @@ main .campaign .campaign-sub {margin-bottom: 14px;}
   #kontakt .btn {max-width: 100%; min-height: 48px;}
 }
 </style>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 <body>
 
@@ -89,7 +91,7 @@ main .campaign .campaign-sub {margin-bottom: 14px;}
 <a href="/snackautomaten.html">Snackautomaten</a>
 <a href="#smartfridge">Smart Fridges</a>
 <a href="/hotelshop-befuellservice.html">Hotelshops</a>
-<a href="/snackautomaten.html#regionen">Regionen</a><a class="btn" href="#kontakt">Kontakt →</a>
+<a href="/snackautomaten.html#regionen">Regionen</a><details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details>
 </nav>
   </div>
 </header>
@@ -264,7 +266,7 @@ Moderne Mitarbeiterverpflegung für Unternehmen in Holzgerlingen und der Schönb
 </div>
 <p>© 2026 BODA Snacks GbR</p>
 </div>
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 <script id="boda-automaten-menu-script">
 (function () {
   var header = document.querySelector('.boda-auto-header');

@@ -2466,7 +2466,8 @@
       }
     }
   </style>
-<script defer src="/boda-consent.js?v=20261208-2"></script>
+<link rel="stylesheet" href="boda-kontakt.css">
+<script src="boda-kontakt.js" defer></script>
 </head>
 
 <body>
@@ -2549,7 +2550,7 @@
         Standort prüfen ↗
       </a>
 
-    </nav>
+    <details class="boda-contact-menu"><summary>Kontakt</summary><div class="boda-contact-panel"><a href="index.html#kontakt">Alle Kontaktmöglichkeiten</a><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></details></nav>
 
   </div>
 
@@ -2935,7 +2936,7 @@
       <form
         class="check-card"
         id="standortCheck"
-        action="https://formsubmit.co/kontakt@boda-snacks.de"
+        action="https://formsubmit.co/vertrieb@boda-snacks.de"
         method="POST"
       >
 
@@ -3575,7 +3576,7 @@
               Ich habe die
 
               <a
-                href="Datenschutz.html"
+                href="datenschutz.html"
                 target="_blank"
                 rel="noopener"
               >
@@ -4643,7 +4644,7 @@
             Impressum
           </a>
 
-          <a href="Datenschutz.html">
+          <a href="datenschutz.html">
             Datenschutz
           </a>
 
@@ -4675,7 +4676,7 @@
           Impressum
         </a>
 
-        <a href="Datenschutz.html">
+        <a href="datenschutz.html">
           Datenschutz
         </a>
 
@@ -4685,7 +4686,7 @@
 
   </div>
 
-</footer>
+<div class="boda-contact-footer" role="navigation" aria-label="Kontakt nach Fachbereich"><a href="index.html?anliegen=allgemein#boda-kontakt-formular">Allgemeiner Kontakt</a><a href="index.html?anliegen=angebot#boda-kontakt-formular">Vertrieb &amp; Kooperationen</a><a href="index.html?anliegen=service#boda-kontakt-formular">Service &amp; Kundenbetreuung</a><a href="index.html?anliegen=bewerbung#boda-kontakt-formular">Karriere &amp; Bewerbungen</a></div></footer>
 
 
 <a
@@ -6036,7 +6037,484 @@
   }
 
 
-  /* Analytics zentral. */
+  /* =========================
+     GOOGLE ANALYTICS /
+     COOKIE CONSENT
+     ========================= */
+
+  const preview =
+
+    document
+      .documentElement
+      .dataset
+      .preview ===
+      "true" ||
+
+    location.protocol ===
+      "file:";
+
+
+  const analyticsId =
+    "G-6RJ6RX8XWZ";
+
+
+  const consentKey =
+    "boda-consent-v2";
+
+
+  const panel =
+    document.getElementById(
+      "cookie-panel"
+    );
+
+
+  const settings =
+    document.getElementById(
+      "cookie-settings"
+    );
+
+
+  const close =
+    document.getElementById(
+      "cookie-close"
+    );
+
+
+  const accept =
+    document.getElementById(
+      "cookie-accept"
+    );
+
+
+  const decline =
+    document.getElementById(
+      "cookie-decline"
+    );
+
+
+  let consent =
+    null;
+
+
+  let analyticsLoaded =
+    false;
+
+
+  let reopened =
+    false;
+
+
+  const readConsent =
+    () => {
+
+      try {
+
+        const saved =
+          JSON.parse(
+            localStorage.getItem(
+              consentKey
+            )
+          );
+
+
+        if (
+          saved &&
+
+          typeof saved.analytics ===
+          "boolean" &&
+
+          Number.isFinite(
+            saved.at
+          ) &&
+
+          Date.now() -
+          saved.at <
+
+          180 *
+          86400000
+        ) {
+
+          return saved;
+
+        }
+
+      }
+
+      catch (_) {}
+
+
+      return null;
+
+    };
+
+
+  const loadAnalytics =
+    () => {
+
+      if (
+        preview ||
+        analyticsLoaded
+      ) {
+
+        return;
+
+      }
+
+
+      analyticsLoaded =
+        true;
+
+
+      window[
+        "ga-disable-" +
+        analyticsId
+      ] =
+        false;
+
+
+      window.dataLayer =
+        window.dataLayer ||
+        [];
+
+
+      window.gtag =
+        function () {
+
+          window.dataLayer.push(
+            arguments
+          );
+
+        };
+
+
+      window.gtag(
+        "js",
+        new Date()
+      );
+
+
+      window.gtag(
+        "config",
+        analyticsId,
+        {
+          allow_google_signals:false,
+          allow_ad_personalization_signals:false
+        }
+      );
+
+
+      const script =
+        document.createElement(
+          "script"
+        );
+
+
+      script.async =
+        true;
+
+
+      script.id =
+        "boda-analytics";
+
+
+      script.src =
+
+        "https://www.googletagmanager.com/gtag/js?id=" +
+
+        analyticsId;
+
+
+      document.head.appendChild(
+        script
+      );
+
+    };
+
+
+  const eraseAnalyticsCookies =
+    () => {
+
+      const hostname =
+        location.hostname;
+
+
+      const domains = [
+        "",
+        hostname,
+        "." + hostname,
+        "boda-snacks.de",
+        ".boda-snacks.de"
+      ];
+
+
+      document.cookie
+        .split(";")
+        .forEach(
+          cookie => {
+
+            const name =
+              cookie
+                .split("=")[0]
+                .trim();
+
+
+            if (
+              name ===
+              "_ga" ||
+
+              name.startsWith(
+                "_ga_"
+              ) ||
+
+              name ===
+              "_gid" ||
+
+              name.startsWith(
+                "_gat"
+              )
+            ) {
+
+              domains.forEach(
+                domain => {
+
+                  document.cookie =
+
+                    name +
+
+                    "=; Max-Age=0; path=/" +
+
+                    (
+                      domain
+                        ? "; domain=" +
+                          domain
+                        : ""
+                    ) +
+
+                    "; SameSite=Lax";
+
+                }
+              );
+
+            }
+
+          }
+        );
+
+    };
+
+
+  const choose =
+    analytics => {
+
+      consent = {
+        analytics,
+        at:Date.now()
+      };
+
+
+      try {
+
+        localStorage.setItem(
+          consentKey,
+          JSON.stringify(
+            consent
+          )
+        );
+
+
+        localStorage.removeItem(
+          "bodaCookiesAccepted"
+        );
+
+      }
+
+      catch (_) {}
+
+
+      panel.hidden =
+        true;
+
+
+      if (
+        reopened &&
+        settings
+      ) {
+
+        settings.focus();
+
+      }
+
+
+      if (
+        analytics
+      ) {
+
+        loadAnalytics();
+
+      }
+
+      else {
+
+        window[
+          "ga-disable-" +
+          analyticsId
+        ] =
+          true;
+
+
+        const hadAnalytics =
+          analyticsLoaded;
+
+
+        document
+          .getElementById(
+            "boda-analytics"
+          )
+          ?.remove();
+
+
+        eraseAnalyticsCookies();
+
+
+        if (
+          hadAnalytics
+        ) {
+
+          location.reload();
+
+        }
+
+      }
+
+    };
+
+
+  if (
+    accept
+  ) {
+
+    accept.addEventListener(
+      "click",
+      () => choose(true)
+    );
+
+  }
+
+
+  if (
+    decline
+  ) {
+
+    decline.addEventListener(
+      "click",
+      () => choose(false)
+    );
+
+  }
+
+
+  if (
+    settings
+  ) {
+
+    settings.addEventListener(
+      "click",
+      () => {
+
+        reopened =
+          true;
+
+
+        panel.hidden =
+          false;
+
+
+        close.hidden =
+          !consent;
+
+
+        decline
+          ?.focus();
+
+      }
+    );
+
+  }
+
+
+  if (
+    close
+  ) {
+
+    close.addEventListener(
+      "click",
+      () => {
+
+        panel.hidden =
+          true;
+
+
+        settings
+          ?.focus();
+
+      }
+    );
+
+  }
+
+
+  if (
+    !preview
+  ) {
+
+    if (
+      settings
+    ) {
+
+      settings.hidden =
+        false;
+
+    }
+
+
+    consent =
+      readConsent();
+
+
+    if (
+      !consent
+    ) {
+
+      panel.hidden =
+        false;
+
+    }
+
+
+    else if (
+      consent.analytics
+    ) {
+
+      loadAnalytics();
+
+    }
+
+
+    else {
+
+      window[
+        "ga-disable-" +
+        analyticsId
+      ] =
+        true;
+
+
+      eraseAnalyticsCookies();
+
+    }
+
+  }
+
 })();
 </script>
 
